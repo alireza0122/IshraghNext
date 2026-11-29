@@ -7,18 +7,30 @@ import HomeEscapeSogh from "@/src/app/home/home-escape/home-escape-sogh/home-esc
 
 function HomeEscape() {
     return (
-        <div className={'mt-20 mb-250 '}>
+        <div className={'mt-20'}>
             <div className="flex justify-center">
                 <Titlesection title={'گریزی به ارکان اشراق'}/>
             </div>
 
-            <div className="flex flex-col  gap-[30px]">
-                <HomeEscapeFanos/>
+            <section>
+                <div className="flex flex-col gap-10 md:gap-16 w-full">
+                    <div className="relative w-full min-w-0">
+                        <HomeEscapeFanos/>
+                    </div>
 
-                <HomeEscapeKarizman/>
-                <HomeEscapeDal/>
-                <HomeEscapeSogh />
-            </div>
+                    <div className="relative w-full min-w-0">
+                        <HomeEscapeKarizman/>
+                    </div>
+
+                    <div className="relative w-full min-w-0">
+                        <HomeEscapeDal/>
+                    </div>
+
+                    <div className="relative w-full min-w-0">
+                        <HomeEscapeSogh/>
+                    </div>
+                </div>
+            </section>
 
         </div>
     );

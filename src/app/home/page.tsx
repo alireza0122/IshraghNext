@@ -5,6 +5,7 @@ import HomeNews from "@/src/app/home/home-news/home-news";
 import HomeDashboard from "@/src/app/home/home-dashboard/home-dashboard";
 import HomeAmar from "@/src/app/home/home-amar/home-amar";
 import HomeEscape from "@/src/app/home/home-escape/home-escape";
+import HomeColleagues from "@/src/app/home/home-colleagues/home-colleagues";
 
 function Home() {
     return (
@@ -17,6 +18,8 @@ function Home() {
             <HomeDashboard />
             <HomeAmar />
             <HomeEscape />
+
+            <HomeColleagues />
         </div>
     );
 }

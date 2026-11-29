@@ -83,66 +83,68 @@ function Header() {
         <>
             <header
                 className="sticky top-0 z-[10001] bg-white   border-b-[3px] lg:border-b-[2px] w-full py-[7px] xl:px-[128px]    xxl:px-[228px] lg:px-[100px]    px-[21px] border-[#F9D325]">
-                <ul className="flex lg:grid grid-cols-12 xl:justify-center  justify-between lg:justify-start items-center gap-2">
+                <div className={'container mx-auto md:px-4 xl:px-28'}>
+                    <ul className="flex lg:grid grid-cols-12 xl:justify-center  justify-between lg:justify-start items-center gap-2">
 
-                    <li className="hidden lg:flex  lg:col-span-2">
-                        <Link href="/" className="flex gap-2 items-center">
-                            <Image width={100} height={100} className="w-full h-[40px]" src="/img/navicon.svg"
-                                   alt="navicon"/>
-                            <Image width={100} height={100} className="h-[27px] xl:w-auto" src="/img/navbrand.svg"
-                                   alt="navbrand"/>
-                        </Link>
-                    </li>
+                        <li className="hidden lg:flex  lg:col-span-2">
+                            <Link href="/" className="flex gap-2 items-center">
+                                <Image width={100} height={100} className="w-full h-[40px]" src="/img/navicon.svg"
+                                       alt="navicon"/>
+                                <Image width={100} height={100} className="h-[27px] xl:w-auto" src="/img/navbrand.svg"
+                                       alt="navbrand"/>
+                            </Link>
+                        </li>
 
-                    <li className="lg:hidden flex items-center gap-2    ">
-                        <button
-                            type="button"
-                            onClick={() => setShow(true)}
-                            aria-label="باز کردن منو"
-                            aria-expanded={show}
-                            className=" cursor-pointer border border-[#F0F0F7] rounded-[15px] w-[40px] h-[40px] p-1 flex items-center justify-center"
-                        >
-                            <HamburgerIcon/>
-                        </button>
-                        <Link href="/" className="h-[40px]">
-                            <Image className="w-fit p-1" src="/img/logo-responsive.svg" alt="logo"
-                                   width={150} height={150}/>
-                        </Link>
-                    </li>
+                        <li className="lg:hidden flex items-center gap-2    ">
+                            <button
+                                type="button"
+                                onClick={() => setShow(true)}
+                                aria-label="باز کردن منو"
+                                aria-expanded={show}
+                                className=" cursor-pointer border border-[#F0F0F7] rounded-[15px] w-[40px] h-[40px] p-1 flex items-center justify-center"
+                            >
+                                <HamburgerIcon/>
+                            </button>
+                            <Link href="/" className="h-[40px]">
+                                <Image className="w-fit p-1" src="/img/logo-responsive.svg" alt="logo"
+                                       width={150} height={150}/>
+                            </Link>
+                        </li>
 
-                    <li className="hidden lg:flex  col-span-8">
-                        <nav aria-label="منوی اصلی">
-                            <ul className="flex items-center gap-1 xl:gap-3">
-                                {dataHeader.map((item) => (
-                                    <li key={item.title}>
-                                        <Link
-                                            href={item.href}
-                                            className="block whitespace-nowrap rounded-lg px-2 xl:px-3 py-2 text-[13px] xl:text-[14px] hover:bg-gray-100 transition-colors"
-                                        >
-                                            {item.title}
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                        </nav>
-                    </li>
+                        <li className="hidden lg:flex  col-span-8">
+                            <nav aria-label="منوی اصلی">
+                                <ul className="flex items-center gap-1 xl:gap-3">
+                                    {dataHeader.map((item) => (
+                                        <li key={item.title}>
+                                            <Link
+                                                href={item.href}
+                                                className="block whitespace-nowrap rounded-lg px-2 xl:px-3 py-2 text-[13px] xl:text-[14px] hover:bg-gray-100 transition-colors"
+                                            >
+                                                {item.title}
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </nav>
+                        </li>
 
-                    <li className="lg:col-span-2 hidden lg:flex lg:justify-end ">
-                        <Link href="#"
-                              className="flex gap-3 border border-[#F0F0F7] items-center rounded-2xl p-2 w-fit">
-                            <Image className="w-[20px]" width={200} height={200}
-                                   src="/img/fi-rr-sign-in-alt.svg" alt="sign"/>
-                            <span>ورود</span>
-                        </Link>
-                    </li>
+                        <li className="lg:col-span-2 hidden lg:flex lg:justify-end ">
+                            <Link href="#"
+                                  className="flex gap-3 border border-[#F0F0F7] items-center rounded-2xl p-2 w-fit">
+                                <Image className="w-[20px]" width={200} height={200}
+                                       src="/img/fi-rr-sign-in-alt.svg" alt="sign"/>
+                                <span>ورود</span>
+                            </Link>
+                        </li>
 
-                    <li className="lg:hidden">
-                        <Link href="#" aria-label="ورود"
-                              className="w-[40px] h-[40px] border border-[#F0F0F7] rounded-[15px] flex justify-center items-center">
-                            <UserIcon/>
-                        </Link>
-                    </li>
-                </ul>
+                        <li className="lg:hidden">
+                            <Link href="#" aria-label="ورود"
+                                  className="w-[40px] h-[40px] border border-[#F0F0F7] rounded-[15px] flex justify-center items-center">
+                                <UserIcon/>
+                            </Link>
+                        </li>
+                    </ul>
+                </div>
             </header>
 
             <div

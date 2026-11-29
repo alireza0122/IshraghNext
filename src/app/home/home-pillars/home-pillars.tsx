@@ -90,7 +90,7 @@ function HomePillars() {
     const goPrev = () => setActive((p) => (p - 1 + pillars.length) % pillars.length);
 
     return (
-        <div className={'grid grid-cols-12 px-6 md:px-10 xl:px-[clamp(50px,calc(64.84vw-780px),288px)] lg:mt-20  items-center  overflow-hidden '}>
+        <div className={'grid grid-cols-12 px-6 mt-4 md:px-10 xl:px-[clamp(50px,calc(64.84vw-780px),288px)] lg:mt-20  items-center  overflow-hidden '}>
             <div className="col-span-12 lg:my-10 my-5">
                 <div className="flex justify-center  ">
                     <TitleSection title="ارکان 4 گانه اشراق"/>
