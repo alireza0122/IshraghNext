@@ -72,12 +72,12 @@ function Footer() {
     return (
         <footer className="w-full mt-24">
 
-            <div className="container mx-auto px-4 md:px-10">
+            <div className="container mx-auto px-4 md:px-10 mb-15 sm:mb-5">
 
                 <div className="w-full h-[5px] bg-[#F0EFF4] rounded-full mb-14"/>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-8 pb-12">
-                    <div className="  flex flex-col items-center lg:items-center">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-5 lg:gap-8 lg:pb-8">
+                    <div className=" lg:col-span-3 flex flex-col items-center lg:items-center">
 
                         <Image
                             src="/img/footer-logo.svg"
@@ -92,9 +92,9 @@ function Footer() {
                         </p>
 
                     </div>
-                    <div className=" ">
+                    <div className=" lg:col-span-3">
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-6">
+                        <div className="grid  grid-cols-2 gap-x-5 gap-y-6 lg:gap-x-2 lg:gap-y-2">
 
                             <div className="flex items-center gap-3">
                                 <FontAwesomeIcon
@@ -139,7 +139,7 @@ function Footer() {
                                 </span>
                             </div>
 
-                            <div className="flex items-center gap-3 sm:col-span-2">
+                            <div className="flex items-center gap-3 col-span-2">
                                 <FontAwesomeIcon
                                     icon={faLocationDot}
                                     className="text-[#35B9B5] text-xl"
@@ -151,7 +151,7 @@ function Footer() {
 
                         </div>
 
-                        <div className="flex items-center gap-5 mt-7">
+                        <div className="flex justify-center lg:justify-start items-center gap-5 mt-7">
 
                             <div className="text-[#41474B] text-xl hover:text-[#27BDBC] transition-colors">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -207,57 +207,65 @@ function Footer() {
                             </div>
 
 
-
-
                         </div>
 
                     </div>
-                    <div className="   ">
+                    <div className="lg:col-span-6 ">
+                        <div className="flex flex-col items-end">
+                            <h3 className="text-[#279F9D] font-bold text-lg mb-7 flex justify-center w-full">
+                                دسترسی سریع
+                            </h3>
 
-                        <h3 className="text-[#279F9D] font-bold text-lg mb-7">
-                            دسترسی سریع
-                        </h3>
+                            <div className="  justify-center flex w  ">
 
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-6">
+                                <div className="grid grid-cols-3 sm:grid-cols-3 w-full gap-x-0 sm:gap-x-8 gap-y-6">
 
-                            {quickLinks.map((item, index) => (
-                                <Link
-                                    key={index}
-                                    href={item.href}
-                                    className="flex items-center gap-2 text-[#555] text-sm hover:text-[#27BDBC] transition-colors"
-                                >
-                                    <span className="w-1.5 h-1.5 bg-[#555] rounded-sm shrink-0"/>
-                                    {item.title}
-                                </Link>
-                            ))}
+                                    {quickLinks.map((item, index) => (
+                                        <Link
+                                            key={index}
+                                            href={item.href}
+                                            className="flex items-center gap-2 text-[#555] text-sm hover:text-[#27BDBC]  transition-colors"
+                                        >
+                                            <span className="w-1.5 h-1.5 bg-[#555]   shrink-0"/>
+                                            {item.title}
+                                        </Link>
+                                    ))}
 
+                                </div>
+                            </div>
                         </div>
+
 
                     </div>
                 </div>
 
 
                 <div
-                    className="relative bg-[#F0F1F6] rounded-full min-h-[48px] flex items-center justify-center px-14 py-4 mb-5">
-
-                    <p className="text-center text-xs md:text-sm text-[#555] leading-7">
-                        تمامی حقوق مادی و معنوی این وبسایت متعلق به
-                        «خانه خلاق و نوآوری اشراق» می‌باشد.
-                    </p>
-
+                    className="relative bg-[#F0F1F6] rounded-[10px] sm:rounded-full min-h-[48px] flex items-center justify-center mt-3  sm:px-14 py-4 mb-5">
                     <button
                         onClick={() => window.scrollTo({
                             top: 0,
                             behavior: "smooth"
                         })}
                         aria-label="بازگشت به بالا"
-                        className="absolute left-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-11 h-11 rounded-full bg-[#36B9B5] text-white flex items-center justify-center hover:bg-[#269F9C] transition-colors"
-                    >
-                        <FontAwesomeIcon
-                            icon={faChevronUp}
-                            className="text-xl"
-                        />
+                        className=" absolute right-[4px] top-1/2 -translate-y-1/2    rounded-full bg-[#36B9B5] text-white flex    items-center justify-center hover:bg-[#269F9C] transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <path
+                                d="M0 20C0 8.95431 8.95431 0 20 0C31.0457 0 40 8.95431 40 20C40 31.0457 31.0457 40 20 40C8.95431 40 0 31.0457 0 20Z"
+                                fill="#27BDBC"></path>
+                            <path
+                                d="M27.5 16.9002C27.5001 17.197 27.4122 17.4871 27.2474 17.7339C27.0826 17.9807 26.8483 18.1731 26.5741 18.2867C26.3 18.4002 25.9983 18.43 25.7072 18.372C25.4161 18.3141 25.1488 18.1711 24.939 17.9612L20.354 13.3752C20.3076 13.3286 20.2524 13.2917 20.1916 13.2665C20.1309 13.2413 20.0658 13.2283 20 13.2283C19.9342 13.2283 19.8691 13.2413 19.8084 13.2665C19.7476 13.2917 19.6925 13.3286 19.646 13.3752L15.061 17.9572C14.7797 18.2386 14.3982 18.3967 14.0004 18.3968C13.6025 18.3969 13.2209 18.239 12.9395 17.9577C12.6581 17.6764 12.5 17.2949 12.4999 16.8971C12.4998 16.4992 12.6577 16.1176 12.939 15.8362L17.525 11.2502C18.182 10.595 19.0721 10.227 20 10.227C20.9279 10.227 21.818 10.595 22.475 11.2502L27.061 15.8362C27.2006 15.9759 27.3113 16.1418 27.3866 16.3244C27.462 16.507 27.5005 16.7027 27.5 16.9002Z"
+                                fill="white"></path>
+                            <path
+                                d="M27.5 25.9046C27.5001 26.2014 27.4122 26.4915 27.2474 26.7383C27.0826 26.9851 26.8483 27.1775 26.5741 27.2911C26.3 27.4046 25.9983 27.4343 25.7072 27.3764C25.4161 27.3185 25.1488 27.1755 24.939 26.9656L20 22.0226L15.061 26.9616C14.7797 27.243 14.3982 27.4011 14.0004 27.4012C13.6025 27.4013 13.2209 27.2434 12.9395 26.9621C12.6581 26.6808 12.5 26.2993 12.4999 25.9014C12.4998 25.5036 12.6577 25.122 12.939 24.8406L18.939 18.8406C19.0783 18.7012 19.2437 18.5906 19.4258 18.5152C19.6078 18.4397 19.8029 18.4009 20 18.4009C20.1971 18.4009 20.3922 18.4397 20.5743 18.5152C20.7563 18.5906 20.9217 18.7012 21.061 18.8406L27.061 24.8406C27.2006 24.9803 27.3113 25.1462 27.3866 25.3288C27.462 25.5114 27.5005 25.7071 27.5 25.9046Z"
+                                fill="white"></path>
+                        </svg>
                     </button>
+                    <p className="text-center text-xs md:text-sm text-[#555] leading-7">
+                        تمامی حقوق مادی و معنوی این وبسایت متعلق به
+                        «خانه خلاق و نوآوری اشراق» می‌باشد.
+                    </p>
+
 
                 </div>
 

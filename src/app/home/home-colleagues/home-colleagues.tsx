@@ -51,7 +51,7 @@ function HomeColleagues() {
             w-full">
 
                         <Image
-                            className="w-[65px] h-[80px] object-contain"
+                            className="w-[65px] h-[80px] lg:w-[80px] lg:h-[80px] object-contain"
                             src="/img/mefrj.jpg"
                             alt="همکار"
                             width={250}
@@ -59,7 +59,7 @@ function HomeColleagues() {
                         />
 
                         <Image
-                            className="w-[65px] h-[80px] object-contain"
+                            className="w-[65px] h-[80px] lg:w-[80px] lg:h-[80px] object-contain"
                             src="/img/hmkar3.jpg"
                             alt="همکار"
                             width={250}
@@ -67,7 +67,7 @@ function HomeColleagues() {
                         />
 
                         <Image
-                            className="w-[65px] h-[80px] object-contain"
+                            className="w-[65px] h-[80px] lg:w-[80px] lg:h-[80px] object-contain"
                             src="/img/hmkar2.jpg"
                             alt="همکار"
                             width={250}
@@ -75,7 +75,7 @@ function HomeColleagues() {
                         />
 
                         <Image
-                            className="w-[65px] h-[80px] object-contain"
+                            className="w-[65px] h-[80px] lg:w-[80px] lg:h-[80px] object-contain"
                             src="/img/dt.jpg"
                             alt="همکار"
                             width={250}

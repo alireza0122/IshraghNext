@@ -256,7 +256,8 @@ function HomeEscapeDal() {
                                     >
                                         {daldata.map((item, index) => (
                                             <SwiperSlide key={index} className="!h-auto">
-                                                <div className="flex   relative   min-h-[190px] gap-3 rounded-[20px] bg-white p-3">
+                                                <div
+                                                    className="flex   relative   min-h-[190px] gap-3 rounded-[20px] bg-white p-3">
                                                     <div className="flex flex-col gap-2 justify-between ">
                                                         <div
                                                             className="relative  h-[40px] w-[40px] rounded-full p-[3px]"
@@ -297,16 +298,32 @@ function HomeEscapeDal() {
                                                     </div>
 
                                                     <div className=" flex max-[376px]:flex-col w-100 gap-2 ">
+                                                        <div className="flex flex-col justify-between   ">
+                                                            <Image
+                                                                className="h-[88px] w-[88px] object-contain xl:h-[100px] xl:w-[100px] max-[376px]:block"
+                                                                src={item.logo}
+                                                                alt={item.title}
+                                                                width={200}
+                                                                height={200}
+                                                            />
+                                                            <h6 className="text-[12px] text-[#707070]   ">{item.activityLevel}</h6>
 
-                                                        <Image
-                                                            className="h-[88px] w-[88px] object-contain xl:h-[100px] xl:w-[100px] max-[376px]:block"
-                                                            src={item.logo}
-                                                            alt={item.title}
-                                                            width={200}
-                                                            height={200}
-                                                        />
 
-                                                        <div className="flex flex-row max-[376px]:flex-col shrink-0   items-start gap-2 order-0 max-[376px]:order-1  ">
+                                                            <div className="flex flex-wrap gap-2">
+                                                                {item.categories.map((cat) => (
+                                                                    <span
+                                                                        key={cat}
+                                                                        className="rounded-[4px] border border-[#D9D9D9] bg-white px-2 text-[11px] text-[#707070]"
+                                                                        style={{borderBottom: `4px solid ${item.color}`}}
+                                                                    >
+                                                            {cat}
+                                                        </span>))}
+                                                            </div>
+                                                        </div>
+
+
+                                                        <div
+                                                            className="flex flex-row max-[376px]:flex-col shrink-0   items-start gap-10   order-0 max-[376px]:order-1  ">
                                                             <div
                                                                 className="overflow-hidden rounded-[12px] border border-[#F4F4F4] hidden max-[376px]:hidden">
                                                                 <Image
@@ -337,14 +354,16 @@ function HomeEscapeDal() {
 
                                                         </div>
 
-                                                        <div className="flex flex-col justify-between max-[376px]:flex-col min-w-0 flex-1   md:pt-3 order-1 max-[376px]:order-0">
+                                                        <div
+                                                            className="flex flex-col justify-start     max-[376px]:flex-col min-w-0 flex-1   md:pt-3 order-1 max-[376px]:order-0">
                                                             <h3
                                                                 className="text-[16px] font-[700] leading-6"
                                                                 style={{color: item.color}}
                                                             >
                                                                 {item.title}
                                                             </h3>
-                                                            <div className="flex items-center min-w-[375px]:items-end gap-2 my-2 sm:my-0">
+                                                            <div
+                                                                className="flex items-center min-w-[375px]:items-end gap-2 my-2 sm:my-0">
                                                                 <Image
                                                                     className="h-[30px] w-[30px] shrink-0 rounded-full object-cover"
                                                                     src={item.person.image}
@@ -365,44 +384,12 @@ function HomeEscapeDal() {
 
                                                                 </div>
                                                             </div>
-                                                            <div className="min-[375px]:block max-[1023px]:block min-[1024px]:hidden">
-                                                                <h6 className="text-[12px] text-[#707070]   ">{item.activityLevel}</h6>
 
 
-                                                                <div className="flex flex-wrap gap-2">
-                                                                    {item.categories.map((cat) => (
-                                                                        <span
-                                                                            key={cat}
-                                                                            className="rounded-[4px] border border-[#D9D9D9] bg-white px-2 text-[11px] text-[#707070]"
-                                                                            style={{borderBottom: `4px solid ${item.color}`}}
-                                                                        >
-                                                            {cat}
-                                                        </span>))}
-                                                                </div>
-                                                            </div>
-
-
-
-                                                        </div>
-                                                        <div className=" min-[375px]:block max-[1023px]:block min-[1024px]:hidden">
-                                                            <h6 className="text-[12px] text-[#707070]   ">{item.activityLevel}</h6>
-
-
-                                                            <div className="flex flex-wrap gap-2">
-                                                                {item.categories.map((cat) => (
-                                                                    <span
-                                                                        key={cat}
-                                                                        className="rounded-[4px] border border-[#D9D9D9] bg-white px-2 text-[11px] text-[#707070]"
-                                                                        style={{borderBottom: `4px solid ${item.color}`}}
-                                                                    >
-                                                            {cat}
-                                                        </span>))}
-                                                            </div>
                                                         </div>
 
 
                                                     </div>
-
 
 
                                                 </div>
