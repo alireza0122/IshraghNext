@@ -128,7 +128,7 @@ function HomeEscapeKarizman() {
                                                     <div
                                                             className=" translate-y-[-45px] relative isolate w-[90px] h-[90px] md:w-[110px] md:h-[110px] shrink-0 rounded-[15px] overflow-hidden bg-white flex items-center justify-center shadow-[0_0_10px_1px_#7e7a79] transition-transform duration-500 group-hover:translate-y-[-40px]">
                                                         <Image
-                                                            className="absolute inset-0 z-0 w-full h-full object-cover blur-lg scale-[1.2] opacity-50 pointer-events-none"
+                                                            className="absolute inset-0 z-0 w-full h-full object-cover blur-sm scale-[1.1]  pointer-events-none"
                                                             src={item.img}
                                                             alt=""
                                                             aria-hidden="true"
@@ -136,7 +136,7 @@ function HomeEscapeKarizman() {
                                                             height={200}
                                                         />
                                                         <Image
-                                                            className="relative z-10 w-[95%] h-[95%] object-contain rounded-[12px]"
+                                                            className="relative z-10 w-[99%]  object-cover rounded-[12px]"
                                                             src={item.img}
                                                             alt={item.title}
                                                             width={500}

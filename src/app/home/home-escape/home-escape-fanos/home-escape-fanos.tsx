@@ -193,7 +193,7 @@ const PartIcon = () => (
     </svg>
 );
 
-/* ---------- کامپوننت اصلی ---------- */
+
 
 function HomeEscapeFanos() {
     const [activeTab, setActiveTab] = useState<TabKey>('nimkat');

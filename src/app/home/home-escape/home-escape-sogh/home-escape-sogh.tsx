@@ -259,8 +259,8 @@ function HomeEscapeSogh() {
                                                             className={[
                                                                 'p-2 w-[60px] h-[60px] flex justify-center items-center rounded-[15px] border transition-all duration-200',
                                                                 isActive
-                                                                    ? 'font-700 bg-white text-bla border-[#16c1d0] shadow-[2px_2px_8px_rgba(21,155,128,0.35)] scale-105'
-                                                                    : '  text-red-600 border-[#D3D3D3] shadow-[2px_2px_4px_rgba(193,193,193,0.3)] group-hover:text-[#16c1d0] group-hover:border-[#16c1d0]/50',
+                                                                    ? 'font-bold bg-white text-black border-[#16c1d0] shadow-[2px_2px_8px_rgba(21,155,128,0.35)] scale-105'
+                                                                    : 'text-[#00C0D1] border-[#D3D3D3] shadow-[2px_2px_4px_rgba(193,193,193,0.3)] group-hover:text-[#16c1d0] group-hover:border-[#16c1d0]/50',
                                                             ].join(' ')}
                                                         >
                                                             {TAB_ICONS[tab.key]}
@@ -268,7 +268,7 @@ function HomeEscapeSogh() {
                                                         <span
                                                             className={[
                                                                 'text-[18px] font-[700] transition-colors duration-200 ',
-                                                                isActive ? 'text-[#159B80]' : 'text-[#707070] group-hover:text-[#159B80]',
+                                                                isActive ? 'text-[#00C0D1]' : 'text-[#707070] group-hover:text-[#00C0D1]',
                                                             ].join(' ')}
                                                         >
                                                         {tab.label}
@@ -348,34 +348,34 @@ function HomeEscapeSogh() {
                                         currentTab.items.map((item, index) => (
 
                                             <SwiperSlide key={index} className="!h-auto">
-                                                <div className="w-full min-w-0 pt-[30px] overflow-visible ">
+                                                <div className="w-full min-w-0   overflow-visible ">
                                                     <div className="flex   items-end    ">
                                                         <div
-                                                            className=" w-[32%] h-[80px] bg-white rounded-t-[15px]"/>
+                                                            className=" w-[30%] h-[58px] bg-white rounded-t-[15px]"/>
 
-                                                        <div className="relative mx-auto  mb-2 ">
+                                                        <div className="relative mx-auto   px-2 pb-4  w-[40%] flex justify-center">
                                                             <Image
-                                                                className="w-[44%]   w-[90px] xl:w-[88px] rounded-[12px] border border-[#F4F4F4]     "
+                                                                className="w-[40%]   w-[90px] xl:w-[88px] rounded-[12px] border border-[#F4F4F4]     "
                                                                 src={item.img}
                                                                 alt={item.title}
                                                                 width={500}
                                                                 height={500}
                                                             />
                                                             <div
-                                                                className="absolute w-[150px] right-0 bottom-[-35px]  z-50   imgTo  "/>
+                                                                className="absolute   object-contain right-0 bottom-0  z-50  imgTo  "/>
                                                             <div
-                                                                className="absolute w-[150px] left-[-100px] bottom-[-34px] z-50  rotate-90  img   "/>
+                                                                className="absolute   object-contain left-0 bottom-0 z-50     img   "/>
 
                                                         </div>
 
                                                         <div
-                                                            className=" w-[32%] h-[80px] bg-white rounded-t-[15px]"/>
+                                                            className=" w-[30%] h-[58px] bg-white rounded-t-[15px]"/>
 
                                                     </div>
 
 
                                                     <div
-                                                        className="relative bg-white rounded-b-[20px] max-h-[201px] p-[21px] pt-[30px]">
+                                                        className="relative bg-white rounded-b-[20px] max-h-[201px] p-[21px]">
 
                                                         <div className="flex items-center justify-center mb-3">
                                                             <h3 className="text-[16px] font-bold text-[#5E5873]">
