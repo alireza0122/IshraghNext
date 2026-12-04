@@ -82,7 +82,7 @@ const RINGS = [
 ];
 
 
-function HomePillars() {
+function HomePillars({dataHomePillarspus} :any) {
     const [active, setActive] = useState(0);
     const item = pillars[active];
 

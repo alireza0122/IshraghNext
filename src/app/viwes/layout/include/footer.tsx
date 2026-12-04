@@ -72,7 +72,7 @@ function Footer() {
     return (
         <footer className="w-full mt-24">
 
-            <div className="container mx-auto px-4 md:px-10 mb-15 sm:mb-5">
+            <div className="container mx-auto px-4 md:px-10 mb-15 sm:mb-5  ">
 
                 <div className="w-full h-[5px] bg-[#F0EFF4] rounded-full mb-14"/>
 

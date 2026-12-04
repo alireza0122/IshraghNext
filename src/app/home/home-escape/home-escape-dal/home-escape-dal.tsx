@@ -250,14 +250,15 @@ function HomeEscapeDal() {
                                             0: {slidesPerView: 1.2, spaceBetween: 12},
                                             640: {slidesPerView: 1.8, spaceBetween: 16},
                                             1024: {slidesPerView: 1.6, spaceBetween: 16},
-                                            1280: {slidesPerView: 2.3, spaceBetween: 20},
+                                            1280: {slidesPerView: 1.8, spaceBetween: 20},
+                                            1380: {slidesPerView: 2.3, spaceBetween: 20},
                                         }}
                                         className="pb-10"
                                     >
                                         {daldata.map((item, index) => (
-                                            <SwiperSlide key={index} className="!h-auto">
+                                            <SwiperSlide key={index} className="!h-auto ">
                                                 <div
-                                                    className="flex   relative   min-h-[190px] gap-3 rounded-[20px] bg-white p-3">
+                                                    className="flex   relative   min-h-[190px] min-h-[300px] gap-3 rounded-[20px] bg-white p-3">
                                                     <div className="flex flex-col gap-2 justify-between ">
                                                         <div
                                                             className="relative  h-[40px] w-[40px] rounded-full p-[3px]"

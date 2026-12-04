@@ -3,7 +3,7 @@ import Image from "next/image";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faArrowLeft} from "@fortawesome/free-solid-svg-icons";
 
-function HomeBanner() {
+function HomeBanner({dataHomebannerpus}: any) {
     return (
         <div
             className="bg-[linear-gradient(263.23deg,rgba(39,189,188,0.14)_0%,rgba(249,211,37,0.14)_100%)]
@@ -24,16 +24,7 @@ function HomeBanner() {
                 <div className="col-span-12 md:col-span-7 order-1 md:order-0">
                     <div className="flex justify-end pt-[30px] pb-[10px] lg:pb-0 lg:pt-0 ">
                         <p className={'text-[16px]   text-justify leading-20 text-[#74727f]    '}>
-                            دفتر تبلیغات اسلامی حوزه علمیه قم در مسیر توسعه فعالیت‌های فرهنگی و تبلیغی و به منظور
-                            شناسایی،
-                            حمایت و شبکه سازی خلاقیت‌ها و نوآوری‌های فرهنگی، مبادرت به تأسیس خانه خلاق و نوآوری اشراق
-                            نموده
-                            است. در این خانه، ایده‌های خلاق و نوآورانه که قابلیت ترویج ارزش‌های فرهنگی به صورت تاب‌آور
-                            را
-                            داشته باشد پذیرش شده و از طریق حمایت‌های آموزشی، مشاوره‌ای، امکاناتی و مادی سعی می‌شود
-                            شرایطی
-                            فراهم آید که ایده‌های پذیرش شده به بلوغ رسیده و بتوانند در قامت یک خدمت یا محصول فرهنگی در
-                            گستره‌ی جامعه‌ی اسلامی زمینه ساز نشر و توسعه ارزش‌های فرهنگی و دینی بشوند.
+                            {dataHomebannerpus.banner_header_description}
                         </p>
                     </div>
 
@@ -97,7 +88,7 @@ function HomeBanner() {
                                 </defs>
                             </svg>
 
-                            <div className="mr-[14px] leading-[24px] font-bold  " >
+                            <div className="mr-[14px] leading-[24px] font-bold  ">
                                 <span className="block text-[16px] text-[#373F47]">
                                     آشنایی با
                                 </span>
