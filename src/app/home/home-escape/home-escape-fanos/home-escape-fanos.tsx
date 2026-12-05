@@ -201,7 +201,7 @@ function HomeEscapeFanos() {
 
     return (
         <div className={'bg-[#fafafa] py-4'}>
-            <div className={'@container-normal lg:container lg:mx-auto w-full    lg:px-[56px]  xl:px-28'}>
+            <div className={'@container-normal lg:container lg:mx-auto w-full      xl:px-28'}>
                 <div className="grid grid-cols-12 xl:h-100 items-center gap-4 xl:gap-0">
                     <div className="col-span-12 lg:col-span-4 px-4">
                         <div className="flex flex-col items-center justify-between gap-2">

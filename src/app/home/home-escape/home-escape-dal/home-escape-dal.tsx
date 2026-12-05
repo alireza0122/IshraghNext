@@ -258,7 +258,7 @@ function HomeEscapeDal() {
                                         {daldata.map((item, index) => (
                                             <SwiperSlide key={index} className="!h-auto ">
                                                 <div
-                                                    className="flex   relative   min-h-[190px] min-h-[300px] gap-3 rounded-[20px] bg-white p-3">
+                                                    className="flex   relative   min-h-[190px]   gap-3 rounded-[20px] bg-white p-3">
                                                     <div className="flex flex-col gap-2 justify-between ">
                                                         <div
                                                             className="relative  h-[40px] w-[40px] rounded-full p-[3px]"

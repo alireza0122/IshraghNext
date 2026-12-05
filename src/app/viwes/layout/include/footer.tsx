@@ -92,7 +92,7 @@ function Footer() {
                         </p>
 
                     </div>
-                    <div className=" lg:col-span-3">
+                    <div className=" lg:col-span-4">
 
                         <div className="grid  grid-cols-2 gap-x-5 gap-y-6 lg:gap-x-2 lg:gap-y-2">
 
@@ -210,7 +210,7 @@ function Footer() {
                         </div>
 
                     </div>
-                    <div className="lg:col-span-6 ">
+                    <div className="lg:col-span-5 ">
                         <div className="flex flex-col items-end">
                             <h3 className="text-[#279F9D] font-bold text-lg mb-7 flex justify-center w-full">
                                 دسترسی سریع

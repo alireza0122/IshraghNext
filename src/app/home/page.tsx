@@ -10,7 +10,7 @@ import HomeColleagues from "@/src/app/home/home-colleagues/home-colleagues";
 async function Home() {
 
     const res = await fetch(
-        "https://ishragh.ir/v1/homepage?page=1&limit=10",
+        "https://ishragh.ir/v1/homepage?page=1&limit=50",
         {
             headers: {
                 "Accept": "application/json",
@@ -21,10 +21,12 @@ async function Home() {
     );
 
     const data = await res.json();
+    console.log(data)
 
     // console.log(data);
     const dataHomebanner =data.data.page_settings
     const dataHomePillars =data.data.page_settings
+    console.log(dataHomePillars)
     const dataHomeNews =data.data.news.data
 
     return (

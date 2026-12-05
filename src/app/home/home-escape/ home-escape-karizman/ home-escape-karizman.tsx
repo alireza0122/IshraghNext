@@ -62,7 +62,7 @@ function HomeEscapeKarizman() {
     return (
 
         <div className={'bg-[#fafafa] py-4  '}>
-            <div className={'@container-normal lg:container lg:mx-auto w-full    lg:px-[56px]  xl:px-28'}>
+            <div className={'@container-normal lg:container lg:mx-auto w-full     xl:px-28'}>
 
             <div className="grid grid-cols-12 gap-4 lg:gap-0 xl:h-100 items-center  ">
                 <div className="col-span-12 lg:col-span-4">

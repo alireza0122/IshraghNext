@@ -354,7 +354,7 @@ function HomeEscapeSogh() {
                                         currentTab.items.map((item, index) => (
 
                                             <SwiperSlide key={index} className="!h-auto">
-                                                <div className="w-full max-w-[392px] min-w-[392px]   overflow-visible ">
+                                                <div className="w-full w-[392px]   overflow-visible ">
                                                     <div className="flex   items-end    ">
                                                         <div
                                                             className=" w-[30%] h-[58px] bg-white rounded-t-[15px]"/>
@@ -372,15 +372,10 @@ function HomeEscapeSogh() {
                                                                 className="absolute   object-contain right-0 bottom-0  z-50  imgTo  "/>
                                                             <div
                                                                 className="absolute   object-contain left-0 bottom-0 z-50     img   "/>
-
                                                         </div>
-
                                                         <div
                                                             className=" w-[30%] h-[58px] bg-white rounded-t-[15px]"/>
-
                                                     </div>
-
-
                                                     <div
                                                         className="relative bg-white rounded-b-[20px] max-h-[201px] p-[21px]">
 
