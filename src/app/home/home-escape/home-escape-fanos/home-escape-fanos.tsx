@@ -6,6 +6,7 @@ import {Swiper, SwiperSlide} from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
 import {faAngleLeft} from "@fortawesome/free-solid-svg-icons";
+import Link from "next/link";
 
 interface DataTypeFanos {
     title: string,
@@ -195,9 +196,11 @@ const PartIcon = () => (
 
 
 
-function HomeEscapeFanos() {
+function HomeEscapeFanos({dataHomeEscapeFanospus}:any) {
     const [activeTab, setActiveTab] = useState<TabKey>('nimkat');
     const currentTab = TABS.find((t) => t.key === activeTab) ?? TABS[0];
+
+    console.log(dataHomeEscapeFanospus)
 
     return (
         <div className={'bg-[#fafafa] py-4'}>
@@ -324,7 +327,8 @@ function HomeEscapeFanos() {
                                     dir="rtl"
                                     navigation
                                     rewind
-                                    watchOverflow
+
+                                    loop={true}
                                     spaceBetween={12}
                                     slidesPerView={1.2}
                                     breakpoints={{
@@ -338,35 +342,38 @@ function HomeEscapeFanos() {
                                     }}
                                     className="pb-10"
                                 >
-                                    {currentTab.items.map((item, index) => (
+                                    {dataHomeEscapeFanospus.items.map((item, index) => (
                                         <SwiperSlide key={`${currentTab.key}-${index}`}>
-                                            <div className={'bg-white rounded-[20px] p-[12px] h-[282px] w-[260px]'}>
-                                                <Image
-                                                    className={'w-full object-cover h-[150px] rounded-[12px]'}
-                                                    src={item.img}
-                                                    alt={item.title}
-                                                    width={500} height={500}/>
-                                                <div className="px-2 pt-[17px]">
-                                                    <h1 className={'text-[#373F47] text-[16px] min-h-[40px] font-[700]  '}>
-                                                        {item.title}
-                                                    </h1>
-                                                    <div className="flex gap-2 items-center">
-                                                        <Image src={item.imgUser} alt={item.user} width={50}
-                                                               height={50}
-                                                               className={'w-[24px] h-[24px] rounded-full'}/>
-                                                        <h3 className={'text-[#707070] text-[14px]'}>
-                                                            {item.user}
-                                                        </h3>
-                                                    </div>
-                                                    <div className="flex items-center gap-[9px] mt-[10px]">
-                                                        <PartIcon/>
-                                                        <h1 className={'text-[#159B80] text-[14px] font-[700]'}>
-                                                            {item.part}
-                                                            <span className={'px-1'}>قسمت </span>
+                                            <Link href={item.web_link}>
+                                                <div className={'bg-white rounded-[20px] p-[12px] h-[282px] w-[260px]'}>
+                                                    <Image
+                                                        className={'w-full object-cover h-[150px] rounded-[12px]'}
+                                                        src={item.thumb}
+                                                        alt={item.title}
+                                                        width={500} height={500}/>
+                                                    <div className="px-2 pt-[17px]">
+                                                        <h1 className={'text-[#373F47] text-[16px] min-h-[40px] font-[700]  '}>
+                                                            {item.title}
                                                         </h1>
+                                                        <div className="flex gap-2 items-center">
+                                                            {/*<Image src={item.imgUser} alt={item.user} width={50}*/}
+                                                            {/*       height={50}*/}
+                                                            {/*       className={'w-[24px] h-[24px] rounded-full'}/>*/}
+                                                            {/*<h3 className={'text-[#707070] text-[14px]'}>*/}
+                                                            {/*    {item.user}*/}
+                                                            {/*</h3>*/}
+                                                        </div>
+                                                        {/*<div className="flex items-center gap-[9px] mt-[10px]">*/}
+                                                        {/*    <PartIcon/>*/}
+                                                        {/*    <h1 className={'text-[#159B80] text-[14px] font-[700]'}>*/}
+                                                        {/*        {item.part}*/}
+                                                        {/*        <span className={'px-1'}>قسمت </span>*/}
+                                                        {/*    </h1>*/}
+                                                        {/*</div>*/}
                                                     </div>
                                                 </div>
-                                            </div>
+                                            </Link>
+
                                         </SwiperSlide>
                                     ))}
                                 </Swiper>

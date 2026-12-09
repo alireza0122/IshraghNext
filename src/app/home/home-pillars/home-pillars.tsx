@@ -95,13 +95,12 @@ const RINGS = [
 ];
 
 function HomePillars({dataHomePillarspus}: any) {
-    console.log(dataHomePillarspus)
+
     const [active, setActive] = useState(0);
     const [showVideo, setShowVideo] = useState(false);
 
     const item = pillars[active];
 
-    // ساخت آدرس کامل ویدیو از مسیر نسبی API
     const rawVideo: string | undefined = dataHomePillarspus?.video_eshragh_about;
     const videoUrl = rawVideo
         ? rawVideo.startsWith("http")
@@ -295,7 +294,7 @@ function HomePillars({dataHomePillarspus}: any) {
 
             {showVideo && videoUrl && (
                 <div
-                    className="fixed inset-0 z-[1000] flex items-center flex-col justify-center bg-black/70        "
+                    className="fixed inset-0 z-[100000] flex items-center flex-col justify-center bg-black/70        "
                     onClick={() => setShowVideo(false)}
                 >
                     <div className="bg-white p-4 rounded-[15px] relative ">

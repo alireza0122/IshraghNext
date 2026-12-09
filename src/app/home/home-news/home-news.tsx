@@ -23,7 +23,7 @@ interface HomeNewsProps {
     dataHomeNewspus?: NewsItem[];
 }
 
-function HomeNews({dataHomeNewspus}:HomeNewsProps) {
+function HomeNews({dataHomeNewspus}: HomeNewsProps) {
     return (
 
         <div className={'container mx-auto px-2 sm:px-4'}>
@@ -59,7 +59,7 @@ function HomeNews({dataHomeNewspus}:HomeNewsProps) {
                             breakpoints={{
                                 0: {
                                     slidesPerView: 1.3,
-                                    spaceBetween:30
+                                    spaceBetween: 30
                                 },
                                 640: {
                                     slidesPerView: 2.5,
@@ -79,13 +79,29 @@ function HomeNews({dataHomeNewspus}:HomeNewsProps) {
                             {dataHomeNewspus.map((item, index) => (
                                 <SwiperSlide key={index}>
                                     <div
-                                        className=" border-1  cursor-pointer border-[#D3D3D3] rounded overflow-hidden  rounded-[20px]">
+                                        className="
+                                        my-[10px]
+    relative overflow-hidden cursor-pointer
+    rounded-[20px] border border-[#D3D3D3] bg-white
+
+hover:border-[rgba(24,161,161,0.45)]
+    hover:shadow-[0_16px_36px_rgba(24,161,161,0.16)]
+    before:content-['']
+    before:absolute before:bottom-0   before:right-0
+    before:w-0 before:h-[3px]
+    before:bg-[linear-gradient(90deg,#F9D325_0%,#18A1A1_100%)]
+    before:transition-all before:duration-500
+    group
+    hover:before:w-full
+    hover:translate-y-[-8px]
+  "
+                                    >
                                         <Image
                                             src={item.thump}
                                             alt={item.title}
                                             width={300}
                                             height={200}
-                                            className=" object-cover h-[170px] w-full rounded-t-[20px]"
+                                            className=" object-cover h-[170px] w-full rounded-t-[20px]  group-hover:scale-[1.1]"
                                         />
                                         <div className="p-3 pt-10">
                                             <p className="text-[16px] leading-8 min-h-[50px] line-clamp-2">

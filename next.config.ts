@@ -1,4 +1,3 @@
-
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -14,6 +13,11 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "news.eshraghcreativehouse.ir",
+        pathname: "/uploads/**",
+      },
+      {
+        protocol: "https",
+        hostname: "api.fanoosts.ir",
         pathname: "/uploads/**",
       },
     ],

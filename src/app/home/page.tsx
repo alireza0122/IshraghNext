@@ -21,14 +21,11 @@ async function Home() {
     );
 
     const data = await res.json();
-    console.log(data)
 
-    // console.log(data);
     const dataHomebanner =data.data.page_settings
     const dataHomePillars =data.data.page_settings
-    console.log(dataHomePillars)
     const dataHomeNews =data.data.news.data
-
+    const dataHomeAmar =data.data.page_settings
     return (
         <div>
 
@@ -39,8 +36,8 @@ async function Home() {
             <HomePillars dataHomePillarspus={dataHomePillars}/>
             <HomeNews dataHomeNewspus={dataHomeNews} />
             <HomeDashboard />
-            <HomeAmar />
-            <HomeEscape />
+            <HomeAmar dataHomeAmarpus={dataHomeAmar} />
+            <HomeEscape  />
 
             <HomeColleagues />
         </div>

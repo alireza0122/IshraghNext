@@ -1,9 +1,72 @@
+"use client";
 import React from 'react';
 import Image from "next/image";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faArrowLeft} from "@fortawesome/free-solid-svg-icons";
 
+import {useRef} from "react";
+import gsap from "gsap";
+import {useGSAP} from "@gsap/react";
+import {useIntro} from "@/src/app/IntroProvider";
+
+
 function HomeBanner({dataHomebannerpus}: any) {
+    const logoRef = useRef<HTMLImageElement>(null);
+    const {phase, origin} = useIntro();
+    const mountPhase = useRef(phase);
+
+    useGSAP(() => {
+        const el = logoRef.current;
+        if (!el) return;
+
+        if (phase === "done" && mountPhase.current !== "done") return;
+
+        const mm = gsap.matchMedia();
+
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+            const breathe = () =>
+                gsap.to(el, {
+                    scale: 1.05, duration: 3.2, ease: "sine.inOut",
+                    repeat: -1, yoyo: true, transformOrigin: "50% 50%",
+                });
+
+            if (phase === "loading") {
+                gsap.set(el, {opacity: 0});
+                return;
+            }
+
+            if (phase === "done") {
+                gsap.fromTo(el, {opacity: 0, y: 16}, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.6,
+                    ease: "power2.out",
+                    onComplete: breathe
+                });
+                return;
+            }
+
+            const r = el.getBoundingClientRect();
+            const o = origin.current;
+            const dx = (o?.x ?? window.innerWidth / 2) - (r.left + r.width / 2);
+            const dy = (o?.y ?? window.innerHeight * 0.44) - (r.top + r.height / 2);
+            const s = o ? gsap.utils.clamp(0.5, 1.6, o.w / r.width) : 1.2;
+
+            gsap.set(el, {x: dx, y: dy, scale: s, opacity: 0, transformOrigin: "50% 50%"});
+
+            gsap.timeline()
+                .to(el, {opacity: 1, duration: 0.3, ease: "power1.out"}, 0)
+                .to(el, {x: 0, duration: 1, ease: "power2.inOut"}, 0)
+                .to(el, {y: 0, duration: 1, ease: "back.out(1.4)"}, 0)
+                .to(el, {scale: 1, duration: 1, ease: "power2.inOut"}, 0)
+                .add(breathe);
+        });
+
+        mm.add("(prefers-reduced-motion: reduce)", () => {
+            gsap.set(el, {opacity: 1});
+        });
+    }, {dependencies: [phase]});
+
     return (
         <div
             className="bg-[linear-gradient(263.23deg,rgba(39,189,188,0.14)_0%,rgba(249,211,37,0.14)_100%)]
@@ -103,10 +166,19 @@ function HomeBanner({dataHomebannerpus}: any) {
                 <div className="col-span-12 md:col-span-5 order-0 md:order-1">
                     <div
                         className="flex md:justify-end   w-full flex-col items-center  pt-[30px] lg:pt-0 justify-center">
-                        <Image width={300} height={300}
-                               className="lg:h-auto lg:w-auto md:w-[80%] md:h-full  w-[200px] h-[216px]"
-                               src="/img/logo-banner.svg"
-                               alt="title-top"/>
+                        {/*<Image width={300} height={300}*/}
+                        {/*       className="lg:h-auto lg:w-auto md:w-[80%] md:h-full  w-[200px] h-[216px] will-change-transform"*/}
+                        {/*       src="/img/logo-banner.svg"  ref={logoRef}*/}
+                        {/*       alt="title-top"/>*/}
+                        <Image
+                            ref={logoRef}
+                            width={300}
+                            height={300}
+                            priority
+                            className="relative z-[60] lg:h-auto lg:w-auto md:w-[80%] md:h-full w-[200px] h-[216px] will-change-transform"
+                            src="/img/logo-banner.svg"
+                            alt="title-top"
+                        />
                         <Image width={500} height={400} className="w-[249px]  h-[50px] md:hidden z-5"
                                src="/img/title-top.svg" alt="title-top"/>
 

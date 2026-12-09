@@ -1,13 +1,23 @@
 import React from 'react';
 import Header from "@/src/app/viwes/layout/include/header";
 import Footer from "@/src/app/viwes/layout/include/footer";
+import {IntroProvider} from "@/src/app/IntroProvider";
+import Loading from "@/src/app/loading";
 
 function ComponentLayout({children,}: { children: React.ReactNode; }) {
     return (
         <div>
-            <Header/>
+
+            <IntroProvider>
+
+                <Header/>
+                <Loading />
+
                 {children}
-            <Footer/>
+                <Footer/>
+
+            </IntroProvider>
+
         </div>
     );
 }

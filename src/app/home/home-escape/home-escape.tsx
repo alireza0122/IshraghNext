@@ -5,7 +5,23 @@ import HomeEscapeKarizman from "@/src/app/home/home-escape/ home-escape-karizman
 import HomeEscapeDal from "@/src/app/home/home-escape/home-escape-dal/home-escape-dal";
 import HomeEscapeSogh from "@/src/app/home/home-escape/home-escape-sogh/home-escape-sogh";
 
-function HomeEscape() {
+async function HomeEscape() {
+    const res = await fetch(
+        "https://ishragh.ir/v1/homepage/fanos?page=1&limit=10",
+        {
+            headers: {
+                "Accept": "application/json",
+                "Accept-Language": "fa",
+            },
+            cache: "no-store",
+        }
+    );
+
+    const data = await res.json();
+
+    console.log(data);
+    const dataHomeEscapeFanos =data.data
+
     return (
         <div className={'mt-20'}>
             <div className="flex justify-center">
@@ -15,7 +31,7 @@ function HomeEscape() {
             <section>
                 <div className="flex flex-col gap-10 md:gap-16 w-full">
                     <div className="relative w-full min-w-0">
-                        <HomeEscapeFanos/>
+                        <HomeEscapeFanos dataHomeEscapeFanospus={dataHomeEscapeFanos}/>
                     </div>
 
                     <div className="relative w-full min-w-0">
