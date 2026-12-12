@@ -4,9 +4,9 @@ import HomeEscapeFanos, {
     FanosRow,
     RowType
 } from "@/src/app/home/home-escape/home-escape-fanos/home-escape-fanos";
-import HomeEscapeKarizman from "@/src/app/home/home-escape/ home-escape-karizman/ home-escape-karizman";
 import HomeEscapeDal from "@/src/app/home/home-escape/home-escape-dal/home-escape-dal";
 import HomeEscapeSogh from "@/src/app/home/home-escape/home-escape-sogh/home-escape-sogh";
+import HomeEscapeKarizman from "@/src/app/home/home-escape/ home-escape-karizman/ home-escape-karizman";
 
 const BASE = "https://ishragh.ir/v1/homepage/fanos";
 
@@ -104,41 +104,88 @@ function FanosSkeleton() {
 }
 
 
+//  HomeEscapeKarizman Data
+interface KarizmanResponse {
+    data: any;
+}
+
+
+// HomeEscapeKarizman Data
+
+
 
 
 
 async function HomeEscape() {
+    const [resKarizman, resDal] = await Promise.all([
+        fetch(
+            "https://ishragh.ir/v1/homepage/karizman?page=1&limit=10",
+            {
+                headers: {
+                    Accept: "application/json",
+                    "Accept-Language": "fa",
+                },
+                cache: "no-store",
+            }
+        ),
+        fetch(
+            "https://ishragh.ir/v1/homepage/teams?page=1&limit=10",
+            {
+                headers: {
+                    Accept: "application/json",
+                    "Accept-Language": "fa",
+                },
+                cache: "no-store",
+            }
+        ),
+    ]);
+
+    const jsonKarizman = resKarizman.ok
+        ? await resKarizman.json()
+        : null;
+
+    const jsonDal = resDal.ok
+        ? await resDal.json()
+        : null;
+
+    const dataKarizman = Array.isArray(jsonKarizman?.data?.items)
+        ? jsonKarizman.data.items
+        : [];
+
+    const dataDal = Array.isArray(jsonDal?.data?.items)
+        ? jsonDal.data.items
+        : [];
+
     return (
         <div className="mt-20">
             <div className="flex justify-center">
-                <Titlesection title="گریزی به ارکان اشراق"/>
+                <Titlesection title="گریزی به ارکان اشراق" />
             </div>
 
             <section>
                 <div className="flex flex-col gap-10 md:gap-16 w-full">
 
                     <div className="relative w-full min-w-0">
-                        <Suspense fallback={<FanosSkeleton/>}>
-                            <FanosSection/>
+                        <Suspense fallback={<FanosSkeleton />}>
+                            <FanosSection />
                         </Suspense>
-                        {/*<div className="relative w-full min-w-0">*/}
-                        {/*    <FanosSkeleton />*/}
-                        {/*</div>*/}
                     </div>
 
                     <div className="relative w-full min-w-0">
-                        <Suspense fallback={<div className="h-[400px] animate-pulse bg-gray-100"/>}>
-                            <HomeEscapeKarizman/>
-                        </Suspense>
+                        <HomeEscapeKarizman
+                            karizmanDatapus={dataKarizman}
+                        />
                     </div>
-                    <HomeEscapeDal />
-                    <HomeEscapeSogh />
 
+                    <HomeEscapeDal data={dataDal} />
+
+                    <HomeEscapeSogh />
 
                 </div>
             </section>
         </div>
     );
 }
+
 
 export default HomeEscape;

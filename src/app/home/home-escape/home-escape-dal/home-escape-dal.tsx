@@ -112,8 +112,16 @@ const daldata: DalItem[] = [
     },
 ];
 
-function HomeEscapeDal() {
+interface DataDal {
+    title: string,
+}
 
+interface DalDatapustype {
+    data?: DataDal[] | null;
+}
+
+function HomeEscapeDal({data}: DalDatapustype) {
+    console.log(data)
     return (
         <div>
             <div className={'bg-[#fafafa] py-4  '}>

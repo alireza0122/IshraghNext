@@ -20,6 +20,11 @@ const nextConfig: NextConfig = {
         hostname: "api.fanoosts.ir",
         pathname: "/uploads/**",
       },
+      {
+        protocol: "https",
+        hostname: "api.kariznegar.ir",
+        pathname: "/attachment/**",
+      },
     ],
   },
 };
