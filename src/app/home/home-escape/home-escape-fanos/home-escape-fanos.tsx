@@ -6,7 +6,7 @@ import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {Swiper, SwiperSlide} from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/navigation';
-import {faAngleLeft} from '@fortawesome/free-solid-svg-icons';
+import {faAngleLeft, faAngleRight} from '@fortawesome/free-solid-svg-icons';
 import Link from 'next/link';
 
 export const NimkatIcon = () => (
@@ -36,16 +36,60 @@ export const TaghvimIcon = () => (
     </svg>
 );
 
+const SHAMSI_MONTHS = [
+    'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
+    'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند',
+];
+
+export function formatShamsiDate(shamsi?: string): string {
+    if (!shamsi) return '';
+
+    const [, month, day] = shamsi.split('/');
+    const monthName = SHAMSI_MONTHS[Number(month) - 1];
+
+    if (!monthName || !day) return '';
+
+    return `${Number(day)} ${monthName}`; // مثلا: 5 آبان
+}
+
 export type RowType = 'nimkat' | 'aeen' | 'rozngar';
+
 interface HomeEscapeFanosProps {
     rows: Partial<Record<RowType, FanosRow | null>>;
+
 }
+
 export interface FanosItem {
     title: string;
     thumb: string;
     web_link: string;
     admin: string;
     podcast_count: number;
+    producerLessons?: { data?: { producer?: { thumb?: string } }[] };
+}
+
+export interface AyeneKhaneItem {
+    title: string;
+    thumb: string;
+    web_link: string;
+    title_count: string;
+    first_title: { title: string },
+
+    producerLessons?: { data?: { producer?: { thumb?: string } }[] };
+}
+
+export interface RoznegarItem {
+    title: string;
+    thumb: string;
+    web_link: string;
+    monasebat: string;
+
+    event?: {
+        date?: {
+            shamsi?: string;
+        };
+    };
+
     producerLessons?: { data?: { producer?: { thumb?: string } }[] };
 }
 
@@ -91,7 +135,7 @@ const TAB_CONFIG: Record<RowType, TabStyle> = {
         accentHex: '#6C4DF6',
     },
     rozngar: {
-        label: 'تقویم',
+        label: 'روزنگار',
         icon: <TaghvimIcon/>,
         box: 'bg-[linear-gradient(256.17deg,#2563EB_0%,#22D3EE_98.85%)]',
         reportBtn: 'text-white border-white',
@@ -119,31 +163,224 @@ const PartIcon = () => (
     </svg>
 );
 
+function NimkatSlider({items}: { items: FanosItem[] }) {
+    return (
+        <Swiper
 
-const SwiperSkeleton = () => (
-    <div className="flex gap-3 overflow-hidden py-2">
-        {[1, 2, 3].map((item) => (
-            <div
-                key={item}
-                className="min-w-[260px] h-[289px] bg-white/80
-                rounded-[20px] p-3 animate-pulse"
-            >
-                <div className="w-full h-[150px] bg-gray-200 rounded-xl"/>
+            dir="rtl"
+            navigation
+            rewind
+            spaceBetween={12}
+            slidesPerView={1.2}
+            breakpoints={{
+                0: {slidesPerView: 1.2, spaceBetween: 10},
+                480: {slidesPerView: 1.6, spaceBetween: 12},
+                640: {slidesPerView: 2.1, spaceBetween: 12},
+                768: {slidesPerView: 2.6, spaceBetween: 14},
+                1024: {slidesPerView: 2.1, spaceBetween: 14},
+                1280: {slidesPerView: 2.5, spaceBetween: 16},
+                1536: {slidesPerView: 3.1, spaceBetween: 16},
+            }}
+            className="pb-10"
+        >
+            {items.map((item, index) => (
+                <SwiperSlide key={index}>
+                    <Link href={item.web_link}>
+                        <div
+                            className={`
+                               bg-white 
+                                pb-[15px] p-[12px]
+                                h-[289px] w-full
+                                transition-all duration-300
+                                 
+                                hover:shadow-lg
+                                rounded-[15px]
+                            `}
+                        >
+                            <Image
+                                className="w-full object-cover h-[150px] rounded-[12px]"
+                                src={item.thumb}
+                                alt={item.title}
+                                width={500}
+                                height={500}
+                            />
 
-                <div className="mt-5 space-y-3">
-                    <div className="h-4 bg-gray-200 rounded w-3/4"/>
-                    <div className="h-3 bg-gray-200 rounded w-1/2"/>
-                    <div className="h-3 bg-gray-200 rounded w-1/3"/>
-                </div>
-            </div>
-        ))}
-    </div>
-);
+                            <div className="px-2 pt-[17px]">
+                                <h2 className="text-[#373F47] text-[16px] min-h-[40px] font-bold">
+                                    {item.title}
+                                </h2>
 
-function HomeEscapeFanos({ rows }: HomeEscapeFanosProps) {
+                                <div className="flex gap-2 items-center">
+                                    <img
+                                        src={
+                                            item.producerLessons?.data?.[0]?.producer?.thumb || "/img/teacher.png"
+                                        }
+                                        alt="producer"
+                                        className="w-[24px] h-[24px] rounded-full"
+                                    />
+
+                                    <h3 className="text-[#707070] text-[14px]">
+                                        {item.admin}
+                                    </h3>
+                                </div>
+
+                                <div className="flex items-center gap-[9px] mt-[10px]">
+                                    <PartIcon/>
+
+                                    <h3 className={`  text-[14px] font-bold`}>
+                                        {item.podcast_count}
+                                        <span className="px-1">قسمت</span>
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+                    </Link>
+                </SwiperSlide>
+            ))}
+        </Swiper>
+    );
+}
+
+function AyeneKhaneSlider({items}: { items: AyeneKhaneItem[] }) {
+
+    return (
+        <Swiper
+
+            dir="rtl"
+            navigation
+            rewind
+            spaceBetween={12}
+            loop={true}
+            slidesPerView={1.2}
+            breakpoints={{
+                0: {slidesPerView: 1.2, spaceBetween: 10},
+                480: {slidesPerView: 1.6, spaceBetween: 12},
+                640: {slidesPerView: 2.1, spaceBetween: 12},
+                768: {slidesPerView: 2.6, spaceBetween: 14},
+                1024: {slidesPerView: 2.1, spaceBetween: 14},
+                1280: {slidesPerView: 2.5, spaceBetween: 16},
+                1536: {slidesPerView: 3.1, spaceBetween: 16},
+            }}
+            className=" "
+        >
+            {items.map((item, index) => (
+                <SwiperSlide key={`aeen-${index}`} className="!overflow-visible pt-[80px]">
+                    <Link href={item.web_link} className="block relative min-h-[200px]">
+
+                        <div className="absolute top-[-75px] right-[13px] z-10">
+                            <Image
+                                src={item.thumb}
+                                alt={item.title}
+                                width={500}
+                                height={500}
+                                className="w-[90px] h-[90px] object-contain rounded-[20px]"
+                            />
+                        </div>
+
+                        <div className="bg-white rounded-[20px] p-[13px] pt-[30px] relative">
+                            <h2 className="text-[#373F47] text-[16px] font-bold mt-4 h-[50px] pb-2">
+                                {item.title}
+                            </h2>
+
+                            <div
+                                className="bg-[#F0F0F7] rounded-[10px] h-[62px] p-[10px_15px] flex justify-between items-center">
+                                <div>
+                                    <p className="text-[#707070] text-[14px] mt-2">
+                                        {item.first_title.title}
+                                    </p>
+                                    <p className="text-[12px] text-[#707070] flex gap-1">
+                                        <span>+ </span>
+                                        <span>{item.title_count}</span>
+                                        <span>مطلب دیگر </span>
+                                    </p>
+                                </div>
+                                <div>
+                                    <FontAwesomeIcon icon={faAngleLeft}/>
+                                </div>
+                            </div>
+                        </div>
+
+                    </Link>
+                </SwiperSlide>
+            ))}
+        </Swiper>
+    );
+}
+
+function RoznegarSlider({items}: { items: RoznegarItem[] }) {
+    return (
+        <Swiper
+
+            dir="rtl"
+            navigation
+            rewind
+            spaceBetween={12}
+            loop={true}
+            slidesPerView={1.2}
+            breakpoints={{
+                0: {slidesPerView: 1.2, spaceBetween: 10},
+                480: {slidesPerView: 1.6, spaceBetween: 12},
+                640: {slidesPerView: 2.1, spaceBetween: 12},
+                768: {slidesPerView: 2.6, spaceBetween: 14},
+                1024: {slidesPerView: 2.1, spaceBetween: 14},
+                1280: {slidesPerView: 2.5, spaceBetween: 16},
+                1536: {slidesPerView: 3.1, spaceBetween: 16},
+            }}
+            className=" "
+        >
+            {items.map((item, index) => (
+                <SwiperSlide key={`rozngar-${index}`} className="pt-[80px]">
+                    <Link href={item.web_link} className="block relative">
+
+                        {/* عکس بیرون‌زده */}
+                        <div className="absolute top-[-70px] right-[13px] z-10">
+                            <Image
+                                src={item.thumb}
+                                alt={item.title}
+                                width={500}
+                                height={500}
+                                className="w-[100px] h-[100px] object-cover rounded-[20px] shadow-md"
+                            />
+                        </div>
+
+                        <div className="bg-white rounded-[20px] p-[13px] pt-[45px] min-h-[160px] relative">
+
+                            <div
+                                className="bg-[#FFEEF0] rounded-[10px] min-h-[56px] px-[15px] py-[10px] flex justify-between items-center gap-2">
+                                <h2 className="text-[#373F47] text-[16px] font-bold line-clamp-2 min-h-[45px]">
+                                    {item.title}
+                                </h2>
+                                <FontAwesomeIcon
+                                    icon={faAngleLeft}
+                                    className="text-[#F0687C] shrink-0"
+                                />
+                            </div>
+
+
+                            <div className="flex items-center justify-between    mt-4 px-1 gap-4 ">
+                                <p className="text-[#F0687C] text-[14px] font-bold shrink-0 ms-2 ">
+                                    {formatShamsiDate(item.event?.date?.shamsi)}
+                                </p>
+                                <h3 className="text-[#707070] text-[14px] line-clamp-1">
+                                    {item.monasebat}
+                                </h3>
+
+                            </div>
+                        </div>
+
+                    </Link>
+                </SwiperSlide>
+            ))}
+        </Swiper>
+    );
+}
+
+
+function HomeEscapeFanos({rows}: HomeEscapeFanosProps) {
     const [activeType, setActiveType] = useState<RowType>('nimkat');
 
     const safeRows = rows ?? {};
+
 
     const availableTabs = TAB_ORDER.filter(
         (type) => (safeRows[type]?.items?.length ?? 0) > 0
@@ -281,7 +518,7 @@ function HomeEscapeFanos({ rows }: HomeEscapeFanosProps) {
 
                     <div className="col-span-12 lg:col-span-8  ">
                         <div
-                            className="flex flex-col box-data bg-[linear-gradient(256.17deg,#159B80_0%,#FE916A_98.85%)] ps-[10px] md:ps-[24px] lg:ps-[30px]  lg:rounded-[20px] gap-10 py-6">
+                            className="flex flex-col h-[400px] box-data bg-[linear-gradient(256.17deg,#159B80_0%,#FE916A_98.85%)] ps-[10px] md:ps-[24px] lg:ps-[30px]  lg:rounded-[20px] gap-10 py-6">
                             <div className="flex justify-between text-white md:mx-4 lg:mx-4">
                                 <h1 className={'font-[700] text-[16px] text-[#FFFFFF]'}>
                                     {currentRow.title}
@@ -295,79 +532,20 @@ function HomeEscapeFanos({ rows }: HomeEscapeFanosProps) {
                             <div>
 
 
+                                <>
+                                    {currentType === 'nimkat' && (
+                                        <NimkatSlider items={currentRow.items}/>
+                                    )}
 
-                                    <Swiper
-                                        key={`rtl-swiper-${currentType}`}
-                                        dir="rtl"
-                                        navigation
-                                        rewind
-                                        spaceBetween={12}
-                                        slidesPerView={1.2}
-                                        breakpoints={{
-                                            0: {slidesPerView: 1.2, spaceBetween: 10},
-                                            480: {slidesPerView: 1.6, spaceBetween: 12},
-                                            640: {slidesPerView: 2.1, spaceBetween: 12},
-                                            768: {slidesPerView: 2.6, spaceBetween: 14},
-                                            1024: {slidesPerView: 2.1, spaceBetween: 14},
-                                            1280: {slidesPerView: 2.5, spaceBetween: 16},
-                                            1536: {slidesPerView: 3.1, spaceBetween: 16},
-                                        }}
-                                        className="pb-10"
-                                    >
-                                        {currentRow.items.map((item, index) => (
-                                            <SwiperSlide key={`${currentType}-${index}`}>
-                                                <Link href={item.web_link}>
-                                                    <div
-                                                        className={`
-                                ${style.card}
-                                pb-[15px] p-[12px]
-                                h-[289px] w-full
-                                transition-all duration-300
-                                hover:-translate-y-1
-                                hover:shadow-lg
-                            `}
-                                                    >
-                                                        <Image
-                                                            className="w-full object-cover h-[150px] rounded-[12px]"
-                                                            src={item.thumb}
-                                                            alt={item.title}
-                                                            width={500}
-                                                            height={500}
-                                                        />
+                                    {currentType === 'aeen' && (
+                                        <AyeneKhaneSlider items={currentRow.items}/>
+                                    )}
 
-                                                        <div className="px-2 pt-[17px]">
-                                                            <h2 className="text-[#373F47] text-[16px] min-h-[40px] font-bold">
-                                                                {item.title}
-                                                            </h2>
+                                    {currentType === 'rozngar' && (
+                                        <RoznegarSlider items={currentRow.items}/>
+                                    )}
+                                </>
 
-                                                            <div className="flex gap-2 items-center">
-                                                                <img
-                                                                    src={
-                                                                        item.producerLessons?.data?.[0]?.producer?.thumb || "/img/teacher.png"
-                                                                    }
-                                                                    alt="producer"
-                                                                    className="w-[24px] h-[24px] rounded-full"
-                                                                />
-
-                                                                <h3 className="text-[#707070] text-[14px]">
-                                                                    {item.admin}
-                                                                </h3>
-                                                            </div>
-
-                                                            <div className="flex items-center gap-[9px] mt-[10px]">
-                                                                <PartIcon/>
-
-                                                                <h3 className={`${style.accent} text-[14px] font-bold`}>
-                                                                    {item.podcast_count}
-                                                                    <span className="px-1">قسمت</span>
-                                                                </h3>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </Link>
-                                            </SwiperSlide>
-                                        ))}
-                                    </Swiper>
 
                             </div>
                         </div>

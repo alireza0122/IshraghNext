@@ -171,7 +171,15 @@ export default function Loading({minMs = 700, maxMs = 10000, onDone}: Props) {
     const meter = useRef<HTMLDivElement>(null);
 
     if (gone) return null;
+        if (process.env.NODE_ENV === 'development') {
+            return null;
+        }
 
+        return (
+            <div className="flex min-h-screen items-center justify-center">
+                {/* کد لودینگ فعلی خودت را اینجا قرار بده */}
+            </div>
+        );
     return (
         <div
             ref={root}
@@ -268,4 +276,5 @@ export default function Loading({minMs = 700, maxMs = 10000, onDone}: Props) {
             </div>
         </div>
     );
+
 }
