@@ -25,7 +25,7 @@ function HomeEscapeKarizman({karizmanDatapus}: karizmanDatapustype) {
         <div className={'bg-[#fafafa] py-4  '}>
             <div className={'@container-normal lg:container lg:mx-auto w-full     xl:px-28'}>
 
-                <div className="grid grid-cols-12 gap-4 lg:gap-0 xl:h-100 items-center  ">
+                <div className="grid grid-cols-12 gap-4 lg:gap-0   items-center  ">
                     <div className="col-span-12 lg:col-span-4">
 
                         <div className="flex flex-col">
@@ -91,19 +91,19 @@ function HomeEscapeKarizman({karizmanDatapus}: karizmanDatapustype) {
                                                     <div
                                                         className=" translate-y-[-45px] relative isolate w-[150px] h-[150px] md:w-[110px] md:h-[110px] shrink-0 rounded-[15px] overflow-hidden bg-white flex items-center justify-center shadow-[0_0_10px_1px_#7e7a79] transition-transform duration-500 group-hover:translate-y-[-40px]">
                                                         <Image
-                                                            className="absolute inset-0 z-0 w-100 h-[130px] object-cover blur-sm object-cover  pointer-events-none"
+                                                            className="absolute inset-0 z-0 w-100 h-[130px] object-cover blur-sm    pointer-events-none"
                                                             src={item.poster}
                                                             alt={item.title}
                                                             aria-hidden="true"
                                                             width={200}
                                                             height={200}
                                                         />
-                                                        <Image
-                                                            className="relative z-10 w-[99%] h-[60%]  object- rounded-[12px]"
+                                                        <img
+                                                            className="relative z-10 w-[99%] h-[70%] lg:h-[60%]    rounded-[12px]"
                                                             src={item.poster}
                                                             alt={item.title}
-                                                            width={500}
-                                                            height={500}
+                                                            // width={500}
+                                                            // height={500}
                                                         />
                                                     </div>
 

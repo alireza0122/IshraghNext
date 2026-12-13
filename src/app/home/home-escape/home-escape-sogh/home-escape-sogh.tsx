@@ -4,85 +4,19 @@ import Image from "next/image";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faAngleLeft} from "@fortawesome/free-solid-svg-icons";
 import {Swiper, SwiperSlide} from "swiper/react";
-import './home-escape-sogh.css'
+import './home-escape-sogh.css';
+import {SOGH_TABS, SoghTabType, SoghRows} from "./sogh-tabs";
 
-type DataTypeSoog = {
-    img: string;
-    title: string;
-    melli: string;
-    melliNumber: number;
-    date: string;
+const SITE = "https://ishragh.ir";
+
+const imgUrl = (path?: string) =>
+    path ? `${SITE}/${path.replace(/^\/+/, '')}` : '/img/placeholder.png';
+
+const TABS: Record<SoghTabType, { label: string; heading: string }> = {
+    kalajg: {label: 'شرکت‌های خلاق', heading: 'شرکت های خلاق اشراق'},
+    fandalan: {label: 'فن‌دالان', heading: 'دالان تبادل فناوری و نوآوری'},
 };
 
-interface TabData {
-    key: TabKey,
-    label: string,
-    heading: string,
-    countLabel: string,
-    items: DataTypeSoog[],
-}
-
-
-const Soogdata: DataTypeSoog[] = [
-    {
-        img: '/img/tljKRLhLCtda8mWVmrTntbX43RT4uQ2AmIuVwxOs.png',
-        title: 'موسسه قرآنی تسنیم لنجان',
-        melli: 'شناسه ملی',
-        melliNumber: 10980211432,
-        date: ' 1401/03/27   15 آذرماه 1400 ',
-    },
-    {
-        img: '/img/IMuevppK6Jgvlrv1jQkC9kL2gZHRDv2U3Y1rHLc8.jpg',
-        title: 'موسسه قرآنی تسنیم لنجان',
-        melli: 'شناسه ملی',
-        melliNumber: 10980211432,
-        date: ' 1401/03/27   15 آذرماه 1400 ',
-    },
-    {
-        img: '/img/IMuevppK6Jgvlrv1jQkC9kL2gZHRDv2U3Y1rHLc8.jpg',
-        title: 'موسسه قرآنی تسنیم لنجان',
-        melli: 'شناسه ملی',
-        melliNumber: 10980211432,
-        date: ' 1401/03/27   15 آذرماه 1400 ',
-    },
-    {
-        img: '/img/IMuevppK6Jgvlrv1jQkC9kL2gZHRDv2U3Y1rHLc8.jpg',
-        title: 'موسسه قرآنی تسنیم لنجان',
-        melli: 'شناسه ملی',
-        melliNumber: 10980211432,
-        date: ' 1401/03/27   15 آذرماه 1400 ',
-    },
-];
-const fandalan: DataTypeSoog[] = [
-    {
-        img: '/img/IMuevppK6Jgvlrv1jQkC9kL2gZHRDv2U3Y1rHLc8.jpg',
-        title: '    قرآنی تسنیم لنجان',
-        melli: 'شناسه ملی',
-        melliNumber: 10980211432,
-        date: ' 1401/03/27   15 آذرماه 1400 ',
-    },
-
-];
-
-
-const TABS: TabData[] = [
-    {
-        key: 'kalajg',
-        label: 'شرکت‌های خلاق',
-        heading: 'شرکت های خلاق اشراق',
-        countLabel: '12 شرکت',
-        items: Soogdata,
-    },
-    {
-        key: 'fandalan',
-        label: 'فن‌دالان',
-        heading: 'دالان تبادل فناوری و نوآوری',
-        countLabel: '0 شرکت',
-        items: fandalan,
-    },
-];
-
-type TabKey = 'kalajg' | 'fandalan';
 
 const Creative = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none">
@@ -121,19 +55,19 @@ const Corridortechnique = () => (
 
 );
 
-const TAB_ICONS: Record<TabKey, React.ReactNode> = {
+const TAB_ICONS: Record<SoghTabType, React.ReactNode> = {
     kalajg: <Creative/>,
     fandalan: <Corridortechnique/>,
 };
 
-function HomeEscapeSogh() {
-    const [activeTab, setActiveTab] = useState<TabKey>('kalajg');
-    const currentTab = TABS.find((t) => t.key === activeTab) ?? TABS[0];
-
+function HomeEscapeSogh({rows}: { rows: SoghRows }) {
+    const [activeTab, setActiveTab] = useState<SoghTabType>('kalajg');
+    const currentTab = TABS[activeTab];
+    const items = rows[activeTab] ?? [];
     return (
         <div className={'bg-[#fafafa] py-4   '}>
             <div className={'@container-normal lg:container lg:mx-auto   xl:px-28'}>
-                <div className="  grid grid-cols-12  gap-4  xl:gap-0 xl:h-100 items-center lg:px-2 ">
+                <div className="  grid grid-cols-12  gap-4  xl:gap-2   items-center lg:px-2 ">
                     <div className="col-span-12 lg:col-span-4  px-4">
                         <div className="flex  flex-col items-center justify-between gap-2">
                             <div className={'flex  flex-col justify-center items-center '}>
@@ -245,13 +179,13 @@ function HomeEscapeSogh() {
                             <div className="flex justify-center">
                                 <div className="container mx-auto px-8 lg:px-10 mt-2">
                                     <div className="grid grid-cols-12 align-middle ">
-                                        {TABS.map((tab) => {
-                                            const isActive = tab.key === activeTab;
+                                        {SOGH_TABS.map((key) => {
+                                            const isActive = key === activeTab;
                                             return (
-                                                <div className="col-span-6" key={tab.key}>
+                                                <div className="col-span-6" key={key}>
                                                     <button
                                                         type="button"
-                                                        onClick={() => setActiveTab(tab.key)}
+                                                        onClick={() => setActiveTab(key)}
                                                         aria-pressed={isActive}
                                                         className="flex w-full flex-col items-center justify-center gap-[8px] cursor-pointer group"
                                                     >
@@ -263,7 +197,7 @@ function HomeEscapeSogh() {
                                                                     : 'text-[#00C0D1] border-[#D3D3D3] shadow-[2px_2px_4px_rgba(193,193,193,0.3)] group-hover:text-[#16c1d0] group-hover:border-[#16c1d0]/50',
                                                             ].join(' ')}
                                                         >
-                                                            {TAB_ICONS[tab.key]}
+                                                            {TAB_ICONS[key]}
                                                         </div>
                                                         <span
                                                             className={[
@@ -271,7 +205,7 @@ function HomeEscapeSogh() {
                                                                 isActive ? 'text-[#00C0D1]' : 'text-[#707070] group-hover:text-[#00C0D1]',
                                                             ].join(' ')}
                                                         >
-                                                        {tab.label}
+                                                                                                              {TABS[key].label}
                                                     </span>
                                                     </button>
                                                 </div>
@@ -286,7 +220,7 @@ function HomeEscapeSogh() {
 
                     <div className="col-span-12 lg:col-span-8  ">
                         <div
-                            className=" bg-[linear-gradient(259.04deg,#01AFBA_0%,#5F64B1_100%)] ps-[10px] md:ps-[24px] lg:ps-[30px] lg:rounded-[20px]   py-6  ">
+                            className=" bg-[linear-gradient(259.04deg,#01AFBA_0%,#5F64B1_100%)] ps-[10px] md:ps-[24px] lg:ps-[30px] lg:rounded-[20px]  min-h-[356px]  py-6  ">
                             <div className="flex justify-between items-center px-[29px]">
                                 <div className="flex gap-3 lg:gap-2 align-center">
                                     <div className="">
@@ -308,129 +242,210 @@ function HomeEscapeSogh() {
 
                                     <button
                                         className={'text-[14px] text-[#FFFFFF] font-[700] border-1 border-[#FFFFFF] p-[4px_16px] rounded-[15px]'}>
-                                        {currentTab.countLabel}
+                                        {items.length}
+                                        <span className={'ps-1'}>
+                                            شرکت
+                                        </span>
                                     </button>
 
                                 </div>
                             </div>
 
 
-                            <div className="pt-2 ms-[5px] lg:ms-[30px] mt-2">
-                                <Swiper
-                                    className="swiper-sogh w-full"
-                                    dir="rtl"
-                                    slidesPerView={1}
-                                    spaceBetween={12}
-                                    breakpoints={{
-                                        480: {
-                                            slidesPerView: 1.1,
-                                            spaceBetween: 12,
-                                        },
-                                        640: {
-                                            slidesPerView: 1.5,
-                                            spaceBetween: 15,
-                                        },
-                                        768: {
-                                            slidesPerView: 1.8,
-                                            spaceBetween: 15,
-                                        },
-                                        1024: {
-                                            slidesPerView: 2.1,
-                                            spaceBetween: 15,
-                                        },
-                                        1280: {
-                                            slidesPerView: 1.8,
-                                            spaceBetween: 20,
-                                        },
-                                        1380: {
-                                            slidesPerView: 2.5,
-                                            spaceBetween: 20,
-                                        },
-                                    }}
-                                    loop={currentTab.items.length > 1}
-                                    grabCursor
-                                >
-                                    {
-                                        currentTab.items.map((item, index) => (
+                            <div className="pt-2  mt-2">
+                                {items.length === 0 ? (
 
-                                            <SwiperSlide key={index} className="!h-auto">
-                                                <div className="w-full w-[392px]   overflow-visible ">
-                                                    <div className="flex   items-end    ">
-                                                        <div
-                                                            className=" w-[30%] h-[58px] bg-white rounded-t-[15px]"/>
+                                    <div className={'flex justify-center'}>
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="200"
+                                            height="200"
+                                            viewBox="0 0 120 120"
+                                            fill="none"
+                                            aria-hidden="true"
+                                        >
+                                            {/* سایه‌ی زیر پوشه: با حرکت پوشه کوچک و بزرگ می‌شود */}
+                                            <ellipse cx="60" cy="104" rx="24" ry="4" fill="#000" opacity="0.18">
+                                                <animate attributeName="rx" values="24;18;24" dur="3s" repeatCount="indefinite"
+                                                         calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" keyTimes="0;0.5;1"/>
+                                                <animate attributeName="opacity" values="0.18;0.1;0.18" dur="3s" repeatCount="indefinite"
+                                                         calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" keyTimes="0;0.5;1"/>
+                                            </ellipse>
 
-                                                        <div
-                                                            className="relative mx-auto   px-2 pb-4  w-[40%] flex justify-center">
-                                                            <Image
-                                                                className="w-[40%]   w-[90px] xl:w-[88px] rounded-[12px] border border-[#F4F4F4]     "
-                                                                src={item.img}
-                                                                alt={item.title}
-                                                                width={500}
-                                                                height={500}
-                                                            />
+                                            {/* گروه پوشه: بالا و پایین می‌رود */}
+                                            <g>
+                                                <animateTransform
+                                                    attributeName="transform"
+                                                    type="translate"
+                                                    values="0 0;0 -6;0 0"
+                                                    dur="3s"
+                                                    repeatCount="indefinite"
+                                                    calcMode="spline"
+                                                    keySplines="0.4 0 0.6 1;0.4 0 0.6 1"
+                                                    keyTimes="0;0.5;1"
+                                                />
+
+                                                {/* پشت پوشه */}
+                                                <path
+                                                    d="M22 38a6 6 0 0 1 6-6h18l8 9h38a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6V38z"
+                                                    fill="white"
+                                                    opacity="0.45"
+                                                />
+
+                                                {/* برگه‌ی نیمه‌شفاف که کمی بالا و پایین می‌شود */}
+                                                <rect x="34" y="46" width="52" height="30" rx="4" fill="white" opacity="0.7">
+                                                    <animate attributeName="y" values="46;42;46" dur="3s" repeatCount="indefinite"/>
+                                                </rect>
+                                                <path d="M42 56h36M42 64h22" stroke="#00C0D1" strokeWidth="3" strokeLinecap="round" opacity="0.8"/>
+
+                                                {/* جلوی پوشه */}
+                                                <path
+                                                    d="M22 52a6 6 0 0 1 6-6h64a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6V52z"
+                                                    fill="white"
+                                                    opacity="0.9"
+                                                />
+                                                <path d="M50 70h20" stroke="#00C0D1" strokeWidth="3.5" strokeLinecap="round" opacity="0.6"/>
+                                            </g>
+
+                                            {/* ذرات چشمک‌زن */}
+                                            <circle cx="18" cy="26" r="2.5" fill="white">
+                                                <animate attributeName="opacity" values="0.2;1;0.2" dur="2.4s" repeatCount="indefinite"/>
+                                                <animate attributeName="r" values="1.5;3;1.5" dur="2.4s" repeatCount="indefinite"/>
+                                            </circle>
+                                            <circle cx="104" cy="34" r="2" fill="white">
+                                                <animate attributeName="opacity" values="0.2;1;0.2" dur="2.4s" begin="0.8s" repeatCount="indefinite"/>
+                                                <animate attributeName="r" values="1;2.8;1" dur="2.4s" begin="0.8s" repeatCount="indefinite"/>
+                                            </circle>
+                                            <circle cx="96" cy="86" r="2" fill="white">
+                                                <animate attributeName="opacity" values="0.2;1;0.2" dur="2.4s" begin="1.6s" repeatCount="indefinite"/>
+                                                <animate attributeName="r" values="1;2.6;1" dur="2.4s" begin="1.6s" repeatCount="indefinite"/>
+                                            </circle>
+                                        </svg>
+                                    </div>
+
+                                ) : (
+
+                                    <Swiper
+                                        className="swiper-sogh w-full"
+                                        key={activeTab}
+                                        dir="rtl"
+                                        slidesPerView={1}
+                                        spaceBetween={12}
+                                        breakpoints={{
+                                            480: {
+                                                slidesPerView: 1.1,
+                                                spaceBetween: 12,
+                                            },
+                                            640: {
+                                                slidesPerView: 1.5,
+                                                spaceBetween: 15,
+                                            },
+                                            768: {
+                                                slidesPerView: 1.8,
+                                                spaceBetween: 15,
+                                            },
+                                            1024: {
+                                                slidesPerView: 2.1,
+                                                spaceBetween: 15,
+                                            },
+                                            1280: {
+                                                slidesPerView: 1.8,
+                                                spaceBetween: 20,
+                                            },
+                                            1380: {
+                                                slidesPerView: 2.5,
+                                                spaceBetween: 20,
+                                            },
+                                        }}
+                                        loop={items.length > 4}
+                                        grabCursor
+                                    >
+                                        {
+                                            items.map((item, index) => (
+
+                                                <SwiperSlide key={item.id ?? index} className="!h-auto">
+                                                    <div className="w-full max-w-[392px] overflow-visible">
+                                                        <div className="flex   items-end    ">
                                                             <div
-                                                                className="absolute   object-contain right-0 bottom-0  z-50  imgTo  "/>
+                                                                className=" w-[42%] h-[58px] bg-white rounded-t-[15px]"/>
+
                                                             <div
-                                                                className="absolute   object-contain left-0 bottom-0 z-50     img   "/>
+                                                                className="relative mx-auto   px-2 pb-2  w-[40%] flex justify-center">
+                                                                <div className="w-[90px] h-[90px]">
+                                                                    <img
+                                                                        src={imgUrl(item.thump)}
+                                                                        alt={item.title}
+                                                                        className="  object-contain  w-[90px] xl:h-[90px] xl:w-[88px] rounded-[12px] border border-[#F4F4F4]    bg-white "
+                                                                        // width={500}
+                                                                        // height={500}
+                                                                    />
+                                                                </div>
+                                                                <div
+                                                                    className="absolute   object-contain right-[-1px] bottom-[-3px]  z-50  imgTo  "/>
+                                                                <div
+                                                                    className="absolute   object-contain left-[-1px] bottom-[-3px] z-50     img   "/>
+                                                            </div>
+                                                            <div
+                                                                className=" w-[42%] h-[58px] bg-white rounded-t-[15px]"/>
                                                         </div>
                                                         <div
-                                                            className=" w-[30%] h-[58px] bg-white rounded-t-[15px]"/>
-                                                    </div>
-                                                    <div
-                                                        className="relative bg-white rounded-b-[20px] max-h-[201px] p-[21px]">
+                                                            className="relative bg-white rounded-b-[20px] max-h-[201px] p-[21px]">
 
-                                                        <div className="flex items-center justify-center mb-3">
-                                                            <h3 className="text-[16px] font-bold text-[#5E5873]">
-                                                                {item.title}
-                                                            </h3>
-                                                        </div>
+                                                            <div className="flex items-center justify-center mb-3">
+                                                                <h3 className="text-[16px] font-bold text-[#5E5873]">
+                                                                    {item.title}
+                                                                </h3>
+                                                            </div>
 
-                                                        <div className="border-y border-[#00C0D1]">
-                                                            <div className="flex justify-between my-[10px] ">
+                                                            <div className="border-y border-[#00C0D1]">
+                                                                <div className="flex justify-between my-[10px] ">
                                                                 <span className="text-[#00C0D1] text-[14px]">
-                                                                    {item.melli}
+
+                                                                    شناسه ملی
                                                                 </span>
 
-                                                                <span className="text-[#00C0D1] text-[14px]">
-                                                                    {item.melliNumber}
+                                                                    <span className="text-[#00C0D1] text-[14px]">
+                                                                    {item.national_code}
+
                                                                 </span>
+                                                                </div>
+                                                            </div>
+                                                            <div
+                                                                className="text-[#707070] text-[14px] flex items-center gap-1 mt-3  justify-center">
+                                                                <svg
+                                                                    xmlns="http://www.w3.org/2000/svg"
+                                                                    width="16"
+                                                                    height="16"
+                                                                    viewBox="0 0 16 16"
+                                                                    fill="none"
+                                                                    className="shrink-0"
+                                                                >
+                                                                    <path
+                                                                        d="M12.6667 1.33333H12V0.666667C12 0.489856 11.9298 0.320286 11.8047 0.195262C11.6797 0.0702379 11.5101 0 11.3333 0C11.1565 0 10.987 0.0702379 10.8619 0.195262C10.7369 0.320286 10.6667 0.489856 10.6667 0.666667V1.33333H5.33333V0.666667C5.33333 0.489856 5.2631 0.320286 5.13807 0.195262C5.01305 0.0702379 4.84348 0 4.66667 0C4.48986 0 4.32029 0.0702379 4.19526 0.195262C4.07024 0.320286 4 0.489856 4 0.666667V1.33333H3.33333C2.4496 1.33439 1.60237 1.68592 0.97748 2.31081C0.352588 2.93571 0.00105857 3.78294 0 4.66667L0 12.6667C0.00105857 13.5504 0.352588 14.3976 0.97748 15.0225C1.60237 15.6474 2.4496 15.9989 3.33333 16H12.6667C13.5504 15.9989 14.3976 15.6474 15.0225 15.0225C15.6474 14.3976 15.9989 13.5504 16 12.6667V4.66667C15.9989 3.78294 15.6474 2.93571 15.0225 2.31081C14.3976 1.68592 13.5504 1.33439 12.6667 1.33333ZM1.33333 4.66667C1.33333 4.13623 1.54405 3.62753 1.91912 3.25245C2.29419 2.87738 2.8029 2.66667 3.33333 2.66667H12.6667C13.1971 2.66667 13.7058 2.87738 14.0809 3.25245C14.456 3.62753 14.6667 4.13623 14.6667 4.66667V5.33333H1.33333V4.66667ZM12.6667 14.6667H3.33333C2.8029 14.6667 2.29419 14.456 1.91912 14.0809C1.54405 13.7058 1.33333 13.1971 1.33333 12.6667V6.66667H14.6667V12.6667C14.6667 13.1971 14.456 13.7058 14.0809 14.0809C13.7058 14.456 13.1971 14.6667 12.6667 14.6667Z"
+                                                                        fill="#707070"
+                                                                    />
+                                                                    <path
+                                                                        d="M8 11C8.55228 11 9 10.5523 9 10C9 9.44772 8.55228 9 8 9C7.44772 9 7 9.44772 7 10C7 10.5523 7.44772 11 8 11Z"
+                                                                        fill="#707070"
+                                                                    />
+                                                                    <path
+                                                                        d="M4.66669 11C5.21897 11 5.66669 10.5523 5.66669 10C5.66669 9.44772 5.21897 9 4.66669 9C4.1144 9 3.66669 9.44772 3.66669 10C3.66669 10.5523 4.1144 11 4.66669 11Z"
+                                                                        fill="#707070"
+                                                                    />
+                                                                    <path
+                                                                        d="M11.3333 11C11.8856 11 12.3333 10.5523 12.3333 10C12.3333 9.44772 11.8856 9 11.3333 9C10.781 9 10.3333 9.44772 10.3333 10C10.3333 10.5523 10.781 11 11.3333 11Z"
+                                                                        fill="#707070"
+                                                                    />
+                                                                </svg>
+                                                                <span>{item.date}</span>
                                                             </div>
                                                         </div>
-                                                        <div
-                                                            className="text-[#707070] text-[14px] flex items-center gap-1 mt-3  justify-center">
-                                                            <svg
-                                                                xmlns="http://www.w3.org/2000/svg"
-                                                                width="16"
-                                                                height="16"
-                                                                viewBox="0 0 16 16"
-                                                                fill="none"
-                                                                className="shrink-0"
-                                                            >
-                                                                <path
-                                                                    d="M12.6667 1.33333H12V0.666667C12 0.489856 11.9298 0.320286 11.8047 0.195262C11.6797 0.0702379 11.5101 0 11.3333 0C11.1565 0 10.987 0.0702379 10.8619 0.195262C10.7369 0.320286 10.6667 0.489856 10.6667 0.666667V1.33333H5.33333V0.666667C5.33333 0.489856 5.2631 0.320286 5.13807 0.195262C5.01305 0.0702379 4.84348 0 4.66667 0C4.48986 0 4.32029 0.0702379 4.19526 0.195262C4.07024 0.320286 4 0.489856 4 0.666667V1.33333H3.33333C2.4496 1.33439 1.60237 1.68592 0.97748 2.31081C0.352588 2.93571 0.00105857 3.78294 0 4.66667L0 12.6667C0.00105857 13.5504 0.352588 14.3976 0.97748 15.0225C1.60237 15.6474 2.4496 15.9989 3.33333 16H12.6667C13.5504 15.9989 14.3976 15.6474 15.0225 15.0225C15.6474 14.3976 15.9989 13.5504 16 12.6667V4.66667C15.9989 3.78294 15.6474 2.93571 15.0225 2.31081C14.3976 1.68592 13.5504 1.33439 12.6667 1.33333ZM1.33333 4.66667C1.33333 4.13623 1.54405 3.62753 1.91912 3.25245C2.29419 2.87738 2.8029 2.66667 3.33333 2.66667H12.6667C13.1971 2.66667 13.7058 2.87738 14.0809 3.25245C14.456 3.62753 14.6667 4.13623 14.6667 4.66667V5.33333H1.33333V4.66667ZM12.6667 14.6667H3.33333C2.8029 14.6667 2.29419 14.456 1.91912 14.0809C1.54405 13.7058 1.33333 13.1971 1.33333 12.6667V6.66667H14.6667V12.6667C14.6667 13.1971 14.456 13.7058 14.0809 14.0809C13.7058 14.456 13.1971 14.6667 12.6667 14.6667Z"
-                                                                    fill="#707070"
-                                                                />
-                                                                <path
-                                                                    d="M8 11C8.55228 11 9 10.5523 9 10C9 9.44772 8.55228 9 8 9C7.44772 9 7 9.44772 7 10C7 10.5523 7.44772 11 8 11Z"
-                                                                    fill="#707070"
-                                                                />
-                                                                <path
-                                                                    d="M4.66669 11C5.21897 11 5.66669 10.5523 5.66669 10C5.66669 9.44772 5.21897 9 4.66669 9C4.1144 9 3.66669 9.44772 3.66669 10C3.66669 10.5523 4.1144 11 4.66669 11Z"
-                                                                    fill="#707070"
-                                                                />
-                                                                <path
-                                                                    d="M11.3333 11C11.8856 11 12.3333 10.5523 12.3333 10C12.3333 9.44772 11.8856 9 11.3333 9C10.781 9 10.3333 9.44772 10.3333 10C10.3333 10.5523 10.781 11 11.3333 11Z"
-                                                                    fill="#707070"
-                                                                />
-                                                            </svg>
-                                                            <span>{item.date}</span>
-                                                        </div>
                                                     </div>
-                                                </div>
-                                            </SwiperSlide>
-                                        ))
-                                    }
-                                </Swiper>
+                                                </SwiperSlide>
+                                            ))
+                                        }
+                                    </Swiper>
+                                )}
                             </div>
                         </div>
 

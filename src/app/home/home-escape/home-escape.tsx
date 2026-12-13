@@ -1,26 +1,29 @@
 import React, {Suspense} from 'react';
 import Titlesection from "@/src/app/viwes/shared/titlesection";
-import HomeEscapeFanos, {
-    FanosRow,
-    RowType
-} from "@/src/app/home/home-escape/home-escape-fanos/home-escape-fanos";
+import HomeEscapeFanos, {FanosRow, RowType} from "@/src/app/home/home-escape/home-escape-fanos/home-escape-fanos";
+import HomeEscapeKarizman from "@/src/app/home/home-escape/home-escape-karizman/home-escape-karizman";
 import HomeEscapeDal from "@/src/app/home/home-escape/home-escape-dal/home-escape-dal";
 import HomeEscapeSogh from "@/src/app/home/home-escape/home-escape-sogh/home-escape-sogh";
-import HomeEscapeKarizman from "@/src/app/home/home-escape/ home-escape-karizman/ home-escape-karizman";
+import {SOGH_TABS, SoghTabType, SoghItem, SoghRows} from "@/src/app/home/home-escape/home-escape-sogh/sogh-tabs";
 
-const BASE = "https://ishragh.ir/v1/homepage/fanos";
+const API = "https://ishragh.ir/v1/homepage";
+const BASE = `${API}/fanos`;
+const BASE_SOGH = `${API}/foursogh`;
+
+const COMMON_HEADERS = {
+    Accept: "application/json",
+    "Accept-Language": "fa",
+};
+
+/* ===================== Fanos ===================== */
 
 async function fetchRow(rowType?: string): Promise<FanosRow | null> {
     const params = new URLSearchParams({page: "1", limit: "10"});
-
     if (rowType) params.set("row_type", rowType);
 
     try {
         const res = await fetch(`${BASE}?${params.toString()}`, {
-            headers: {
-                Accept: "application/json",
-                "Accept-Language": "fa",
-            },
+            headers: COMMON_HEADERS,
             cache: "no-store",
         });
 
@@ -32,7 +35,6 @@ async function fetchRow(rowType?: string): Promise<FanosRow | null> {
         return null;
     }
 }
-
 
 async function FanosSection() {
     const [nimkat, aeen, rozngar] = await Promise.all([
@@ -53,7 +55,7 @@ async function FanosSection() {
 function FanosSkeleton() {
     return (
         <div className="bg-[#fafafa] py-8 ">
-            <div className="container mx-auto px-10   xl:px-28">
+            <div className="container mx-auto px-10 xl:px-28">
                 <div className="grid grid-cols-12 gap-4 animate-pulse items-center">
                     <div className="col-span-12 lg:col-span-4 flex flex-col items-center gap-4">
                         <div className="flex flex-col gap-10 justify-center items-center">
@@ -70,7 +72,6 @@ function FanosSkeleton() {
                                 ))}
                             </div>
                         </div>
-
                     </div>
 
                     <div className="col-span-12 lg:col-span-8 rounded-[20px] bg-gray-200 p-6">
@@ -79,16 +80,12 @@ function FanosSkeleton() {
                             <div className="w-20 h-5 rounded-[20px] p-3 bg-gray-300 mb-8"/>
                         </div>
 
-
                         <div className="flex gap-3 overflow-hidden">
                             {[1, 2, 3, 4].map((item) => (
                                 <div
                                     key={item}
                                     className="min-w-[220px] h-[289px] rounded-[20px] bg-gray-300 p-3"
                                 >
-                                    <div className="flex flex-col justify-center items-center">
-
-                                    </div>
                                     <div className="h-[150px] rounded-xl bg-gray-400"/>
                                     <div className="mt-5 h-4 w-3/5 rounded bg-gray-400"/>
                                     <div className="mt-3 h-3 w-1/2 rounded bg-gray-400"/>
@@ -103,89 +100,123 @@ function FanosSkeleton() {
     );
 }
 
+async function fetchSoghRow(rowType: SoghTabType): Promise<SoghItem[]> {
+    const params = new URLSearchParams({page: "1", limit: "10"});
+    if (rowType !== SOGH_TABS[0]) params.set("row_type", rowType);
 
-//  HomeEscapeKarizman Data
-interface KarizmanResponse {
-    data: any;
+    try {
+        const res = await fetch(`${BASE_SOGH}?${params.toString()}`, {
+            headers: COMMON_HEADERS,
+            cache: "no-store",
+        });
+
+        if (!res.ok) return [];
+
+        const json = await res.json();
+        return Array.isArray(json?.data?.items) ? json.data.items : [];
+    } catch {
+        return [];
+    }
 }
 
 
-// HomeEscapeKarizman Data
+async function SoghSection() {
+    const results = await Promise.all(SOGH_TABS.map((t) => fetchSoghRow(t)));
+
+    const rows = Object.fromEntries(
+        SOGH_TABS.map((t, i) => [t, results[i]])
+    ) as SoghRows;
+
+    return <HomeEscapeSogh rows={rows}/>;
+}
+
+function SoghSkeleton() {
+    return (
+        <div className="bg-[#fafafa] py-8">
+            <div className="container mx-auto px-10 xl:px-28 animate-pulse">
+
+                <div className="flex gap-3 justify-center mb-8">
+                    {[1, 2].map((i) => (
+                        <div key={i} className="w-24 h-9 rounded-[20px] bg-gray-200"/>
+                    ))}
+                </div>
 
 
+                <div className="flex gap-3 overflow-hidden">
+                    {[1, 2, 3, 4].map((i) => (
+                        <div
+                            key={i}
+                            className="min-w-[220px] h-[289px] rounded-[20px] bg-gray-200 p-3"
+                        >
+                            <div className="h-[150px] rounded-xl bg-gray-300"/>
+                            <div className="mt-5 h-4 w-3/5 rounded bg-gray-300"/>
+                            <div className="mt-3 h-3 w-1/2 rounded bg-gray-300"/>
+                            <div className="mt-3 h-3 w-1/3 rounded bg-gray-300"/>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+    );
+}
 
+/* ===================== Page ===================== */
+async function fetchItems(url: string): Promise<any[]> {
+    try {
+        const res = await fetch(url, {headers: COMMON_HEADERS, cache: "no-store"});
+        if (!res.ok) return [];
+        const json = await res.json();
+        return Array.isArray(json?.data?.items) ? json.data.items : [];
+    } catch {
+        return [];
+    }
+}
 
+async function KarizmanSection() {
+    const data = await fetchItems(`${API}/karizman?page=1&limit=10`);
+    return <HomeEscapeKarizman karizmanDatapus={data}/>;
+}
 
-async function HomeEscape() {
-    const [resKarizman, resDal] = await Promise.all([
-        fetch(
-            "https://ishragh.ir/v1/homepage/karizman?page=1&limit=10",
-            {
-                headers: {
-                    Accept: "application/json",
-                    "Accept-Language": "fa",
-                },
-                cache: "no-store",
-            }
-        ),
-        fetch(
-            "https://ishragh.ir/v1/homepage/teams?page=1&limit=10",
-            {
-                headers: {
-                    Accept: "application/json",
-                    "Accept-Language": "fa",
-                },
-                cache: "no-store",
-            }
-        ),
-    ]);
+async function DalSection() {
+    const data = await fetchItems(`${API}/teams?page=1&limit=10`);
+    return <HomeEscapeDal data={data}/>;
+}
 
-    const jsonKarizman = resKarizman.ok
-        ? await resKarizman.json()
-        : null;
-
-    const jsonDal = resDal.ok
-        ? await resDal.json()
-        : null;
-
-    const dataKarizman = Array.isArray(jsonKarizman?.data?.items)
-        ? jsonKarizman.data.items
-        : [];
-
-    const dataDal = Array.isArray(jsonDal?.data?.items)
-        ? jsonDal.data.items
-        : [];
+function HomeEscape() {
 
     return (
         <div className="mt-20">
             <div className="flex justify-center">
-                <Titlesection title="گریزی به ارکان اشراق" />
+                <Titlesection title="گریزی به ارکان اشراق"/>
             </div>
 
             <section>
-                <div className="flex flex-col gap-10 md:gap-16 w-full">
-
+                <div className="flex flex-col gap-10 md:gap-8 w-full">
                     <div className="relative w-full min-w-0">
-                        <Suspense fallback={<FanosSkeleton />}>
-                            <FanosSection />
+                        <Suspense fallback={<FanosSkeleton/>}>
+                            <FanosSection/>
                         </Suspense>
                     </div>
 
                     <div className="relative w-full min-w-0">
-                        <HomeEscapeKarizman
-                            karizmanDatapus={dataKarizman}
-                        />
+                        <Suspense fallback={null}>
+                            <KarizmanSection/>
+                        </Suspense>
                     </div>
 
-                    <HomeEscapeDal data={dataDal} />
+                    <Suspense fallback={null}>
+                        <DalSection/>
+                    </Suspense>
 
-                    <HomeEscapeSogh />
-
+                    <div className="relative w-full min-w-0">
+                        <Suspense fallback={<SoghSkeleton/>}>
+                            <SoghSection/>
+                        </Suspense>
+                    </div>
                 </div>
             </section>
         </div>
     );
 }
-
 
 export default HomeEscape;
