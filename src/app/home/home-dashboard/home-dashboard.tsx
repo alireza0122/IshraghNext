@@ -1,7 +1,8 @@
 import Image from "next/image";
 import "./home-dashboard.css";
+import Link from "next/link";
 
-type Service = { title: string; label: string; disabled?: boolean };
+type Service = { title: string; label: string; href: string; disabled?: boolean };
 type Group = { logo: string; logoW: number; logoH: number; services: Service[] };
 
 const groups: Group[] = [
@@ -10,9 +11,9 @@ const groups: Group[] = [
         logoW: 101,
         logoH: 40,
         services: [
-            {title: "ریگار", label: "واحد تدوین"},
-            {title: "دیریژنه", label: "استودیو"},
-            {title: "خلاق مدیا", label: "رسانه"},
+            {title: "ریگار", label: "واحد تدوین", href: "",},
+            {title: "دیریژنه", label: "استودیو", href: "",},
+            {title: "خلاق مدیا", label: "رسانه", href: "https://www.aparat.com/noavari_dte"},
         ],
     },
     {
@@ -20,9 +21,9 @@ const groups: Group[] = [
         logoW: 121,
         logoH: 40,
         services: [
-            {title: "صُفه", label: "اتاق گفت‌وگو"},
-            {title: "کلاس", label: "تالار آموزشی"},
-            {title: "پرچین", label: "سالن کنفرانس"},
+            {title: "صُفه", label: "اتاق گفت‌وگو", href: "",},
+            {title: "کلاس", label: "تالار آموزشی", href: "",},
+            {title: "پرچین", label: "سالن کنفرانس", href: "",},
         ],
     },
     {
@@ -30,9 +31,9 @@ const groups: Group[] = [
         logoW: 154,
         logoH: 36,
         services: [
-            {title: "نارنج", label: "شبکه مشاوره"},
-            {title: "ترنج", label: "کارگزاران", disabled: true},
-            {title: "کوشک", label: "تور بازدید", disabled: true},
+            {title: "نارنج", label: "شبکه مشاوره", href: "",},
+            {title: "ترنج", label: "کارگزاران", disabled: true, href: "",},
+            {title: "کوشک", label: "تور بازدید", disabled: true, href: "",},
         ],
     },
 ];
@@ -143,11 +144,11 @@ export default function HomeDashboard() {
                                                         <h1 className="text-[#27BDBC] md:text-[20px] text-[18px] font-[700] relative z-50 text-center">
                                                             {service.title}
                                                         </h1>
-                                                        <button
-                                                            className="bg-[#27BDBC] text-white rounded-[19px] min-w-[75px] md:min-w-[70px] p-[5px] px-0  text-center  md:p-2 text-[12px] md:text-[14px] md:bottom-[-25%] bottom-[-20%] absolute"
+                                                        <Link href={service.href || "#"}
+                                                              className="bg-[#27BDBC] text-white rounded-[19px] min-w-[75px] md:min-w-[70px] p-[5px] px-0  text-center  md:p-2 text-[12px] md:text-[14px] md:bottom-[-25%] bottom-[-20%] absolute"
                                                         >
                                                             {service.label}
-                                                        </button>
+                                                        </Link>
                                                     </div>
                                                 </div>
                                             ))

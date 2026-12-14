@@ -33,3 +33,34 @@ body {
 
 }
 
+/*css to viee*/
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+@keyframes modalPop {
+    from { opacity: 0; transform: translateY(24px) scale(0.94); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+}
+@keyframes spinSlow {
+    to { transform: rotate(360deg); }
+}
+@keyframes pulseRing {
+    0%   { transform: scale(0.9); opacity: 0.6; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+.animate-modal-fade { animation: modalFadeIn 0.3s ease-out both; }
+.animate-modal-pop  { animation: modalPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-float-slow { animation: floatSlow 5s ease-in-out infinite; }
+.animate-spin-slow  { animation: spinSlow 30s linear infinite; }
+.animate-pulse-ring { animation: pulseRing 2s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-modal-fade, .animate-modal-pop, .animate-float-slow,
+    .animate-spin-slow, .animate-pulse-ring { animation: none; }
+}

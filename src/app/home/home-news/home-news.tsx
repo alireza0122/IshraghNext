@@ -9,7 +9,6 @@ import 'swiper/css/pagination';
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faAngleLeft} from "@fortawesome/free-solid-svg-icons";
 
-
 interface NewsItem {
     id: number;
     title: string;

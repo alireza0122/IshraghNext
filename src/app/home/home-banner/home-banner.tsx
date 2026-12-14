@@ -5,6 +5,19 @@ import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faArrowLeft} from "@fortawesome/free-solid-svg-icons";
 import {createPortal} from "react-dom";
 import {useRef} from "react";
+import gsap from "gsap";
+import {useGSAP} from "@gsap/react";
+
+
+import {useIntro} from "@/src/app/IntroProvider";
+
+type Props = {
+    src: string;
+    label?: string;
+    poster?: string;
+    video_eshragh_about?: string;
+};
+
 function HomeBanner({dataHomebannerpus}: any) {
     console.log(dataHomebannerpus)
     const logoRef = useRef<HTMLImageElement>(null);
@@ -215,33 +228,116 @@ function HomeBanner({dataHomebannerpus}: any) {
 
             {open && mounted && createPortal(
                 <div
-                    className="fixed inset-0 z-[500] flex items-center justify-center w-50 bg-black/80 p-4"
                     role="dialog"
                     aria-modal="true"
                     aria-label="ویدیو معرفی"
                     onClick={() => setOpen(false)}
+                    className="animate-modal-fade fixed inset-0 z-[2147483647] flex items-center justify-center overflow-hidden
+                   bg-[radial-gradient(circle_at_30%_20%,rgba(39,189,188,0.35),transparent_55%),radial-gradient(circle_at_75%_80%,rgba(249,211,37,0.30),transparent_50%),rgba(15,23,32,0.88)]
+                   backdrop-blur-md p-4 sm:p-8"
                 >
-                    <div
-                        className="relative  "
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        <button
-                            type="button"
-                            onClick={() => setOpen(false)}
-                            aria-label="بستن"
-                            className="absolute -top-11 end-0 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#373F47] text-[20px] leading-none cursor-pointer hover:bg-[#F9D325] transition-colors"
-                        >
-                            ✕
-                        </button>
+                    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+                        <svg className="animate-spin-slow absolute -left-32 -top-32 h-[420px] w-[420px] opacity-30"
+                             viewBox="0 0 200 200" fill="none">
+                            <circle cx="100" cy="100" r="90" stroke="#27BDBC" strokeWidth="1.5" strokeDasharray="4 8"/>
+                            <circle cx="100" cy="100" r="68" stroke="#F9D325" strokeWidth="1" strokeDasharray="2 10"/>
+                            <circle cx="100" cy="10" r="5" fill="#27BDBC"/>
+                            <circle cx="168" cy="100" r="4" fill="#F9D325"/>
+                        </svg>
 
-                        <video
-                            ref={videoRef}
-                            src={`https://ishragh.ir/${String(dataHomebannerpus.video_eshragh_about ?? "").replace(/^\/+/, "")}`}
-                            controls
-                            autoPlay
-                            playsInline
-                            className="w-full max-h-[80vh] rounded-[15px] bg-black"
-                        />
+                        <svg className="animate-spin-slow absolute -bottom-40 -right-40 h-[520px] w-[520px] opacity-25 [animation-direction:reverse]"
+                             viewBox="0 0 200 200" fill="none">
+                            <circle cx="100" cy="100" r="90" stroke="#F9D325" strokeWidth="1.5" strokeDasharray="6 10"/>
+                            <circle cx="100" cy="100" r="60" stroke="#27BDBC" strokeWidth="1" strokeDasharray="3 9"/>
+                            <circle cx="190" cy="100" r="5" fill="#F9D325"/>
+                            <circle cx="40" cy="160" r="4" fill="#27BDBC"/>
+                        </svg>
+
+                        <svg className="animate-float-slow absolute right-[8%] top-[12%] hidden h-24 w-24 opacity-60 md:block"
+                             viewBox="0 0 100 100" fill="none">
+                            <path d="M10 90 L10 50 L40 50 L40 20 L80 20" stroke="#27BDBC" strokeWidth="2" strokeLinecap="round"/>
+                            <circle cx="80" cy="20" r="6" stroke="#27BDBC" strokeWidth="2" fill="#0f1720"/>
+                            <circle cx="10" cy="90" r="4" fill="#27BDBC"/>
+                        </svg>
+                        <svg className="animate-float-slow absolute bottom-[10%] left-[7%] hidden h-24 w-24 opacity-60 [animation-delay:1.5s] md:block"
+                             viewBox="0 0 100 100" fill="none">
+                            <path d="M90 10 L90 50 L60 50 L60 80 L20 80" stroke="#F9D325" strokeWidth="2" strokeLinecap="round"/>
+                            <circle cx="20" cy="80" r="6" stroke="#F9D325" strokeWidth="2" fill="#0f1720"/>
+                            <circle cx="90" cy="10" r="4" fill="#F9D325"/>
+                        </svg>
+                    </div>
+
+                    <div
+                        onClick={(e) => e.stopPropagation()}
+                        className="animate-modal-pop relative w-full max-w-[860px]"
+                    >
+                        <div className="absolute -inset-3 rounded-[32px] bg-[linear-gradient(135deg,#27BDBC,#F9D325)] opacity-40 blur-2xl"
+                             aria-hidden="true"/>
+
+                        <div className="relative rounded-[28px] bg-[linear-gradient(135deg,#27BDBC_0%,#F9D325_100%)] p-[3px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]">
+                            <div className="relative overflow-hidden rounded-[25px] bg-[#0f1720]">
+
+                                <div className="relative flex items-center justify-between gap-3 border-b border-white/10
+                                    bg-[linear-gradient(90deg,rgba(39,189,188,0.18),rgba(249,211,37,0.12))] px-4 py-3 sm:px-6">
+                                    <div className="flex items-center gap-3">
+                                        <span className="relative flex h-10 w-10 items-center justify-center">
+                                <span className="animate-pulse-ring absolute inset-0 rounded-full bg-[#F9D325]/50"/>
+                                <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#F9D325]">
+                                    <svg width="14" height="16" viewBox="0 0 15 18" fill="none">
+                                        <path d="M13.369 5.97677L6.2155 0.731271C5.65677 0.322135 4.99566 0.0757051 4.30545 0.0192981C3.61524 -0.037109 2.92289 0.0987095 2.30514 0.411699C1.6874 0.724688 1.16838 1.20262 0.805636 1.79253C0.442887 2.38243 0.250571 3.06126 0.250005 3.75377V14.25C0.248927 14.9432 0.440238 15.6231 0.802641 16.214C1.16505 16.8049 1.68432 17.2837 2.30267 17.597C2.92102 17.9103 3.61419 18.0458 4.30501 17.9885C4.99583 17.9312 5.6572 17.6834 6.2155 17.2725L13.369 12.027C13.8437 11.6787 14.2296 11.2235 14.4957 10.6982C14.7617 10.173 14.9003 9.59253 14.9003 9.00377C14.9003 8.41501 14.7617 7.83452 14.4957 7.30929C14.2296 6.78406 13.8437 6.32886 13.369 5.98052V5.97677Z"
+                                              fill="#0f1720"/>
+                                    </svg>
+                                </span>
+                            </span>
+
+                                        <div className="leading-tight">
+                                            <p className="text-[15px] font-[800] text-white sm:text-[17px]">ویدیو معرفی</p>
+                                            <p className="text-[11px] text-white/60 sm:text-[12px]">خانه خلاق و نوآوری اشراق</p>
+                                        </div>
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setOpen(false)}
+                                        aria-label="بستن"
+                                        className="group flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full
+                                       border border-white/20 bg-white/10 text-white backdrop-blur
+                                       transition-all duration-300 hover:rotate-90 hover:border-[#F9D325] hover:bg-[#F9D325] hover:text-[#0f1720]"
+                                    >
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <path d="M2 2L14 14M14 2L2 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <div className="relative bg-black p-2 sm:p-3">
+                                    <span className="pointer-events-none absolute left-1 top-1 h-6 w-6 rounded-tl-lg border-l-2 border-t-2 border-[#27BDBC] sm:left-2 sm:top-2"/>
+                                    <span className="pointer-events-none absolute right-1 top-1 h-6 w-6 rounded-tr-lg border-r-2 border-t-2 border-[#F9D325] sm:right-2 sm:top-2"/>
+                                    <span className="pointer-events-none absolute bottom-1 left-1 h-6 w-6 rounded-bl-lg border-b-2 border-l-2 border-[#F9D325] sm:bottom-2 sm:left-2"/>
+                                    <span className="pointer-events-none absolute bottom-1 right-1 h-6 w-6 rounded-br-lg border-b-2 border-r-2 border-[#27BDBC] sm:bottom-2 sm:right-2"/>
+
+                                    <video
+                                        ref={videoRef}
+                                        src={`https://ishragh.ir/${String(dataHomebannerpus.video_eshragh_about ?? "").replace(/^\/+/, "")}`}
+                                        controls
+                                        autoPlay
+                                        playsInline
+                                        className="aspect-video max-h-[70vh] w-full rounded-[14px] bg-black object-contain"
+                                    />
+                                </div>
+
+                                <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-3 sm:px-6">
+                                    <div className="flex items-center gap-2">
+                                        <span className="h-2 w-2 rounded-full bg-[#27BDBC]"/>
+                                        <span className="h-2 w-2 rounded-full bg-[#F9D325]"/>
+                                        <span className="h-2 w-2 rounded-full bg-white/30"/>
+                                    </div>
+                                    <p className="text-[11px] text-white/50 sm:text-[12px]">
+                                        برای بستن، کلید <kbd className="rounded bg-white/10 px-1.5 py-0.5 text-white/80">Esc</kbd> را بزنید
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>,
                 document.body
@@ -251,17 +347,5 @@ function HomeBanner({dataHomebannerpus}: any) {
 
 );
 }
-import gsap from "gsap";
-import {useGSAP} from "@gsap/react";
-
-
-import {useIntro} from "@/src/app/IntroProvider";
-
-type Props = {
-    src: string;
-    label?: string;
-    poster?: string;
-    video_eshragh_about?: string;
-};
 
 export default HomeBanner;

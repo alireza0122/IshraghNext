@@ -175,11 +175,11 @@ export default function Loading({minMs = 700, maxMs = 10000, onDone}: Props) {
             return null;
         }
 
-        return (
-            <div className="flex min-h-screen items-center justify-center">
-                {/* کد لودینگ فعلی خودت را اینجا قرار بده */}
-            </div>
-        );
+        // return (
+        //     <div className="flex min-h-screen items-center justify-center">
+        //         {/* کد لودینگ فعلی خودت را اینجا قرار بده */}
+        //     </div>
+        // );
     return (
         <div
             ref={root}

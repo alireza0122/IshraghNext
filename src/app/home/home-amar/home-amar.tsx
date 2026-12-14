@@ -1,4 +1,5 @@
 import React from 'react';
+import CountUp from "@/src/app/viwes/shared/CountUp";
 
 function HomeAmar({dataHomeAmarpus}: any) {
 
@@ -34,7 +35,7 @@ function HomeAmar({dataHomeAmarpus}: any) {
                                         <h1 className={'text-[#18A1A1] text-[22px] md:text-[24px] lg:text-[30px] font-[700]'}>
 
                                             <span>
-                                                {dataHomeAmarpus["reporting-hours-learing"]}
+                                                <CountUp value={dataHomeAmarpus["reporting-hours-learing"]} />
                                                 </span>
                                             <span className={'ps-2'}>
                                                   +
@@ -77,7 +78,8 @@ function HomeAmar({dataHomeAmarpus}: any) {
                                         <div className="">
                                             <h1 className={'text-[#18A1A1] text-[22px] md:text-[24px] lg:text-[30px] font-[700]'}>
                                                 <span>
-                                                {dataHomeAmarpus["reporting-idea-event"]}
+
+                                                    <CountUp value={dataHomeAmarpus["reporting-idea-event"]} />
                                                 </span>
                                                 <span className={'ps-2'}>
                                                   +
@@ -120,7 +122,9 @@ function HomeAmar({dataHomeAmarpus}: any) {
                                         <div className="">
                                             <h1 className={'text-[#18A1A1] text-[22px] md:text-[24px] lg:text-[30px] font-[700]'}>
                                                 <span>
-                                                {dataHomeAmarpus["reporting-team-exist"]}
+                                                    <CountUp value={dataHomeAmarpus["reporting-team-exist"]} />
+
+
                                                 </span>
                                                 <span className={'ps-2'}>
                                                   +
@@ -163,7 +167,9 @@ function HomeAmar({dataHomeAmarpus}: any) {
                                         <div className="">
                                             <h1 className={'text-[#18A1A1] text-[22px] md:text-[24px] lg:text-[30px] font-[700]'}>
                                                <span>
-                                                {dataHomeAmarpus["reporting-creative-company"]}
+                                                    <CountUp value={dataHomeAmarpus["reporting-creative-company"]} />
+
+
                                                 </span>
                                                 <span className={'ps-2'}>
                                                   +

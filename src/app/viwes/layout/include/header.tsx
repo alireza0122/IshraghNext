@@ -6,8 +6,6 @@ import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faChevronDown} from "@fortawesome/free-solid-svg-icons";
 
 const dataHeader = [
-    {title: 'صفحه اصلی', href: '/'},
-    {title: 'ارکان مرکز', href: '/'},
     {title: 'ثبت ایده', href: '/submit'},
     {title: 'محصولات', href: '/show'},
     {title: 'تیم ها', href: '/team'},
@@ -59,6 +57,29 @@ function HamburgerIcon() {
     );
 }
 
+const dataArkan = [
+    {
+        title: "فانوس",
+        href: "https://app.fanoosts.ir/",
+        color: "#159B80",
+    },
+    {
+        title: "کاریزنگار",
+        href: "https://kariznegar.ir/",
+        color: "#F07168",
+    },
+    {
+        title: "سه دال",
+        href: "https://ishragh.ir/threedals",
+        color: "#3C42A0",
+    },
+    {
+        title: "چارسوق",
+        href: "https://ishragh.ir/foursoghs/mbadi",
+        color: "#00C0D1",
+    },
+];
+
 function Header() {
     const [show, setShow] = useState(false);
     const [arkanOpen, setArkanOpen] = useState(false);
@@ -78,6 +99,7 @@ function Header() {
         setShow(false);
         setArkanOpen(false);
     };
+    const [arkanHover, setArkanHover] = useState(false);
 
     return (
         <>
@@ -114,6 +136,63 @@ function Header() {
                         <li className="hidden lg:flex  col-span-8">
                             <nav aria-label="منوی اصلی">
                                 <ul className="flex items-center gap-1 xl:gap-3">
+                                    <li>
+                                        <Link
+                                            href={'/'}
+                                            className="block whitespace-nowrap rounded-lg px-2 xl:px-3 py-2 text-[13px] xl:text-[14px] hover:bg-gray-100 transition-colors"
+                                        >
+                                            صفحه اصلی
+                                        </Link>
+                                    </li>
+                                    <li
+                                        className="relative"
+                                        onMouseEnter={() => setArkanHover(true)}
+                                        onMouseLeave={() => setArkanHover(false)}
+                                    >
+                                        <button
+                                            type="button"
+                                            onFocus={() => setArkanHover(true)}
+                                            onBlur={() => setArkanHover(false)}
+                                            aria-expanded={arkanHover}
+                                            className="flex items-center gap-1 whitespace-nowrap rounded-lg px-2 xl:px-3 py-2 text-[13px] xl:text-[14px] hover:bg-gray-100 transition-colors cursor-pointer"
+                                        >
+                                            ارکان مرکز
+                                            <FontAwesomeIcon
+                                                icon={faChevronDown}
+                                                className={`text-[10px] transition-transform duration-300 ${arkanHover ? "rotate-180" : ""}`}
+                                            />
+                                        </button>
+
+                                        <div
+                                            className={`absolute right-0 top-full z-50 transition-all duration-200 ${
+                                                arkanHover
+                                                    ? "opacity-100 visible translate-y-0"
+                                                    : "opacity-0 invisible translate-y-1 pointer-events-none"
+                                            }`}
+                                        >
+                                            <div
+                                                className="min-w-[120px] bg-white border border-[#F0F0F7] rounded-[10px] shadow-lg flex flex-col p-2 px-2 gap-2">
+                                                {dataArkan.map((item) => (
+                                                    <Link
+                                                        href={item.href}
+                                                        key={item.title}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        style={{color: item.color}}
+                                                        className="flex items-center gap-2 rounded-lg px-4 my-[7px] text-[14px] hover:bg-gray-50 transition-colors whitespace-nowrap "
+                                                    >
+                    <span
+                        style={{backgroundColor: item.color}}
+                        className=" w-[10px] h-[10px] rounded-full   "
+                    >
+                        -
+                    </span>
+                                                        {item.title}
+                                                    </Link>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    </li>
                                     {dataHeader.map((item) => (
                                         <li key={item.title}>
                                             <Link

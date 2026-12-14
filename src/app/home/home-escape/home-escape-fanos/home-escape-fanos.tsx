@@ -1,6 +1,6 @@
 'use client';
 
-import React, {useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import Image from 'next/image';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {Swiper, SwiperSlide} from 'swiper/react';
@@ -343,28 +343,32 @@ function RoznegarSlider({items}: { items: RoznegarItem[] }) {
                             />
                         </div>
 
-                        <div className="bg-white rounded-[20px] p-[13px] pt-[45px] min-h-[160px] relative">
+                        <div className="relative h-[216px] min-h-[160px] drop-shadow-[0_8px_16px_rgba(0,0,0,0.08)]">
 
-                            <div
-                                className="bg-[#FFEEF0] rounded-[10px] min-h-[56px] px-[15px] py-[10px] flex justify-between items-center gap-2">
-                                <h2 className="text-[#373F47] text-[16px] font-bold line-clamp-2 min-h-[45px]">
-                                    {item.title}
-                                </h2>
-                                <FontAwesomeIcon
-                                    icon={faAngleLeft}
-                                    className="text-[#F0687C] shrink-0"
-                                />
-                            </div>
+                            {/* پس‌زمینه سفید با لبه مورب و گوشه‌های گرد */}
+                            <Image className={'absolute z-0 pb-3'} src={'/img/roz-back.svg'} alt={'roz-back.svg'}
+                                   width={500} height={500}/>
 
+                            <div className="relative p-[13px] pt-[45px]">
+                                <div
+                                    className="bg-[#FFEEF0] rounded-[10px] min-h-[56px] px-[15px] py-[10px] flex justify-between items-center gap-2 mt-[10px]">
+                                    <h2 className="text-[#373F47] text-[16px] font-bold line-clamp-2 min-h-[45px]">
+                                        {item.title}
+                                    </h2>
+                                    <FontAwesomeIcon
+                                        icon={faAngleLeft}
+                                        className="text-[#F0687C] shrink-0"
+                                    />
+                                </div>
 
-                            <div className="flex items-center justify-between    mt-4 px-1 gap-4 ">
-                                <p className="text-[#F0687C] text-[14px] font-bold shrink-0 ms-2 ">
-                                    {formatShamsiDate(item.event?.date?.shamsi)}
-                                </p>
-                                <h3 className="text-[#707070] text-[14px] line-clamp-1">
-                                    {item.monasebat}
-                                </h3>
-
+                                <div className="flex items-center justify-between mt-4 px-1 gap-4">
+                                    <p className="text-[#F0687C] text-[14px] font-bold shrink-0 ms-2">
+                                        {formatShamsiDate(item.event?.date?.shamsi)}
+                                    </p>
+                                    <h3 className="text-[#707070] text-[14px] line-clamp-1">
+                                        {item.monasebat}
+                                    </h3>
+                                </div>
                             </div>
                         </div>
 
@@ -375,9 +379,89 @@ function RoznegarSlider({items}: { items: RoznegarItem[] }) {
     );
 }
 
+const skeletonWrapper = 'flex gap-3 overflow-hidden';
+const skeletonSlide = 'shrink-0 w-[75%] sm:w-[45%] xl:w-[38%]';
+
+function NimkatSkeleton() {
+    return (
+        <div className={`${skeletonWrapper} pb-10`} dir="rtl">
+            {[0, 1, 2].map((i) => (
+                <div
+                    key={i}
+                    className={`${skeletonSlide} h-[289px] rounded-[15px] bg-white p-[12px] animate-pulse`}
+                >
+                    <div className="w-full h-[150px] rounded-[12px] bg-gray-200"/>
+                    <div className="px-2 pt-[17px]">
+                        <div className="h-4 w-3/4 rounded bg-gray-200"/>
+                        <div className="mt-4 flex items-center gap-2">
+                            <div className="h-[24px] w-[24px] rounded-full bg-gray-200"/>
+                            <div className="h-3 w-1/3 rounded bg-gray-200"/>
+                        </div>
+                        <div className="mt-[14px] flex items-center gap-2">
+                            <div className="h-4 w-6 rounded bg-gray-200"/>
+                            <div className="h-3 w-1/4 rounded bg-gray-200"/>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    );
+}
+
+function AyeneKhaneSkeleton() {
+    return (
+        <div className={`${skeletonWrapper} pt-[80px]`} dir="rtl">
+            {[0, 1, 2].map((i) => (
+                <div key={i} className={`${skeletonSlide} relative animate-pulse`}>
+                    <div className="absolute top-[-75px] right-[13px] h-[90px] w-[90px] rounded-[20px] bg-white/60"/>
+                    <div className="rounded-[20px] bg-white p-[13px] pt-[30px] min-h-[200px]">
+                        <div className="mt-4 h-4 w-2/3 rounded bg-gray-200"/>
+                        <div className="mt-3 h-3 w-1/2 rounded bg-gray-200"/>
+                        <div className="mt-6 h-[62px] rounded-[10px] bg-gray-100"/>
+                    </div>
+                </div>
+            ))}
+        </div>
+    );
+}
+
+function RoznegarSkeleton() {
+    return (
+        <div className={`${skeletonWrapper} pt-[80px]`} dir="rtl">
+            {[0, 1, 2].map((i) => (
+                <div key={i} className={`${skeletonSlide} relative animate-pulse`}>
+                    <div className="absolute top-[-70px] right-[13px] h-[100px] w-[100px] rounded-[20px] bg-white/60"/>
+                    <div className="h-[216px] rounded-[20px] bg-white p-[13px] pt-[55px]">
+                        <div className="h-[56px] rounded-[10px] bg-[#FFEEF0]"/>
+                        <div className="mt-4 flex items-center justify-between gap-4 px-1">
+                            <div className="h-3 w-1/5 rounded bg-gray-200"/>
+                            <div className="h-3 w-2/5 rounded bg-gray-200"/>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    );
+}
+
+function SliderSkeleton({type}: { type: RowType }) {
+    if (type === 'aeen') return <AyeneKhaneSkeleton/>;
+    if (type === 'rozngar') return <RoznegarSkeleton/>;
+    return <NimkatSkeleton/>;
+}
+
 
 function HomeEscapeFanos({rows}: HomeEscapeFanosProps) {
     const [activeType, setActiveType] = useState<RowType>('nimkat');
+    const [isLoading, setIsLoading] = useState(false);
+    const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    useEffect(() => {
+        return () => {
+            if (timerRef.current) clearTimeout(timerRef.current);
+        };
+    }, []);
+
 
     const safeRows = rows ?? {};
 
@@ -404,7 +488,16 @@ function HomeEscapeFanos({rows}: HomeEscapeFanosProps) {
     }));
 
     const handleTabChange = (type: RowType) => {
+        if (type === currentType) return;
+
+        if (timerRef.current) clearTimeout(timerRef.current);
+
         setActiveType(type);
+        setIsLoading(true);
+
+        timerRef.current = setTimeout(() => {
+            setIsLoading(false);
+        }, 600);
     };
 
 
@@ -532,28 +625,23 @@ function HomeEscapeFanos({rows}: HomeEscapeFanosProps) {
                             <div>
 
 
-                                <>
-                                    {currentType === 'nimkat' && (
-                                        <NimkatSlider items={currentRow.items}/>
-                                    )}
-
-                                    {currentType === 'aeen' && (
-                                        <AyeneKhaneSlider items={currentRow.items}/>
-                                    )}
-
-                                    {currentType === 'rozngar' && (
-                                        <RoznegarSlider items={currentRow.items}/>
-                                    )}
-                                </>
-
-
+                                {isLoading ? (
+                                    <SliderSkeleton type={currentType}/>
+                                ) : (
+                                    <>
+                                        {currentType === 'nimkat' && <NimkatSlider items={currentRow.items}/>}
+                                        {currentType === 'aeen' && <AyeneKhaneSlider items={currentRow.items}/>}
+                                        {currentType === 'rozngar' && <RoznegarSlider items={currentRow.items}/>}
+                                    </>
+                                )}
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    );
+    )
+        ;
 }
 
 export default HomeEscapeFanos;

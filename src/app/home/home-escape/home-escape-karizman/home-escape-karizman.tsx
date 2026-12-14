@@ -1,10 +1,37 @@
 "use client"
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import Image from "next/image";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faAngleLeft} from "@fortawesome/free-solid-svg-icons";
 import {Swiper, SwiperSlide} from "swiper/react";
 import Link from "next/link";
+import {toGregorian} from 'jalaali-js';
+
+
+function parseShamsi(value?: string): Date | null {
+    if (!value) return null;
+    const normalized = value.replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+    const m = normalized.match(/(\d{4})\D(\d{1,2})\D(\d{1,2})/);
+    if (!m) return null;
+
+    const {gy, gm, gd} = toGregorian(Number(m[1]), Number(m[2]), Number(m[3]));
+    return new Date(gy, gm - 1, gd);
+}
+
+function getProgress(start?: string, stop?: string) {
+    const s = parseShamsi(start);
+    const e = parseShamsi(stop);
+    if (!s || !e || e <= s) return {percent: 0, daysLeft: null as number | null};
+
+    const now = Date.now();
+    const total = e.getTime() - s.getTime();
+    const passed = now - s.getTime();
+
+    const percent = Math.min(100, Math.max(0, (passed / total) * 100));
+    const daysLeft = Math.max(0, Math.ceil((e.getTime() - now) / 86400000));
+
+    return {percent, daysLeft};
+}
 
 type DataTypeKarizman = {
     poster: string;
@@ -17,8 +44,121 @@ interface karizmanDatapustype {
     karizmanDatapus?: DataTypeKarizman[] | null;
 }
 
+function FeaturedKarizmanCard({item}: { item: DataTypeKarizman }) {
+    const {percent, daysLeft} = getProgress(item.start_event_date, item.stop_event_date);
+
+    return (
+        <Link href={'https://kariznegar.ir/'} target={'_blank'} className="block  ">
+            <div className="group relative  min-h-[212px] h-fit  w-full overflow-hidden rounded-[15px] bg-white">
+                <img
+                    src={item.poster}
+                    alt={item.title}
+                    className="absolute inset-0 min-h-[212px]  w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10"/>
+
+                <div className="flex justify-between   min-h-[212px]   flex-col  p-4">
+                    <div className="  z-10   text-white">
+                    <span className="w-fit rounded-full bg-[#F9D325] px-3 py-1 text-[12px] font-[700] text-[#373F47]">
+                        رویداد ویژه
+                    </span>
+
+
+                    </div>
+                    <div className={''}>
+                        <h2 className="line-clamp-2 text-[16px] md:text-[18px] font-[700]">
+                            {item.title}
+                        </h2>
+
+                        <div className="mt-4">
+                            <div className="mb-1 flex justify-between text-[12px] md:text-[13px] font-[700]">
+                                <span>
+                                    <span className="pe-1">از</span>
+                                    {item.start_event_date}
+                                </span>
+                                <span>
+                                    <span className="pe-1">تا</span>
+                                    {item.stop_event_date}
+                                </span>
+                            </div>
+
+                            <div className="h-[6px] w-full overflow-hidden rounded-full bg-white/30">
+                                <div
+                                    className="h-full rounded-full bg-gradient-to-l from-[#F9D325] to-[#F07168] transition-all duration-1000"
+                                    style={{width: `${percent}%`}}
+                                />
+                            </div>
+
+                            <p className="mt-2 text-[12px] font-[700] text-white/90">
+                                {daysLeft === null
+                                    ? ''
+                                    : daysLeft === 0
+                                        ? 'امروز آخرین روز است'
+                                        : `${daysLeft.toLocaleString('fa-IR')} روز تا پایان`}
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </Link>
+    );
+}
+
+/* ---------- کارت معمولی ---------- */
+
+function NormalKarizmanCard({item}: { item: DataTypeKarizman }) {
+    return (
+        <Link href={'https://kariznegar.ir/'} target={'_blank'}>
+            <div className="group bg-white rounded-[15px] p-3 w-full flex flex-col">
+                <div className="flex gap-2 items-center">
+                    <div
+                        className="translate-y-[-45px] relative isolate w-[150px] h-[150px] md:w-[110px] md:h-[110px] shrink-0 rounded-[15px] overflow-hidden bg-white flex items-center justify-center shadow-[0_0_10px_1px_#7e7a79] transition-transform duration-500 group-hover:translate-y-[-40px]">
+                        <Image
+                            className="absolute inset-0 z-0 w-full h-[130px] object-cover blur-sm pointer-events-none"
+                            src={item.poster}
+                            alt={item.title}
+                            aria-hidden="true"
+                            width={200}
+                            height={200}
+                        />
+                        <img
+                            className="relative z-10 w-[99%] h-[70%] lg:h-[60%] rounded-[12px]"
+                            src={item.poster}
+                            alt={item.title}
+                        />
+                    </div>
+
+                    <div className="flex-1 min-w-0 text-center">
+                        <h1 className="text-[#373F47] text-[15px] md:text-[16px] font-[700] line-clamp-2">
+                            {item.title}
+                        </h1>
+                    </div>
+                </div>
+
+                <div className="w-full h-px bg-[#D3D3D3] mt-3"/>
+
+                <div className="mt-auto pt-3">
+                    <div
+                        className="p-[1rem] rounded-[9px] bg-[#ffebee] flex justify-between text-[13px] md:text-[14px] font-[700] text-[#ef5350]">
+                        <span>
+                            <span className={'pe-1'}>از</span>
+                            {item.start_event_date}
+                        </span>
+                        <span>
+                            <span className={'pe-1'}>تا</span>
+                            {item.stop_event_date}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </Link>
+    );
+}
+
 
 function HomeEscapeKarizman({karizmanDatapus}: karizmanDatapustype) {
+    const list = karizmanDatapus ?? [];
     // console.log(karizmanDatapus)
     return (
 
@@ -41,9 +181,10 @@ function HomeEscapeKarizman({karizmanDatapus}: karizmanDatapustype) {
                                 به منظور تمرین و تجربه ایده‌ورزی و تیم‌سازی
                             </h1>
                             <div className="mt-[18px]  group flex gap-1 justify-center cursor-pointer items-center">
-                                <p className="text-[#373F47] text-[18px] font-[700]">
+                                <Link href={'https://kariznegar.ir/'} target={'_blank'}
+                                      className="text-[#373F47] text-[18px] font-[700]">
                                     ورود به کاریزنگار
-                                </p>
+                                </Link>
                                 <div>
                                     <FontAwesomeIcon
                                         icon={faAngleLeft}
@@ -81,53 +222,13 @@ function HomeEscapeKarizman({karizmanDatapus}: karizmanDatapustype) {
                                     className="pb-10 swiper-karizma"
                                 >
 
-                                    {karizmanDatapus.map((item, index) => (
-
+                                    {list.map((item, index) => (
                                         <SwiperSlide key={index} className="!h-auto">
-                                            {/*<Link href={item.}>*/}
-                                            <div
-                                                className="group bg-white rounded-[15px] p-3   w-full flex flex-col">
-                                                <div className="flex gap-2 items-center">
-                                                    <div
-                                                        className=" translate-y-[-45px] relative isolate w-[150px] h-[150px] md:w-[110px] md:h-[110px] shrink-0 rounded-[15px] overflow-hidden bg-white flex items-center justify-center shadow-[0_0_10px_1px_#7e7a79] transition-transform duration-500 group-hover:translate-y-[-40px]">
-                                                        <Image
-                                                            className="absolute inset-0 z-0 w-100 h-[130px] object-cover blur-sm    pointer-events-none"
-                                                            src={item.poster}
-                                                            alt={item.title}
-                                                            aria-hidden="true"
-                                                            width={200}
-                                                            height={200}
-                                                        />
-                                                        <img
-                                                            className="relative z-10 w-[99%] h-[70%] lg:h-[60%]    rounded-[12px]"
-                                                            src={item.poster}
-                                                            alt={item.title}
-                                                            // width={500}
-                                                            // height={500}
-                                                        />
-                                                    </div>
-
-                                                    <div className="flex-1 min-w-0 text-center">
-                                                        <h1 className="text-[#373F47] text-[15px] md:text-[16px] font-[700] line-clamp-2">
-                                                            {item.title}
-                                                        </h1>
-                                                    </div>
-                                                </div>
-
-                                                <div className="w-full h-px bg-[#D3D3D3] mt-3"/>
-
-                                                <div className="mt-auto pt-3">
-                                                    <div
-                                                        className=" p-[1rem] rounded-[9px] bg-[#ffebee] flex   justify-between      text-[13px] md:text-[14px] font-[700] text-[#ef5350]">
-                                                        <span>{item.start_event_date}</span>
-                                                        <span>{item.stop_event_date}</span>
-                                                    </div>
-
-
-                                                </div>
+                                            <div className="w-full h-[320px]">
+                                                {index === 0
+                                                    ? <FeaturedKarizmanCard item={item}/>
+                                                    : <NormalKarizmanCard item={item}/>}
                                             </div>
-                                            {/*</Link>*/}
-
                                         </SwiperSlide>
                                     ))}
                                 </Swiper>

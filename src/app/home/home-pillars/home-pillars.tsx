@@ -1,6 +1,6 @@
 "use client";
 
-import React, {useState} from "react";
+import React, { useMemo,  useState} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
@@ -21,55 +21,56 @@ type DataType = {
     hrefbtn: string;
 };
 
-const pillars: DataType[] = [
+const toVideoUrl = (raw?: string) => {
+    if (!raw) return "";
+    if (raw.startsWith("http")) return raw;
+    return `${BASE_URL}${raw.replace(/^\/+/, "")}`;
+};
+
+const buildPillars = (d: any = {}): DataType[] => [
     {
         img: '/img/fanos-logo-unlable.svg',
-        description:
-            'در مدرسـه فنـاوری فانـوس آموزش هـای نوآورانـه در موضوعـات متعـددی از جملـه آشـنایی بـا اکوسیسـتم کارآفرینـی و نوآوری هـای فرهنگـی، یادگیـری فرآینـد تبدیـل مفهـوم ایـده بـه خلـق محصــول و خدمــت فرهنگــی، مهارت هــای کاربــردی و تجاری ســازی ایده های فرهنگــی و ... بــه فعـالان و فنـاوران فرهنگـی ارائـه می گـردد.',
+        description: d.slider_fanos_description ?? "",
         btn: 'ورود به فانوس',
         imgiconA: '/img/fanos-lable.svg',
         imgiconB: '/img/fanoos-s1.svg',
         color: '#1e9b81',
-        colorbtn:"#b2b2b2",
-        hrefbtn:"https://app.fanoosts.ir/",
-        video:"",
+        colorbtn: "#b2b2b2",
+        hrefbtn: "https://app.fanoosts.ir/",
+        video: toVideoUrl(d.video_fanoos_about),
     },
     {
         img: '/img/4sogh-logo-unlabel (1).svg',
+        description: d.slider_4sogh_description ?? "",
         btn: 'ورود به چارسوق',
-        description:
-            'خانـه خلاق و نـوآوری اشـراق بـه عنـوان مبـادی رسـمی و بـا مجـوز از معاونـت علمـی و فناوری ریاسـت جمهـوری، متقاضیـان دریافـت اعتبارنامـه شـرکت خلاق را از سراسـر کشـور پذیـرش کــرده و می کوشــد بــا رشــد و شــتابدهی موسسات و شرکتهای متقاضی، شــرایطی فراهـم آورد تـا در اسـرع وقـت ایـن شـرکتها اعتبارنامـه شـرکت خلاق را دریافـت نماینـد.',
         imgiconA: '/img/4sogh-logo-label.svg',
         imgiconB: '/img/4sogh-logo-label2.svg',
         color: '#16c1d0',
-        colorbtn:"#b2b2b2",
-        hrefbtn:"https://ishragh.ir/foursoghs/mbadi",
-        video:"https://ishragh.ir/uploads/pageSettingsThumpAttachments/1667457121-video_2022-09-29_05-04-53.mp4",
+        colorbtn: "#b2b2b2",
+        hrefbtn: "https://ishragh.ir/foursoghs/mbadi",
+        video: toVideoUrl(d.video_4sogh_about),
     },
     {
         img: '/img/3dal-logo-unlabel (1).svg',
+        description: d.slider_3dal_description ?? "",
         btn: 'ورود به سه دال',
-        description:
-            'در شــتاب دهنــده ســه دال تیم هــای دارای ایــده نوآورانــه، پذیــرش و بــرای رشــد، میزبانــی و شـتابدهی خواهنـد شـد، خدمـات علمـی، فنـی، و اعتبـاری مـورد نیـاز تیم هـا در اختیـار ایشـان قــرار داده شــده و بــه صــورت روشــمند و دقیــق تیم هــا هدایــت می شــوند تــا بتواننــد در قامـت شـرکت خـلاق و دانـش بنیـان و بـه صـورت رسـمی بـه تولیـد محصـول و ارائـه خدمـات خلاقانـه مبـادرت بورزنـد.',
         imgiconA: '/img/3dal-logo-label.svg',
         imgiconB: '/img/3dal-logo-label2.svg',
         color: '#3b459d',
         colorbtn: "rgb(109,209,216)",
-        hrefbtn:"https://ishragh.ir/threedals",
-        video:"https://ishragh.ir/uploads/pageSettingsThumpAttachments/HUlRFcGyqlmFcvFfbyokCBnt72e6Ifzun0NgmfxN.mp4",
+        hrefbtn: "https://ishragh.ir/threedals",
+        video: toVideoUrl(d.video_3dal_about),
     },
     {
         img: '/img/karizman-logo-unlabel.svg',
+        description: d.slider_karizman_description ?? "",
         btn: 'ورود به کاریزنگار',
-        description:
-            'رویدادهای دوره‌ای که به منظور تمرین و تجربه ایده‌ورزی و تیم‌سازی در موضوعات مختلف تکرار می‌شود و علاقه‌مندان به حوزه فناوری فرهنگی و صنایع نرم و خلاق می‌توانند در آنها شرکت کرده و با تمرین و تکرار فعالیت‌ها نسبت به ایده‌ورزی، تجربه بیشتری به دست بیاورند. اين رويداد، تقاطع مساله‌محوري و ايده‌مداري به شمار مي‌رود و در آن تلاش مي‌شود مساله و چالش‌هاي عرصه فرهنگ لايه‌برداري شده و به استخراج ايده‌هاي استارت‌آپي نزديك شود و از سوي ديگر با آماده‌سازي ذهن علاقه‌مندان و ايده‌ورزان، زمينه اكتشاف ايده‌هاي نوآورانه فراهم مي‌آيد تا بدين صورت ايده‌هاي استحصالي در مدار حل مساله‌ها و چالش‌هاي فرهنگي قرار بگيرند.',
         imgiconA: '/img/karizman-label.svg',
         imgiconB: '/img/karizman-logo-label.svg',
         color: '#14afb9',
         colorbtn: "#ef706a",
-        hrefbtn:"https://kariznegar.ir/https://ishragh.ir/foursoghs/mbadi",
-        video:"https://ishragh.ir/uploads/pageSettingsThumpAttachments/v0OiOYKzvkEjBtDY3ydm3Ef2mDiTWksXUXvvPcXA.mp4",
-
+        hrefbtn: "https://kariznegar.ir/",
+        video: toVideoUrl(d.video_karizman_about),
     },
 ];
 
@@ -95,18 +96,14 @@ const RINGS = [
 ];
 
 function HomePillars({dataHomePillarspus}: any) {
-
+    console.log(dataHomePillarspus)
+    const pillars = useMemo(() => buildPillars(dataHomePillarspus), [dataHomePillarspus]);
     const [active, setActive] = useState(0);
     const [showVideo, setShowVideo] = useState(false);
 
     const item = pillars[active];
 
-    const rawVideo: string | undefined = dataHomePillarspus?.video_eshragh_about;
-    const videoUrl = rawVideo
-        ? rawVideo.startsWith("http")
-            ? rawVideo
-            : `${BASE_URL}${rawVideo.replace(/^\/+/, "")}`
-        : undefined;
+
 
     const goNext = () => {
         setShowVideo(false);
@@ -127,15 +124,15 @@ function HomePillars({dataHomePillarspus}: any) {
             </div>
 
             <div className="col-span-12 lg:col-span-6 order-1 lg:order-0">
-                <div key={active} className=" ">
+                <div key={active} className="pillar-fade"   >
                     <div className="flex  justify-between items-center ">
                         <div className="flex gap-4 items-center sm:gap-[42px]">
                             <div
                                 style={{'--c': item.color} as React.CSSProperties}
-                                className="my-3 relative md:w-[120px] w-[80px]  md:h-[120px] h-[80px]
-                        before:content-[''] before:absolute before:top-0 before:right-[-9.5px] cursor-pointer
-                        before:h-full before:w-[100%] z-0 before:bg-[var(--c)]
-                        before:rounded-[20px] before:rotate-6"
+                                className="pillar-box my-3 relative md:w-[120px] w-[80px] md:h-[120px] h-[80px]
+        before:content-[''] before:absolute before:top-0 before:right-[-9.5px] cursor-pointer
+        before:h-full before:w-[100%] z-0 before:bg-[var(--c)]
+        before:rounded-[20px] before:rotate-6"
                             >
                                 <Image
                                     className="relative z-10 bg-white p-4 rounded-[20px]  md:w-[120px] w-[80px]  md:h-[120px] h-[80px] shadow-[-2px_4px_30px_rgba(193,193,193,0.3)]"
@@ -292,48 +289,129 @@ function HomePillars({dataHomePillarspus}: any) {
                 </div>
             </div>
 
-            {showVideo && videoUrl && (
+            {showVideo && item.video && (
                 <div
-                    className="fixed inset-0 z-[100000] flex items-center flex-col justify-center bg-black/70        "
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="ویدیو معرفی"
                     onClick={() => setShowVideo(false)}
+                    style={{'--c': item.color, '--c2': item.colorbtn} as React.CSSProperties}
+                    className="animate-modal-fade fixed inset-0 z-[100000] flex items-center justify-center overflow-hidden
+                   bg-[radial-gradient(circle_at_30%_20%,color-mix(in_srgb,var(--c)_40%,transparent),transparent_55%),radial-gradient(circle_at_75%_80%,rgba(249,211,37,0.28),transparent_50%),rgba(15,23,32,0.88)]
+                   backdrop-blur-md p-4 sm:p-8"
                 >
-                    <div className="bg-white p-4 rounded-[15px] relative ">
-                        <div className="relative flex justify-center items-center mb-3 mt-2 ">
-                            <h1 className="text-center font-[700]">
-                                ویدیو معرفی
-                            </h1>
+                    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+                        <svg className="animate-spin-slow absolute -left-32 -top-32 h-[420px] w-[420px] opacity-30"
+                             viewBox="0 0 200 200" fill="none">
+                            <circle cx="100" cy="100" r="90" stroke="var(--c)" strokeWidth="1.5" strokeDasharray="4 8"/>
+                            <circle cx="100" cy="100" r="68" stroke="#F9D325" strokeWidth="1" strokeDasharray="2 10"/>
+                            <circle cx="100" cy="10" r="5" fill="var(--c)"/>
+                            <circle cx="168" cy="100" r="4" fill="#F9D325"/>
+                        </svg>
 
-                            <button
-                                type="button"
-                                onClick={() => setShowVideo(false)}
-                                aria-label="بستن"
-                                className="absolute left-0 flex justify-center items-center
-        w-9 h-9 rounded-full bg-black/10 text-[#343b43]
-        hover:text-white text-xl leading-none hover:bg-black/50"
-                            >
-                                ×
-                            </button>
-                        </div>
+                        <svg className="animate-spin-slow absolute -bottom-40 -right-40 h-[520px] w-[520px] opacity-25 [animation-direction:reverse]"
+                             viewBox="0 0 200 200" fill="none">
+                            <circle cx="100" cy="100" r="90" stroke="#F9D325" strokeWidth="1.5" strokeDasharray="6 10"/>
+                            <circle cx="100" cy="100" r="60" stroke="var(--c)" strokeWidth="1" strokeDasharray="3 9"/>
+                            <circle cx="190" cy="100" r="5" fill="#F9D325"/>
+                            <circle cx="40" cy="160" r="4" fill="var(--c)"/>
+                        </svg>
 
-
-                        <div
-                            className="relative w-full  max-w-[800px]  aspect-video bg-black rounded-[20px] overflow-hidden p-3"
-                            onClick={(e) => e.stopPropagation()}
-                        >
-
-
-                            <video
-                                key={videoUrl}
-                                src={item.video}
-                                controls
-                                autoPlay
-                                className="w-full    rounded-[15px]   "
-                            />
-                        </div>
-
+                        <svg className="animate-float-slow absolute right-[8%] top-[12%] hidden h-24 w-24 opacity-60 md:block"
+                             viewBox="0 0 100 100" fill="none">
+                            <path d="M10 90 L10 50 L40 50 L40 20 L80 20" stroke="var(--c)" strokeWidth="2" strokeLinecap="round"/>
+                            <circle cx="80" cy="20" r="6" stroke="var(--c)" strokeWidth="2" fill="#0f1720"/>
+                            <circle cx="10" cy="90" r="4" fill="var(--c)"/>
+                        </svg>
+                        <svg className="animate-float-slow absolute bottom-[10%] left-[7%] hidden h-24 w-24 opacity-60 [animation-delay:1.5s] md:block"
+                             viewBox="0 0 100 100" fill="none">
+                            <path d="M90 10 L90 50 L60 50 L60 80 L20 80" stroke="#F9D325" strokeWidth="2" strokeLinecap="round"/>
+                            <circle cx="20" cy="80" r="6" stroke="#F9D325" strokeWidth="2" fill="#0f1720"/>
+                            <circle cx="90" cy="10" r="4" fill="#F9D325"/>
+                        </svg>
                     </div>
 
+                    <div
+                        onClick={(e) => e.stopPropagation()}
+                        className="animate-modal-pop relative w-full max-w-[860px]"
+                    >
+                        <div className="absolute -inset-3 rounded-[32px] bg-[linear-gradient(135deg,var(--c),#F9D325)] opacity-40 blur-2xl"
+                             aria-hidden="true"/>
 
+                        <div className="relative rounded-[28px] bg-[linear-gradient(135deg,var(--c)_0%,#F9D325_100%)] p-[3px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]">
+                            <div className="relative overflow-hidden rounded-[25px] bg-[#0f1720]">
+
+                                <div className="relative flex items-center justify-between gap-3 border-b border-white/10
+                                    bg-[linear-gradient(90deg,color-mix(in_srgb,var(--c)_25%,transparent),rgba(249,211,37,0.12))] px-4 py-3 sm:px-6">
+                                    <div className="flex items-center gap-3">
+                                        <span className="relative flex h-12 w-12 items-center justify-center">
+                                <span className="animate-pulse-ring absolute inset-0 rounded-full bg-[var(--c)] opacity-50"/>
+                                <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-white">
+                                    <Image
+                                        src={item.img}
+                                        alt={item.btn}
+                                        width={32}
+                                        height={32}
+                                        className="h-8 w-8 object-contain"
+                                    />
+                                </span>
+                            </span>
+
+                                        <div className="leading-tight">
+                                            <p className="text-[15px] font-[800] text-white sm:text-[17px]">ویدیو معرفی</p>
+                                            <p className="text-[11px] text-white/60 sm:text-[12px]">
+                                                {item.btn.replace('ورود به ', '')} | ارکان اشراق
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowVideo(false)}
+                                        aria-label="بستن"
+                                        className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full
+                                       border border-white/20 bg-white/10 text-white backdrop-blur
+                                       transition-all duration-300 hover:rotate-90 hover:border-[#F9D325] hover:bg-[#F9D325] hover:text-[#0f1720]"
+                                    >
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <path d="M2 2L14 14M14 2L2 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <div className="relative bg-black p-2 sm:p-3">
+                                    <span className="pointer-events-none absolute left-1 top-1 h-6 w-6 rounded-tl-lg border-l-2 border-t-2 border-[var(--c)] sm:left-2 sm:top-2"/>
+                                    <span className="pointer-events-none absolute right-1 top-1 h-6 w-6 rounded-tr-lg border-r-2 border-t-2 border-[#F9D325] sm:right-2 sm:top-2"/>
+                                    <span className="pointer-events-none absolute bottom-1 left-1 h-6 w-6 rounded-bl-lg border-b-2 border-l-2 border-[#F9D325] sm:bottom-2 sm:left-2"/>
+                                    <span className="pointer-events-none absolute bottom-1 right-1 h-6 w-6 rounded-br-lg border-b-2 border-r-2 border-[var(--c)] sm:bottom-2 sm:right-2"/>
+
+                                    <video
+                                        key={item.video}
+                                        src={item.video}
+                                        controls
+                                        autoPlay
+                                        playsInline
+                                        className="aspect-video max-h-[70vh] w-full rounded-[14px] bg-black object-contain"
+                                    />
+                                </div>
+
+                                <div className="flex items-center justify-between gap-3 border-t border-white/10 px-4 py-3 sm:px-6">
+                                    <div className="flex items-center gap-2">
+                                        {pillars.map((p, i) => (
+                                            <span
+                                                key={i}
+                                                style={{background: i === active ? p.color : 'rgba(255,255,255,0.25)'}}
+                                                className={`h-2 rounded-full transition-all duration-300 ${i === active ? 'w-6' : 'w-2'}`}
+                                            />
+                                        ))}
+                                    </div>
+                                    <p className="hidden text-[12px] text-white/50 sm:block">
+                                        برای بستن، کلید <kbd className="rounded bg-white/10 px-1.5 py-0.5 text-white/80">Esc</kbd> را بزنید
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             )}
         </div>
