@@ -96,7 +96,6 @@ const RINGS = [
 ];
 
 function HomePillars({dataHomePillarspus}: any) {
-    console.log(dataHomePillarspus)
     const pillars = useMemo(() => buildPillars(dataHomePillarspus), [dataHomePillarspus]);
     const [active, setActive] = useState(0);
     const [showVideo, setShowVideo] = useState(false);

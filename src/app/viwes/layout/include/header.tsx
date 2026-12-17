@@ -104,7 +104,7 @@ function Header() {
     return (
         <>
             <header
-                className="sticky top-0 z-[10001] bg-white   border-b-[3px] lg:border-b-[2px] w-full py-[7px] xl:px-[128px]    xxl:px-[228px] lg:px-[100px]    px-[21px] border-[#F9D325]">
+                className="sticky top-0 z-[10001] bg-white   border-b-[3px] lg:border-b-[2px] w-full py-[7px] xl:px-[210px]    xxl:px-[228px] lg:px-[80px]    px-[21px] border-[#F9D325]">
                 <div className={'container mx-auto md:px-4  xxl:px-28'}>
                     <ul className="flex lg:grid grid-cols-12 xl:justify-center  justify-between lg:justify-start items-center gap-2">
 
@@ -133,7 +133,7 @@ function Header() {
                             </Link>
                         </li>
 
-                        <li className="hidden lg:flex  col-span-8">
+                        <li className="hidden lg:flex  col-span-8 lg:justify-center xl:justify-start">
                             <nav aria-label="منوی اصلی">
                                 <ul className="flex items-center gap-1 xl:gap-3">
                                     <li>
@@ -176,10 +176,9 @@ function Header() {
                                                     <Link
                                                         href={item.href}
                                                         key={item.title}
-                                                        target="_blank"
                                                         rel="noopener noreferrer"
                                                         style={{color: item.color}}
-                                                        className="flex items-center gap-2 rounded-lg px-4 my-[7px] text-[14px] hover:bg-gray-50 transition-colors whitespace-nowrap "
+                                                        className="flex items-center gap-2 rounded-lg px-4 py-[7px] text-[14px] hover:bg-gray-50 transition-colors whitespace-nowrap "
                                                     >
                     <span
                         style={{backgroundColor: item.color}}

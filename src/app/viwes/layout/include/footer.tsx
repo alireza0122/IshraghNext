@@ -80,7 +80,7 @@ function Footer() {
                     <div className=" lg:col-span-3 flex flex-col items-center lg:items-center">
 
                         <Image
-                            src="/img/footer-logo.svg"
+                            src="https://ishragh.ir/theme/front/image/footer-logo.svg"
                             alt="خانه خلاق و نوآوری اشراق"
                             width={180}
                             height={160}

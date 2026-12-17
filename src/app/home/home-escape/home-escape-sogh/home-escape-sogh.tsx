@@ -375,7 +375,7 @@ function HomeEscapeSogh({rows}: { rows: SoghRows }) {
                                                                     <img
                                                                         src={imgUrl(item.thump)}
                                                                         alt={item.title}
-                                                                        className="  object-contain  w-[90px] xl:h-[90px] xl:w-[88px] rounded-[12px] border border-[#F4F4F4]    bg-white "
+                                                                        className="  object-cover lg:object-contain  w-[90px] xl:h-[90px] xl:w-[88px] rounded-[12px] border border-[#F4F4F4]    bg-white "
                                                                         // width={500}
                                                                         // height={500}
                                                                     />

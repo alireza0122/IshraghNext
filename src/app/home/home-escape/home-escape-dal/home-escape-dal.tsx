@@ -6,129 +6,199 @@ import {faAngleLeft} from "@fortawesome/free-solid-svg-icons";
 import {Swiper, SwiperSlide} from "swiper/react";
 import "swiper/css";
 
-type DalItem = {
-    id: number;
+// type DalItem = {
+//     id: number;
+//     title: string;
+//     logo: string;
+//     color: string;
+//     type: string;
+//     person: {
+//         name: string;
+//         position: string;
+//         image: string;
+//     };
+//
+//     activityLevel: string;
+//
+//     categories: string[];
+//
+//     number: string;
+//     numberValue: string;
+//
+//     bgCategory: string;
+// };
+//
+//
+// const daldata: DalItem[] = [
+//     {
+//         id: 1,
+//         title: 'فیتشو',
+//         logo: '/img/zpepVu0iBb921nMY9bH9PqiAl3rUk5SWgJudaxA7.jfif',
+//
+//         person: {
+//             name: 'طاهره جعفرزاده',
+//             position: 'مدیرعامل',
+//             image: '/img/UL8EFy7mu5xvBGboSvnWvstLI70LESxIESi6qUl7.jfif',
+//         },
+//         type: 'تیم ایده',
+//         activityLevel: 'سطح فعالیت',
+//
+//         categories: ['MP'],
+//
+//         number: '۱/۴',
+//         color: '#f57f30',
+//         bgCategory: '#F3E4D8',
+//         numberValue: '1',
+//     },
+//     {
+//         id: 2,
+//         title: 'مدرسه کارآمد',
+//         logo: '/img/VOO9HXQodiJHn5BToONnojEzRJVTlAIqImVZFSsM.jpg',
+//
+//         person: {
+//             name: 'سید مهدی روحبخش',
+//             position: 'مدیرعامل',
+//             image: '/img/hU5FD7IeOFoiE1MNUfaJ5yYGm7oVo3VLJFa7RVpf.png',
+//         },
+//         type: 'تیم ایده',
+//         activityLevel: 'سطح فعالیت',
+//
+//         categories: ['Ideas', 'BM'],
+//
+//         number: '۱/۴',
+//         color: '#f57f30',
+//         bgCategory: '#F3E4D8',
+//         numberValue: '1',
+//     },
+//     {
+//         id: 3,
+//         title: 'آکادمی اسکرین شات',
+//         logo: '/img/2xpeV5JhEdFUTHVRXryOUntblks63WSt92OOr2b1.png',
+//
+//         person: {
+//             name: ' مصطفی حیدری',
+//             position: 'مدیرعامل',
+//             image: '/img/hU5FD7IeOFoiE1MNUfaJ5yYGm7oVo3VLJFa7RVpf.png',
+//         },
+//         type: 'تیم ایده',
+//         activityLevel: 'سطح فعالیت',
+//
+//         categories: ['Ideas', 'BM'],
+//
+//         number: '2/۴',
+//         color: '#c41321',
+//         bgCategory: '#f9e7e8',
+//         numberValue: '2',
+//     },
+//     {
+//         id: 1,
+//         title: 'کارنوج',
+//         logo: '/img/1edqKAEaUpkIRYOFtUdBBZe8lslAeKyBKch8jFhI.png',
+//
+//         person: {
+//             name: 'سید احمد رضوی‌نژاد',
+//             position: 'مدیرعامل',
+//             image: '/img/hU5FD7IeOFoiE1MNUfaJ5yYGm7oVo3VLJFa7RVpf.png',
+//         },
+//         type: 'تیم ایده',
+//         activityLevel: 'سطح فعالیت',
+//
+//         categories: ['Ideas', 'BM'],
+//
+//         number: '3/۴',
+//         color: '#c41321',
+//         bgCategory: '#f9e7e8',
+//         numberValue: '3',
+//     },
+// ];
+//
+
+
+interface DalDatapustype {
+    DalDatapus?: DalDatapus[] | null;
+    total?: number | null;
+}
+
+type DalDatapus = {
+    id: string;
+    real_id: number;
     title: string;
-    logo: string;
-    color: string;
-    type: string;
-    person: {
+    thump: string;
+    central_id: number;
+    team_type_id: number;
+    is_company: number;
+    ideas_count: number;
+    progress: Label;
+    ceo: {
+        id: number;
         name: string;
-        position: string;
-        image: string;
+        avatar: string;
     };
+    activation_levels: Activation[];
+    top_idea: TopIdea;
+};
 
-    activityLevel: string;
-
-    categories: string[];
-
-    number: string;
-    numberValue: string;
-
-    bgCategory: string;
+type Label = {
+    total: number;
+    step: number;
+    label: string;
 };
 
 
-const daldata: DalItem[] = [
-    {
-        id: 1,
-        title: 'فیتشو',
-        logo: '/img/zpepVu0iBb921nMY9bH9PqiAl3rUk5SWgJudaxA7.jfif',
+type Activation = {
+    id: number;
+    key: string;
+    title: string;
+};
 
-        person: {
-            name: 'طاهره جعفرزاده',
-            position: 'مدیرعامل',
-            image: '/img/UL8EFy7mu5xvBGboSvnWvstLI70LESxIESi6qUl7.jfif',
-        },
-        type: 'تیم ایده',
-        activityLevel: 'سطح فعالیت',
+type TopIdea = {
+    id: number;
+    title: string;
+    trl: number;
+    mrl: number;
+    idea_type_id: number;
+    idea_type: {
+        id: number;
+        title: string;
+    };
+    activation_categories_id: number;
+    category: Category;
+};
 
-        categories: ['MP'],
 
-        number: '۱/۴',
-        color: '#f57f30',
-        bgCategory: '#F3E4D8',
-        numberValue: '1',
-    },
-    {
-        id: 2,
-        title: 'مدرسه کارآمد',
-        logo: '/img/VOO9HXQodiJHn5BToONnojEzRJVTlAIqImVZFSsM.jpg',
+type Category = {
+    id: number;
+    title: string;
+    icon_white_black: string;
+};
 
-        person: {
-            name: 'سید مهدی روحبخش',
-            position: 'مدیرعامل',
-            image: '/img/hU5FD7IeOFoiE1MNUfaJ5yYGm7oVo3VLJFa7RVpf.png',
-        },
-        type: 'تیم ایده',
-        activityLevel: 'سطح فعالیت',
+// COLOR TO SLIDE
+type IdeaTypeColor = {
+    color: string;
+    bg: string;
+    dark: string;
+};
+const IDEA_TYPE_COLORS: Record<number, IdeaTypeColor> = {
+    2: {color: '#f57f30', bg: '#F3E4D8', dark: '#b85a17'}, // تیم ایده
+    3: {color: '#3C42A0', bg: '#E4E5F4', dark: '#262a6b'}, // گروه کارآفرین
+    5: {color: '#01AFBA', bg: '#DDF3F5', dark: '#017880'}, // شرکت خلاق
+};
+const DEFAULT_IDEA_COLOR: IdeaTypeColor = {
+    color: '#707070',
+    bg: '#EFEFEF',
+    dark: '#4a4a4a',
+};
+const getIdeaColor = (ideaTypeId?: number): IdeaTypeColor =>
+    (ideaTypeId && IDEA_TYPE_COLORS[ideaTypeId]) || DEFAULT_IDEA_COLOR;
 
-        categories: ['Ideas', 'BM'],
-
-        number: '۱/۴',
-        color: '#f57f30',
-        bgCategory: '#F3E4D8',
-        numberValue: '1',
-    },
-    {
-        id: 3,
-        title: 'آکادمی اسکرین شات',
-        logo: '/img/2xpeV5JhEdFUTHVRXryOUntblks63WSt92OOr2b1.png',
-
-        person: {
-            name: ' مصطفی حیدری',
-            position: 'مدیرعامل',
-            image: '/img/hU5FD7IeOFoiE1MNUfaJ5yYGm7oVo3VLJFa7RVpf.png',
-        },
-        type: 'تیم ایده',
-        activityLevel: 'سطح فعالیت',
-
-        categories: ['Ideas', 'BM'],
-
-        number: '2/۴',
-        color: '#c41321',
-        bgCategory: '#f9e7e8',
-        numberValue: '2',
-    },
-    {
-        id: 1,
-        title: 'کارنوج',
-        logo: '/img/1edqKAEaUpkIRYOFtUdBBZe8lslAeKyBKch8jFhI.png',
-
-        person: {
-            name: 'سید احمد رضوی‌نژاد',
-            position: 'مدیرعامل',
-            image: '/img/hU5FD7IeOFoiE1MNUfaJ5yYGm7oVo3VLJFa7RVpf.png',
-        },
-        type: 'تیم ایده',
-        activityLevel: 'سطح فعالیت',
-
-        categories: ['Ideas', 'BM'],
-
-        number: '3/۴',
-        color: '#c41321',
-        bgCategory: '#f9e7e8',
-        numberValue: '3',
-    },
-];
-
-interface DataDal {
-    title: string,
-}
-
-interface DalDatapustype {
-    data?: DataDal[] | null;
-}
-
-function HomeEscapeDal({data}: DalDatapustype) {
-    console.log(data)
+function HomeEscapeDal({DalDatapus = []}: DalDatapustype) {
+    console.log(DalDatapus)
     return (
         <div>
             <div className={'bg-[#fafafa] py-4  '}>
                 <div className={'@container-normal lg:container  mx-auto  xl:px-28'}>
                     <div className="grid grid-cols-12  items-center md:gap-10 lg:gap-4 lg:gap-0 ">
                         <div className="col-span-12 lg:col-span-4">
-
                             <div className="flex flex-col items-center justify-center gap-2">
                                 <div className="flex flex-col items-center justify-center gap-2">
                                     <Image className={' w-[90px] xl:w-[85px] xl:h-[89px] xxl:w-[149px] '}
@@ -193,8 +263,6 @@ function HomeEscapeDal({data}: DalDatapustype) {
                                     </div>
                                 </div>
                             </div>
-
-
                         </div>
                         <div className="col-span-12 lg:col-span-8 mt-10 lg:mt-0">
                             <div
@@ -230,19 +298,15 @@ function HomeEscapeDal({data}: DalDatapustype) {
                                             </defs>
                                         </svg>
                                         <h1 className={'font-[700] text-[16px] text-[#FFFFFF] '}>
-
                                             تیم های پذیرفته شده
                                         </h1>
-
                                     </div>
-
                                     <div className="hidden md:block">
-
                                         <button
                                             className={'text-[14px] text-[#FFFFFF] font-[700] border-1 border-[#FFFFFF] p-[4px_16px] rounded-[15px]'}>
-                                            151 تیم
+                                            {/*{DalDatapus?.total}*/}
+                                            151
                                         </button>
-
                                     </div>
                                 </div>
 
@@ -250,7 +314,7 @@ function HomeEscapeDal({data}: DalDatapustype) {
                                 <div className="min-w-0">
                                     <Swiper
                                         dir="rtl"
-                                        loop={daldata.length > 4}
+                                        loop={10 > 4}
                                         grabCursor
                                         slidesPerView={1.2}
                                         spaceBetween={16}
@@ -259,153 +323,170 @@ function HomeEscapeDal({data}: DalDatapustype) {
                                             640: {slidesPerView: 1.8, spaceBetween: 16},
                                             1024: {slidesPerView: 1.6, spaceBetween: 16},
                                             1280: {slidesPerView: 1.8, spaceBetween: 20},
-                                            1380: {slidesPerView: 2.3, spaceBetween: 20},
+                                            1380: {slidesPerView: 2.1, spaceBetween: 20},
                                         }}
                                         className="pb-10"
                                     >
-                                        {daldata.map((item, index) => (
-                                            <SwiperSlide key={index} className="!h-auto ">
-                                                <div
-                                                    className="flex   relative   min-h-[190px]   gap-3 rounded-[20px] bg-white p-3">
-                                                    <div className="flex flex-col gap-2 justify-between ">
-                                                        <div
-                                                            className="relative  h-[40px] w-[40px] rounded-full p-[3px]"
-                                                            style={{backgroundColor: item.color}}>
-                                                            <svg viewBox="0 0 36 36" className="  -rotate-90">
-                                                                <circle cx="18" cy="18" r="15" fill={item.color}
-                                                                        stroke="#890d17" strokeWidth="4"/>
-                                                                <circle
-                                                                    cx="18"
-                                                                    cy="18"
-                                                                    r="15"
-                                                                    fill="none"
-                                                                    stroke={'white'}
-                                                                    strokeWidth="4"
-                                                                    strokeLinecap="round"
-                                                                    strokeDasharray={2 * Math.PI * 15}
-                                                                    strokeDashoffset={2 * Math.PI * 15 * (1 - Number(item.numberValue) / 4)}
-                                                                />
-                                                            </svg>
-                                                            <span
-                                                                className="absolute inset-0 flex items-center justify-center text-[10px] font-[700]  text-white"
-                                                            >
-                                                            {item.number}
-                                                        </span>
-                                                        </div>
+                                        {DalDatapus?.map((item, index) => {
+                                            const theme = getIdeaColor(item.top_idea?.idea_type_id);
+                                            return (
+                                                <SwiperSlide key={index} className="!h-auto ">
+                                                    <div
+                                                        className="flex   min-h-full min-w-full   gap-3  rounded-[20px] bg-white p-3">
+
 
                                                         <div
-                                                            className="flex  w-full h-[100%]      items-center justify-center   rounded-[16px] "
-                                                            style={{backgroundColor: item.bgCategory}}
-                                                        >
-                                                            <span
-                                                                className="whitespace-nowrap text-[14px] font-[700] [writing-mode:vertical-rl] rotate-180"
-                                                                style={{color: item.color}}
+                                                            className="flex flex-col gap-2 justify-between max-w-[34px] ">
+                                                            <div
+                                                                className="relative  h-[40px] w-[40px] rounded-full p-[3px]"
+                                                                style={{backgroundColor: theme.color}}
                                                             >
-                                                                {item.type}
-                                                            </span>
+                                                                <svg viewBox="0 0 36 36" className="  -rotate-90">
+                                                                    <circle cx="18" cy="18" r="15" fill={theme.color}
+                                                                            stroke="#890d17" strokeWidth="4"/>
+                                                                    <circle
+                                                                        cx="18"
+                                                                        cy="18"
+                                                                        r="15"
+                                                                        fill="none"
+                                                                        stroke={'white'}
+                                                                        strokeWidth="4"
+                                                                        strokeLinecap="round"
+                                                                        strokeDasharray={2 * Math.PI * 15}
+                                                                        strokeDashoffset={2 * Math.PI * 15 * (1 - Number(item.progress.step) / 4)}
+                                                                    />
+                                                                </svg>
+                                                                <span
+                                                                    className="absolute inset-0 flex items-center justify-center text-[10px] font-[700]  text-white"
+                                                                >
+                                                                    {item.progress.label}
+                                                                </span>
+                                                            </div>
+
+                                                            <div
+                                                                className="flex  w-full h-[100%]     items-center justify-center   rounded-[16px] "
+                                                                style={{backgroundColor: theme.bg}}
+                                                            >
+                                                                <span
+                                                                    className="whitespace-nowrap text-[14px] font-[700] [writing-mode:vertical-rl] rotate-180  "
+                                                                    style={{color: theme.color}}
+                                                                >
+                                                                    {item.top_idea?.idea_type?.title}
+                                                                </span>
+                                                            </div>
                                                         </div>
-                                                    </div>
-
-                                                    <div className=" flex max-[376px]:flex-col w-100 gap-2 ">
-                                                        <div className="flex flex-col justify-between   ">
-                                                            <Image
-                                                                className="h-[88px] w-[88px] object-contain xl:h-[100px] xl:w-[100px] max-[376px]:block"
-                                                                src={item.logo}
-                                                                alt={item.title}
-                                                                width={200}
-                                                                height={200}
-                                                            />
-                                                            <h6 className="text-[12px] text-[#707070]   ">{item.activityLevel}</h6>
 
 
-                                                            <div className="flex flex-wrap gap-2">
-                                                                {item.categories.map((cat) => (
-                                                                    <span
-                                                                        key={cat}
-                                                                        className="rounded-[4px] border border-[#D9D9D9] bg-white px-2 text-[11px] text-[#707070]"
-                                                                        style={{borderBottom: `4px solid ${item.color}`}}
+                                                        <div className="flex flex-col justify-between   relative gap-3">
+                                                            <div className=" flex max-[376px]:flex-col   gap-2 ">
+                                                                <div className="flex   justify-between   ">
+                                                                    <img
+                                                                        src={`https://ishragh.ir/${item.thump}`}
+                                                                        alt={item.title}
+
+                                                                        className="h-[88px] w-[88px] object-cover xl:h-[100px] xl:w-[100px] max-[376px]:block"
+                                                                    />
+
+                                                                </div>
+
+
+                                                                <div
+                                                                    className="flex flex-row max-[376px]:flex-col shrink-0   items-start gap-10   order-0 max-[376px]:order-1  ">
+                                                                    <div
+                                                                        className="overflow-hidden rounded-[12px] border border-[#F4F4F4] hidden max-[376px]:hidden">
+
+                                                                        <img
+                                                                            src={`https://ishragh.ir/${item.ceo.avatar}`}
+                                                                            alt={item.ceo.name || "CEO"}
+                                                                            className="h-[30px] w-[30px] shrink-0 rounded-full object-cover"
+                                                                        />
+
+                                                                        <div className="min-[375px]:block">
+                                                                            <h6 className="text-[23px] text-[#707070]   ">{item.title}</h6>
+
+
+                                                                            <div className="flex flex-wrap gap-2">
+                                                                                {item.activation_levels.map((cat, index) => (
+                                                                                    <span
+                                                                                        key={index}
+                                                                                        className="rounded-[4px] border border-[#D9D9D9] bg-white px-2 text-[11px] text-[#707070] bg-red-700"
+                                                                                        // style={{borderBottom: `4px solid ${item.color}`}}
+                                                                                    >
+                                                                                {cat.key}
+                                                                            </span>))}
+                                                                            </div>
+                                                                        </div>
+
+                                                                    </div>
+
+
+                                                                </div>
+
+                                                                <div
+                                                                    className="flex flex-col justify-start     max-[376px]:flex-col min-w-0 flex-1   md:pt-3 order-1 max-[376px]:order-0">
+                                                                    <h3
+                                                                        className="text-[16px] font-[700] leading-6"
+                                                                        // style={{color: item.color}}
                                                                     >
-                                                            {cat}
-                                                        </span>))}
-                                                            </div>
-                                                        </div>
+                                                                        {item.title}
+                                                                    </h3>
+                                                                    <div
+                                                                        className="flex items-center min-w-[375px]:items-end gap-2 my-2 sm:my-0">
+                                                                        <img
+                                                                            src={`https://ishragh.ir/${item.ceo.avatar}`}
+                                                                            alt={item.title}
+
+                                                                            className="h-[30px] w-[30px] shrink-0 rounded-full object-cover"
+                                                                        />
+                                                                        <div
+                                                                            className="flex items-center min-w-0 gap-2 my-2 sm:my-0">
 
 
-                                                        <div
-                                                            className="flex flex-row max-[376px]:flex-col shrink-0   items-start gap-10   order-0 max-[376px]:order-1  ">
-                                                            <div
-                                                                className="overflow-hidden rounded-[12px] border border-[#F4F4F4] hidden max-[376px]:hidden">
-                                                                <Image
-                                                                    className="h-[88px] w-[88px] object-contain xl:h-[100px] xl:w-[100px]"
-                                                                    src={item.logo}
-                                                                    alt={item.title}
-                                                                    width={200}
-                                                                    height={200}
-                                                                />
-                                                                <div className="min-[375px]:block">
-                                                                    <h6 className="text-[12px] text-[#707070]   ">{item.activityLevel}</h6>
+                                                                            <div className="min-w-0">
+                                                                                <h4 className="text-[12px] text-[#707070]">
+                                                                                    مدیرعامل
+                                                                                </h4>
 
-
-                                                                    <div className="flex flex-wrap gap-2">
-                                                                        {item.categories.map((cat) => (
-                                                                            <span
-                                                                                key={cat}
-                                                                                className="rounded-[4px] border border-[#D9D9D9] bg-white px-2 text-[11px] text-[#707070]"
-                                                                                style={{borderBottom: `4px solid ${item.color}`}}
-                                                                            >
-                                                            {cat}
-                                                        </span>))}
-                                                                    </div>
-                                                                </div>
-
-                                                            </div>
-
-
-                                                        </div>
-
-                                                        <div
-                                                            className="flex flex-col justify-start     max-[376px]:flex-col min-w-0 flex-1   md:pt-3 order-1 max-[376px]:order-0">
-                                                            <h3
-                                                                className="text-[16px] font-[700] leading-6"
-                                                                style={{color: item.color}}
-                                                            >
-                                                                {item.title}
-                                                            </h3>
-                                                            <div
-                                                                className="flex items-center min-w-[375px]:items-end gap-2 my-2 sm:my-0">
-                                                                <Image
-                                                                    className="h-[30px] w-[30px] shrink-0 rounded-full object-cover"
-                                                                    src={item.person.image}
-                                                                    alt={item.person.name}
-                                                                    width={60}
-                                                                    height={60}
-                                                                />
-                                                                <div className="">
-                                                                    <h4 className="md:mt-3 text-[12px] text-[#707070]">
-                                                                        {item.person.position}
-                                                                    </h4>
-                                                                    <div className="md:mt-1 flex items-center gap-2">
-                                                            <span className="text-[14px] text-[#373F47]">
-                                                                {item.person.name}
-                                                            </span>
+                                                                                <div
+                                                                                    className="text-[14px] text-[#373F47]">
+                                                                                    {item.ceo.name || "نامشخص"}
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
                                                                     </div>
 
 
                                                                 </div>
+
+
                                                             </div>
+                                                            <div className="">
+                                                                <h6
+                                                                    className="text-[12px] text-[#707070]   ">
+                                                                    سطح فعالیت
+                                                                </h6>
 
+                                                                <div className="flex flex-wrap gap-2 mt-2">
+                                                                    {item.activation_levels.map((item, index) => (
+                                                                        <span
+                                                                            key={index}
+                                                                            className="rounded-[4px] border border-[#D9D9D9] bg-white px-2 text-[11px] text-[#707070]"
+                                                                        >
+                                                                        {item.key}
+                                                                    </span>
 
+                                                                    ))}
+                                                                </div>
+                                                            </div>
                                                         </div>
 
 
                                                     </div>
 
 
-                                                </div>
-
-
-                                            </SwiperSlide>
-                                        ))}
+                                                </SwiperSlide>
+                                            )
+                                        })}
                                     </Swiper>
                                 </div>
 

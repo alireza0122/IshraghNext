@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from "next/image";
 import Titlesection from "@/src/app/viwes/shared/titlesection";
+import Link from "next/link";
 
 function HomeColleagues() {
     return (
@@ -50,34 +51,34 @@ function HomeColleagues() {
             rounded-[30px]
             w-full">
 
-                        <Image
-                            className="w-[65px] h-[80px] lg:w-[80px] lg:h-[80px] object-contain"
-                            src="/img/mefrj.jpg"
-                            alt="همکار"
-                            width={300}
-                            height={300}
-                        />
-                        <Image
-                            className="w-[65px] h-[80px] lg:w-[80px] lg:h-[80px] object-contain"
-                            src="/img/hmkar3.jpg"
-                            alt="همکار"
-                            width={300}
-                            height={300}
-                        />
-                        <Image
-                            className="w-[65px] h-[80px] lg:w-[80px] lg:h-[80px] object-contain"
-                            src="/img/hmkar2.jpg"
-                            alt="همکار"
-                            width={300}
-                            height={300}
-                        />
-                        <Image
-                            className="w-[65px] h-[80px] lg:w-[80px] lg:h-[80px] object-contain"
-                            src="/img/dt.jpg"
-                            alt="همکار"
-                            width={300}
-                            height={300}
-                        />
+                        <Link rel="stylesheet" href="https://isti.ir/" >
+                            <img
+                                src="https://ishragh.ir//theme/front/image/mefrj.jpg"
+                                alt="همکار"
+                                className="w-[65px] h-[80px] lg:w-[80px] lg:h-[80px] object-contain"
+                            />
+                        </Link>
+                        <Link rel={'stylesheet'} href={'https://isti.ir/'}>
+                            <img
+                                src="https://ishragh.ir//theme/front/image/hmkar3.jpg"
+                                alt="همکار"
+                                className="w-[65px] h-[80px] lg:w-[80px] lg:h-[80px] object-contain"
+                            />
+                        </Link>
+                        <Link rel={'stylesheet'} href={'https://creativehousenet.ir/web/'}>
+                            <img
+                                src="https://ishragh.ir//theme/front/image/hmkar2.jpg"
+                                alt="همکار"
+                                className="w-[65px] h-[80px] lg:w-[80px] lg:h-[80px] object-contain"
+                            />
+                        </Link>
+                        <Link rel={'stylesheet'} href={'https://dte.ir/Portal/Home/'}>
+                            <img
+                                src="https://ishragh.ir//theme/front/image/dt.jpg"
+                                alt="همکار"
+                                className="w-[65px] h-[80px] lg:w-[80px] lg:h-[80px] object-contain"
+                            />
+                        </Link>
 
                     </div>
                 </div>

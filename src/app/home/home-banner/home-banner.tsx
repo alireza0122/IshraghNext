@@ -19,7 +19,6 @@ type Props = {
 };
 
 function HomeBanner({dataHomebannerpus}: any) {
-    console.log(dataHomebannerpus)
     const logoRef = useRef<HTMLImageElement>(null);
     const {phase, origin} = useIntro();
     const mountPhase = useRef(phase);

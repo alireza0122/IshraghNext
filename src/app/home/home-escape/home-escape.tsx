@@ -132,31 +132,50 @@ async function SoghSection() {
 
 function SoghSkeleton() {
     return (
-        <div className="bg-[#fafafa] py-8">
-            <div className="container mx-auto px-10 xl:px-28 animate-pulse">
+        <div className="bg-[#fafafa] py-8 ">
+            <div className="container mx-auto px-10 xl:px-28">
+                <div className="grid grid-cols-12 gap-4 animate-pulse items-center">
+                    <div className="col-span-12 lg:col-span-4 flex flex-col items-center gap-4">
+                        <div className="flex flex-col gap-10 justify-center items-center">
+                            <div className="w-[90px] h-[90px] rounded-[15px] bg-gray-200"/>
+                            <div className="w-40 h-8 rounded bg-gray-200"/>
+                            <div className="w-32 h-5 rounded bg-gray-200"/>
 
-                <div className="flex gap-3 justify-center mb-8">
-                    {[1, 2].map((i) => (
-                        <div key={i} className="w-24 h-9 rounded-[20px] bg-gray-200"/>
-                    ))}
-                </div>
-
-
-                <div className="flex gap-3 overflow-hidden">
-                    {[1, 2, 3, 4].map((i) => (
-                        <div
-                            key={i}
-                            className="min-w-[220px] h-[289px] rounded-[20px] bg-gray-200 p-3"
-                        >
-                            <div className="h-[150px] rounded-xl bg-gray-300"/>
-                            <div className="mt-5 h-4 w-3/5 rounded bg-gray-300"/>
-                            <div className="mt-3 h-3 w-1/2 rounded bg-gray-300"/>
-                            <div className="mt-3 h-3 w-1/3 rounded bg-gray-300"/>
+                            <div className="flex gap-4 mt-4">
+                                {[1, 2, 3].map((item) => (
+                                    <div
+                                        key={item}
+                                        className="w-[60px] h-[60px] rounded-[15px] bg-gray-200"
+                                    />
+                                ))}
+                            </div>
                         </div>
-                    ))}
+                    </div>
+
+                    <div className="col-span-12 lg:col-span-8 rounded-[20px] bg-gray-200 p-6">
+                        <div className="flex justify-between">
+                            <div className="w-40 h-5 rounded bg-gray-300 mb-8"/>
+                            <div className="w-20 h-5 rounded-[20px] p-3 bg-gray-300 mb-8"/>
+                        </div>
+
+                        <div className="flex gap-3 overflow-hidden">
+                            {[1, 2, 3, 4].map((item) => (
+                                <div
+                                    key={item}
+                                    className="min-w-[220px] h-[289px] rounded-[20px] bg-gray-300 p-3"
+                                >
+                                    <div className="h-[150px] rounded-xl bg-gray-400"/>
+                                    <div className="mt-5 h-4 w-3/5 rounded bg-gray-400"/>
+                                    <div className="mt-3 h-3 w-1/2 rounded bg-gray-400"/>
+                                    <div className="mt-3 h-3 w-1/3 rounded bg-gray-400"/>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
+
     );
 }
 
@@ -178,8 +197,8 @@ async function KarizmanSection() {
 }
 
 async function DalSection() {
-    const data = await fetchItems(`${API}/teams?page=1&limit=10`);
-    return <HomeEscapeDal data={data}/>;
+    const data = await fetchItems(`${API}/teams`);
+    return <HomeEscapeDal DalDatapus={data}/>;
 }
 
 function HomeEscape() {
@@ -199,15 +218,14 @@ function HomeEscape() {
                     </div>
 
                     <div className="relative w-full min-w-0">
-                        <Suspense fallback={null}>
+                        <Suspense fallback={<SoghSkeleton/>}>
                             <KarizmanSection/>
                         </Suspense>
                     </div>
 
-                    <Suspense fallback={null}>
+                    <Suspense fallback={<SoghSkeleton/>}>
                         <DalSection/>
                     </Suspense>
-
                     <div className="relative w-full min-w-0">
                         <Suspense fallback={<SoghSkeleton/>}>
                             <SoghSection/>
