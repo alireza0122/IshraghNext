@@ -160,7 +160,7 @@ export default function TeamHaeder({ teamCount = 151, onFilter }: Props) {
                             </button>
                         </div>
 
-                        {/* Selects + level + submit */}
+
                         <div className="mt-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
                             <SelectField id="category" label="دسته‌بندی" options={categories} />
                             <SelectField id="branch" label="شعبه" options={branches} />

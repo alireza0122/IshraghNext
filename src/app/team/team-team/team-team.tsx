@@ -3,6 +3,7 @@ import React from 'react';
 
 interface DalDatapustype {
     DalDatapus?: DalDatapus[] | null;
+    FiltersData?: FiltersDataType | null;
     total?: number | null;
 }
 
@@ -74,12 +75,31 @@ const DEFAULT_IDEA_COLOR: IdeaTypeColor = {
 const getIdeaColor = (ideaTypeId?: number): IdeaTypeColor =>
     (ideaTypeId && IDEA_TYPE_COLORS[ideaTypeId]) || DEFAULT_IDEA_COLOR;
 
-function TeamTeam({DalDatapus = []}: DalDatapustype) {
+// Filter
+type FilterOption = {
+    id: number;
+    title: string;
+};
+
+type FiltersDataType = {
+    idea_types: FilterOption[];
+    centrals: FilterOption[];
+    activation_categories: FilterOption[];
+};
+function TeamTeam({DalDatapus = [] ,FiltersData}: DalDatapustype) {
     console.log(DalDatapus)
+    console.log(FiltersData)
+
+    console.log(FiltersData?.idea_types);
+
+
+
+
+
     return (
         <div>
 
-            <div className="container mx-auto px-3 mt-10">
+            <div className=" mt-15">
                 <div className="grid grid-cols-12 gap-5 ">
                     {DalDatapus?.map((item, index) => {
                         const theme = getIdeaColor(item.top_idea?.idea_type_id);
@@ -88,7 +108,7 @@ function TeamTeam({DalDatapus = []}: DalDatapustype) {
                         return (
                             <div key={index} className="!h-auto col-span-4">
                                 <div
-                                    className="flex border-[#D3D3D3] border-1 shadow-[2px_2px_4px_rgba(193,193,193,0.3)]  min-h-full min-w-full   gap-3  rounded-[20px] bg-white p-3">
+                                    className="flex border-[#D3D3D3] border-1 shadow-[2px_2px_4px_rgba(193,193,193,0.3)]  min-h-full min-w-full   gap-[14px]  rounded-[20px] bg-white p-3">
 
 
                                     <div
@@ -115,7 +135,7 @@ function TeamTeam({DalDatapus = []}: DalDatapustype) {
                                             <span
                                                 className="absolute inset-0 flex items-center justify-center text-[10px] font-[700]  text-white"
                                             >
-                                                                    {item.team_cooperation.title}
+                                                                    {/*{item.team_cooperation.title}*/}
                                                                 </span>
                                         </div>
 
@@ -135,12 +155,13 @@ function TeamTeam({DalDatapus = []}: DalDatapustype) {
 
                                     <div className="flex flex-col justify-between   relative gap-3">
                                         <div className=" flex max-[376px]:flex-col   gap-2 ">
-                                            <div className="flex   justify-between   ">
+                                            <div
+                                                className="flex   justify-between border border-[#F4F4F4]   rounded-[12px] ">
                                                 <img
                                                     src={`https://ishragh.ir/${item.thump}`}
                                                     alt={item.title}
 
-                                                    className="h-[88px] w-[88px] object-cover xl:h-[100px] xl:w-[100px] max-[376px]:block"
+                                                    className="h-[88px] w-[88px] object-contain xl:h-[100px] xl:w-[100px] max-[376px]:block "
                                                 />
 
                                             </div>
@@ -179,10 +200,10 @@ function TeamTeam({DalDatapus = []}: DalDatapustype) {
                                             </div>
 
                                             <div
-                                                className="flex flex-col justify-start     max-[376px]:flex-col min-w-0 flex-1   md:pt-3 order-1 max-[376px]:order-0">
+                                                className="flex flex-col justify-start   gap-3  max-[376px]:flex-col min-w-0 flex-1   md:pt-3 order-1 max-[376px]:order-0">
                                                 <h3
                                                     className="text-[16px] font-[700] leading-6"
-                                                    // style={{color: item.color}}
+                                                    style={{color: theme.color}}
                                                 >
                                                     {item.title}
                                                 </h3>
@@ -224,7 +245,8 @@ function TeamTeam({DalDatapus = []}: DalDatapustype) {
 
                                             <div className="flex flex-wrap gap-2 mt-2">
                                                     <span
-                                                        className="rounded-[4px] border border-[#D9D9D9] bg-white px-2 text-[11px] text-[#707070]"
+                                                        className="rounded-[4px]   bg-white px-2 text-[11px]   p-[3px_8px] rounded-[12px]"
+                                                        style={{backgroundColor: theme.bg, color: theme.color}}
                                                     >
                                                                                 {item.team_cooperation.title}
                                                                             </span>
@@ -240,6 +262,9 @@ function TeamTeam({DalDatapus = []}: DalDatapustype) {
                         )
                     })}
                 </div>
+                <button className={''}>
+                    نمایش بیشتر
+                </button>
             </div>
 
 
