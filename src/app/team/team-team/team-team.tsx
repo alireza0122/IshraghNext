@@ -87,12 +87,8 @@ type FiltersDataType = {
     activation_categories: FilterOption[];
 };
 function TeamTeam({DalDatapus = [] ,FiltersData}: DalDatapustype) {
+
     console.log(DalDatapus)
-    console.log(FiltersData)
-
-    console.log(FiltersData?.idea_types);
-
-
 
 
 
