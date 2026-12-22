@@ -7,7 +7,7 @@ import {faChevronDown} from "@fortawesome/free-solid-svg-icons";
 
 const dataHeader = [
     {title: 'ثبت ایده', href: '/submit'},
-    {title: 'محصولات', href: '/show'},
+    {title: 'محصولات', href: '/products'},
     {title: 'تیم ها', href: '/team'},
     {title: 'رزرو', href: '/visit'},
     {title: 'درباره ما', href: '/abouts'},
@@ -15,7 +15,7 @@ const dataHeader = [
 
 const dataHeaderRespos = [
     {title: 'ثبت ایده', href: '/submit'},
-    {title: 'محصولات', href: '/show'},
+    {title: 'محصولات', href: '/products'},
     {title: 'تیم ها', href: '/team'},
     {title: 'رزرو', href: '/visit'},
     {title: 'درباره ما', href: '/abouts'},

@@ -1,13 +1,31 @@
 "use client"
 import React from 'react';
 
-interface DalDatapustype {
-    DalDatapus?: DalDatapus[] | null;
-    FiltersData?: FiltersDataType | null;
-    total?: number | null;
-}
+type Option = {
+    id: number;
+    title: string;
+};
 
-type DalDatapus = {
+type Category = Option & {
+    icon_white_black: string;
+};
+
+type Activation = Option & {
+    key: string;
+};
+
+type TopIdea = {
+    id: number;
+    title: string;
+    trl: number | null;
+    mrl: number | null;
+    idea_type_id: number;
+    idea_type: Option | null;
+    activation_categories_id: number | null;
+    category: Category | null;
+};
+
+type Team = {
     id: string;
     real_id: number;
     title: string;
@@ -16,80 +34,56 @@ type DalDatapus = {
     team_type_id: number;
     is_company: number;
     ideas_count: number;
-    team_cooperation: {
-        title: string,
-    };
-    ceo: {
-        id: number;
-        name: string;
-        avatar: string;
-    };
+    team_cooperation: { title: string } | null;
+    ceo: { id: number; name: string | null; avatar: string | null } | null;
     activation_levels: Activation[];
-    top_idea: TopIdea;
+    top_idea: TopIdea | null;
 };
 
-
-type Activation = {
-    id: number;
-    key: string;
-    title: string;
+type FiltersData = {
+    idea_types: Option[];
+    centrals: Option[];
+    activation_categories: Option[];
 };
 
-type TopIdea = {
-    id: number;
-    title: string;
-    trl: number;
-    mrl: number;
-    idea_type_id: number;
-    idea_type: {
-        id: number;
-        title: string;
-    };
-    activation_categories_id: number;
-    category: Category;
+type TeamTeamProps = {
+    DalDatapus?: Team[] | null;
+    filterspus?: FiltersData | null;
+    total?: number | null;
 };
 
-
-type Category = {
-    id: number;
-    title: string;
-    icon_white_black: string;
-};
-
-// COLOR TO SLIDE
 type IdeaTypeColor = {
     color: string;
     bg: string;
     dark: string;
 };
+
 const IDEA_TYPE_COLORS: Record<number, IdeaTypeColor> = {
-    2: {color: '#f57f30', bg: '#F3E4D8', dark: '#b85a17'}, // تیم ایده
-    3: {color: '#3C42A0', bg: '#E4E5F4', dark: '#262a6b'}, // گروه کارآفرین
-    5: {color: '#01AFBA', bg: '#DDF3F5', dark: '#017880'}, // شرکت خلاق
+    2: {color: '#f57f30', bg: '#fef2ea', dark: '#b85a17'},
+    3: {color: '#c41321', bg: '#f9e7e8', dark: '#262a6b'},
+    4: {color: '#1b8ac7', bg: '#e8f3f9', dark: '#262a6b'},
+    5: {color: '#0f8b4a', bg: '#e7f3ed', dark: '#017880'},
+    6: {color: '#8b0d83', bg: '#e2cbec', dark: '#017880'},
 };
+
 const DEFAULT_IDEA_COLOR: IdeaTypeColor = {
     color: '#707070',
     bg: '#EFEFEF',
     dark: '#4a4a4a',
 };
+
 const getIdeaColor = (ideaTypeId?: number): IdeaTypeColor =>
     (ideaTypeId && IDEA_TYPE_COLORS[ideaTypeId]) || DEFAULT_IDEA_COLOR;
 
-// Filter
-type FilterOption = {
-    id: number;
-    title: string;
-};
-
-type FiltersDataType = {
-    idea_types: FilterOption[];
-    centrals: FilterOption[];
-    activation_categories: FilterOption[];
-};
-function TeamTeam({DalDatapus = [] ,FiltersData}: DalDatapustype) {
+function TeamTeam({DalDatapus, filterspus}: TeamTeamProps) {
 
     console.log(DalDatapus)
 
+    console.log(filterspus.idea_types[0].id) // فیلتر هر ایدی
+
+    // console.log(DalDatapus.top_idea[0].idea_type_id)
+
+    // item.top_idea.idea_type_id  id هر ایتم
 
 
     return (
@@ -106,11 +100,10 @@ function TeamTeam({DalDatapus = [] ,FiltersData}: DalDatapustype) {
                                 <div
                                     className="flex border-[#D3D3D3] border-1 shadow-[2px_2px_4px_rgba(193,193,193,0.3)]  min-h-full min-w-full   gap-[14px]  rounded-[20px] bg-white p-3">
 
-
                                     <div
                                         className="flex flex-col gap-2 justify-between max-w-[34px] ">
                                         <div
-                                            className="relative  h-[40px] w-[40px] rounded-full p-[3px]"
+                                            className="relative  h-[40px] w-[40px] rounded-full p-[2px]"
                                             style={{backgroundColor: theme.color}}
                                         >
                                             <svg viewBox="0 0 36 36" className="  -rotate-90">
@@ -129,9 +122,11 @@ function TeamTeam({DalDatapus = [] ,FiltersData}: DalDatapustype) {
                                                 />
                                             </svg>
                                             <span
-                                                className="absolute inset-0 flex items-center justify-center text-[10px] font-[700]  text-white"
+                                                className="absolute inset-0 flex items-center justify-center text-[10px] font-[700]  text-white "
                                             >
-                                                                    {/*{item.team_cooperation.title}*/}
+                                                5 {/*{item.team_cooperation.title}*/}
+                                                /
+                                                    <span className="text-[13px]">4</span>
                                                                 </span>
                                         </div>
 

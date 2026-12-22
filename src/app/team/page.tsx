@@ -58,7 +58,7 @@ async function TeamTeamBox() {
     return (
         <>
             <TeamHaeder FiltersDatapus={filters}/>
-            <TeamTeam DalDatapus={data}/>
+            <TeamTeam DalDatapus={data} filterspus={filters}/>
         </>
     );
 }
