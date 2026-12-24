@@ -3,11 +3,12 @@ import Image from "next/image";
 
 function ProductsBanner() {
     return (
-        <div className={'px-4 mx-auto xl:px-[90px]    xxl:px-[228px] lg:px-[80px]    px-[21px] '}>
+        <div className="mx-auto mt-8 w-full max-w-7xl px-6">
 
-            <div className="grid grid-cols-12 ">
-                <div className="col-span-6">
-                    <svg className="w-100 max-w-[500px]" xmlns="http://www.w3.org/2000/svg" width="504" height="52"
+            <div className="grid grid-cols-1 md:grid-cols-2 items-center justify-items-center gap-8">
+
+                <div className="w-full text-center md:text-right">
+                    <svg className="w-100 max-w-[500px] xl:w-[500px] " xmlns="http://www.w3.org/2000/svg" width="504" height="52"
                          viewBox="0 0 504 52" fill="none">
                         <path
                             d="M406.414 4.00195C406.414 5.66015 407.996 7.00389 409.953 7.00389H421.519V1H409.953C407.996 1 406.414 2.34371 406.414 4.00195Z"
@@ -53,50 +54,78 @@ function ProductsBanner() {
                               fill="#2155CD"></path>
                     </svg>
 
-                    <h3>شرکت مبتکران صنایع خلاق اشراق در حوزه فناوری‌های فرهنگی و توسعه محصولات فناورانه فعالیت می‌کند.
+
+                    <h3 className={'mt-[24px]'}>
+                        شرکت مبتکران صنایع خلاق اشراق در حوزه فناوری‌های فرهنگی
+                        و توسعه محصولات فناورانه فعالیت می‌کند.
                         <br/>
-                        در این صفحه معرفی مختصری از محصولاتی را می‌بینید که این شرکت آمادگی فروش و واگذاری نسخه‌ای
-                        اختصاصی از آن
-                        را به شما خواهد داشت.</h3>
-                </div>
-                <div className="col-span-6">
-                    <div className="">
-                        <Image className={'max-w-[320px] '} src={'/img/Group119153.png'} alt={"Group119153.png"}
-                               width={500} height={500}/>
-                    </div>
+                        در این صفحه معرفی مختصری از محصولاتی را می‌بینید
+                        که این شرکت آمادگی فروش و واگذاری نسخه‌ای اختصاصی
+                        از آن را به شما خواهد داشت.
+                    </h3>
 
                 </div>
+
+                <div className="flex justify-end  w-full">
+                    <Image
+                        className="w-full max-w-[320px] h-auto"
+                        src="/img/Group119153.png"
+                        alt="Group119153"
+                        width={500}
+                        height={500}
+                    />
+                </div>
+
             </div>
 
 
-            <div className="grid grid-cols-12 ">
-                <div className="col-span-6">
-                    <div className="">
-                        <Image className={'max-w-[320px] '} src={'/img/Group119903.png'} alt={"Group119153.png"}
-                               width={500} height={500}/>
+            <div className="mx-auto w-full max-w-7xl   ">
+
+                <div className="grid grid-cols-1 md:grid-cols-2 items-center  ">
+
+                    {/* Image */}
+                    <div className="flex  justify-start items-center w-full">
+                        <Image
+                            className="w-full max-w-[380px] h-auto  "
+                            src="/img/Group119903.png"
+                            alt="Product 1"
+                            width={500}
+                            height={500}
+                        />
                     </div>
 
-                </div>
-                <div className="col-span-6">
-                    <div className="">
-                        <button className={'px-[12px] py-[4px] rounded-[8px] text-[#ECB365] bg-[rgba(236,179,101,0.1)]'}>
+                    <div className=" flex-col items-start  ">
+
+                        <button
+                            className="px-3 py-1 rounded-lg text-[#ECB365] bg-[rgba(236,179,101,0.1)]"
+                        >
                             محصول 1
                         </button>
+
+                        <Image
+                            src="/img/product1-title.svg"
+                            className="w-full max-w-[320px] h-auto my-4"
+                            alt="Product 1 title"
+                            width={300}
+                            height={300}
+                        />
+
+                        <h4 className="text-[#373F47] text-xl font-bold mb-2">
+                            هرآنچه که از یک رسانه محتوا انتظار دارید.
+                        </h4>
+
+                        <p className="text-base leading-8 text-[#373F47]">
+                            این اپلیکیشن با امکانات فراوان جهت انتشار انواع محتوای
+                            متنی، صوتی و تصویری می‌تواند به عنوان پایگاه رسانه‌ای برای
+                            <span className="font-bold">
+                    سازمان‌ها، ارگان‌ها، نهادها و اشخاصی همچون مبلغان،
+                    سخنرانان، قاریان، مداحان، مدرسان، اساتید و...
+                </span>
+                            قرار گیرد.
+                        </p>
+
                     </div>
-                    <Image src={'/img/product1-title.svg'} className={'max-w-[320px]'} alt={'product1-title (1).svg'}
-                           width={300} height={300}/>
-                    <h4 className={'text-[#373F47] text-[20px] font-[700] mb-[8px]'}>
-                        هرآنچه که از یک رسانه محتوا انتظار دارید.
-                    </h4>
-                    <p className={'text-[16px] text-[#373F47] '}>این اپلیکیشن با امکانات فراوان جهت انتشار انواع محتوای
-                        متنی، صوتی و تصویری می‌تواند به عنوان
-                        پایگاه
-                        رسانه‌ای برای
-                        <span className={'text-[#373F47] font-[700]'}>
-                        سازمان‌ها، ارگان‌ها، نهادها و اشخاصی همچون مبلغان، سخنرانان، قاریان، مداحان،
-                        مدرسان،اساتید و...
-                            </span>
-                        قرار گیرد.</p>
+
                 </div>
 
             </div>

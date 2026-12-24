@@ -188,7 +188,7 @@ export default function Loading({minMs = 700, maxMs = 10000, onDone}: Props) {
             aria-label="در حال بارگذاری نکستیم"
             dir="rtl"
             lang="fa"
-            className="fixed inset-0 z-[10001] grid place-items-center overflow-hidden overscroll-none bg-[#F1F6F6]     text-[#0F1417]"
+            className="fixed inset-0 z-[10001] grid place-items-center overflow-hidden overscroll-none bg-[#F1F6F6]     text-[#0F1417] mt-10    "
         >
             {/* هاله: افست در wrapper تا با scale گسترده‌ی GSAP تداخل نکند */}
             <div className="pointer-events-none absolute inset-0 grid -translate-y-[6%] place-items-center">

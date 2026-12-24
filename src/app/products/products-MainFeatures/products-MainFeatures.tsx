@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 
 const features = [
@@ -54,35 +53,28 @@ const features = [
 
 export default function ProductsMainFeatures() {
     return (
-        <section
-            dir="rtl"
-            className="container mx-auto px-4 py-12"
-        >
-            <div className="mx-auto max-w-7xl">
+        <section dir="rtl" className="w-full px-4 py-12">
+            <div className="mx-auto w-full max-w-7xl">
 
-                {/* Section Title */}
                 <div className="mb-16 flex justify-center">
                     <div className="group relative cursor-pointer pb-3 text-center">
                         <h2 className="text-[22px] font-bold text-[#4e4e4e] transition-colors duration-300 group-hover:text-black lg:text-[32px]">
                             بخش های اصلی
                         </h2>
 
-                        <div className="absolute right-1/2 bottom-0 h-[6px] w-[100px] translate-x-1/2 rounded-full bg-[#ebb26c] transition-all duration-300 group-hover:w-full" />
+                        <div
+                            className="absolute right-1/2 bottom-0 h-[6px] w-[100px] translate-x-1/2 rounded-full bg-[#ebb26c] transition-all duration-300 group-hover:w-full"/>
                     </div>
                 </div>
 
-                {/* Features */}
                 <div className="flex flex-col gap-20 lg:gap-24">
                     {features.map((feature, index) => (
                         <div
                             key={index}
-                            className={`grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12 ${
-                                feature.reverse ? "" : ""
-                            }`}
+                            className="mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12"
                         >
-                            {/* Text */}
                             <div
-                                className={`flex flex-col justify-center ${
+                                className={`flex flex-col justify-center  ${
                                     feature.reverse ? "md:order-2" : "md:order-1"
                                 }`}
                             >
@@ -106,7 +98,7 @@ export default function ProductsMainFeatures() {
 
                             {/* Image */}
                             <div
-                                className={`flex items-center justify-center ${
+                                className={`flex items-center  ${
                                     feature.reverse ? "md:order-1" : "md:order-2"
                                 }`}
                             >
@@ -115,7 +107,7 @@ export default function ProductsMainFeatures() {
                                     alt={feature.title}
                                     width={500}
                                     height={500}
-                                    className="h-auto w-full max-w-[330px] object-contain"
+                                    className="h-auto w-full max-w-[350px] object-contain"
                                 />
                             </div>
                         </div>
