@@ -104,7 +104,7 @@ function Header() {
     return (
         <>
             <header
-                className="sticky top-0 z-[10001] bg-white   border-b-[3px] lg:border-b-[2px] w-full py-[7px] xl:px-[210px]    xxl:px-[228px] lg:px-[80px]    px-[21px] border-[#F9D325]">
+                className="sticky top-0 z-[10001] bg-white   border-b-[3px] lg:border-b-[2px] w-full py-[7px] xl:px-[90px]    xxl:px-[228px] lg:px-[80px]    px-[21px] border-[#F9D325]">
                 <div className={'container mx-auto md:px-4  xxl:px-28'}>
                     <ul className="flex lg:grid grid-cols-12 xl:justify-center  justify-between lg:justify-start items-center gap-2">
 
