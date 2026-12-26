@@ -1,10 +1,12 @@
 import React, {Suspense} from "react";
-import TeamHaeder from "@/src/app/team/team-haeder/team-haeder";
 import TeamTeam from "@/src/app/team/team-team/team-team";
 
 const API = "https://ishragh.ir/v1/teams";
 const FILTER_API = "https://ishragh.ir/v1/teams/filters";
-
+let centralId:number  = 0
+let ideaTypeId:number  = 0
+centralId = 0
+ideaTypeId = 5
 async function fetchApi(url: string): Promise<any> {
     const COMMON_HEADERS = {
         Accept: "application/json",
@@ -31,14 +33,26 @@ async function fetchApi(url: string): Promise<any> {
         return null;
     }
 }
+function SearchParamsGenerate():string{
+    let params:string ='limit=6&page=1';
+    if (centralId !== 0){
+        params += '&central_id=' + centralId
+    }
+    if (ideaTypeId !== 0){
+        params += '&idea_type_id=' + ideaTypeId
+    }
+    return '?'+params
+}
+
+
+
 
 async function TeamTeamBox() {
-
+    console.log(API+ SearchParamsGenerate())
     const [teamResponse, filterResponse] = await Promise.all([
-        fetchApi(API),
+        fetchApi(API+ SearchParamsGenerate()),
         fetchApi(FILTER_API),
     ]);
-
 
     const data =
         Array.isArray(teamResponse?.data?.items)
@@ -57,8 +71,8 @@ async function TeamTeamBox() {
 
     return (
         <>
-            <TeamHaeder FiltersDatapus={filters}/>
-            <TeamTeam DalDatapus={data} filterspus={filters}/>
+
+            <TeamTeam data={data} filtersData={filters}/>
         </>
     );
 }
