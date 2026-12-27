@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import {useEffect, useId, useRef, useState} from "react";
 
 export interface SelectOption {
     value: string;
@@ -12,13 +12,14 @@ interface CustomSelectProps {
     label: string;
     options: SelectOption[];
     placeholder?: string;
+    onChange?: (value: string) => void;
 }
 
 export function CustomSelect({
                                  id,
                                  label,
                                  options,
-                                 placeholder = "انتخاب کنید",
+                                 placeholder = "انتخاب کنید", onChange,
                              }: CustomSelectProps) {
     const [open, setOpen] = useState(false);
     const [value, setValue] = useState("");
@@ -33,12 +34,14 @@ export function CustomSelect({
         function onClickOutside(e: MouseEvent) {
             if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
         }
+
         document.addEventListener("mousedown", onClickOutside);
         return () => document.removeEventListener("mousedown", onClickOutside);
     }, []);
 
     function select(v: string) {
         setValue(v);
+        onChange?.(v);
         setOpen(false);
     }
 
@@ -62,7 +65,7 @@ export function CustomSelect({
     }
 
     return (
-        <div ref={rootRef} className="relative flex min-w-0 flex-1 flex-col">
+        <div ref={rootRef} className="relative flex  flex-1 flex-col w-[109px]  transition-transform duration-300  [&_label]:transition-colors [&:hover_label]:text-[#3C42A0] [&_button]:transition-all [&_button]:duration-300 [&:hover_button]:border-[#01AFBA] [&:hover_button]:shadow-[0_6px_16px_-8px_rgba(1,175,186,0.6)] ">
             <label htmlFor={id} className="mb-1 block text-[14px] font-[700]">
                 {label}
             </label>
@@ -84,7 +87,8 @@ export function CustomSelect({
                     ? "border-[#3C42A0] shadow-[0_0_0_3px_rgba(60,66,160,0.12)]"
                     : "border-[#D3D3D3] hover:border-[#9EA2D6]"}`}
             >
-                <span className={`whitespace-nowrap line-clamp-1 ${selected ? "text-[#373F47]" : "text-[#9A9A9A]"}`}>{selected ? selected.label : placeholder}</span>
+                <span
+                    className={`whitespace-nowrap line-clamp-1 ${selected ? "text-[#373F47]" : "text-[#9A9A9A]"}`}>{selected ? selected.label : placeholder}</span>
 
                 <svg
                     width="16"
@@ -98,11 +102,11 @@ export function CustomSelect({
                     className={`shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
                     aria-hidden="true"
                 >
-                    <path d="M6 9l6 6 6-6" />
+                    <path d="M6 9l6 6 6-6"/>
                 </svg>
             </button>
 
-            {/* لیست بازشونده */}
+
             <ul
                 id={listId}
                 role="listbox"
@@ -118,12 +122,12 @@ export function CustomSelect({
                     ? "visible translate-y-0 scale-100 opacity-100"
                     : "invisible -translate-y-1 scale-95 opacity-0"}`}
             >
-                {/* گزینه خالی */}
+
                 <li
                     role="option"
                     aria-selected={value === ""}
                     onClick={() => select("")}
-                    className="cursor-pointer rounded-lg px-3 py-2 text-sm text-[#9A9A9A] transition-colors hover:bg-[#F0F0F7]"
+                    className="cursor-pointer rounded-lg px-3 py-2 text-sm text-[#9A9A9A] transition-colors hover:bg-[#F0F0F7] "
                 >
                     {placeholder}
                 </li>
@@ -157,7 +161,7 @@ export function CustomSelect({
                                     strokeLinejoin="round"
                                     aria-hidden="true"
                                 >
-                                    <path d="M5 12l5 5L20 7" />
+                                    <path d="M5 12l5 5L20 7"/>
                                 </svg>
                             )}
                         </li>
