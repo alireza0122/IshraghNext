@@ -7,14 +7,37 @@ import ProductsPublished from "@/src/app/products/show-published/show-published"
 import ProductsVersions from "@/src/app/products/products-version/products-version";
 import ProductsQestions from "@/src/app/products/products-questions/products-questions";
 
-function products() {
+
+
+async function products() {
+
+    const res = await fetch(
+        "https://ishragh.ir/v1/products/show",
+        {
+            headers: {
+                "Accept": "application/json",
+                "Accept-Language": "fa",
+            },
+            cache: "no-store",
+        }
+
+    );
+    const data = await res.json();
+
+
+    console.log(data)
+    const dataFacilities =data.data.Facilities
+    const dataplans =data.data.plans
+
+
+
     return (
         <div>
             <ProductsBanner/>
             <ProductsMainFeatures/>
-            <ProductsFacilities/>
+            <ProductsFacilities dataFacilitiesPus={dataFacilities} />
             <ProductsPublished/>
-            <ProductsVersions/>
+            <ProductsVersions dataplansPus={dataplans}/>
             <ProductsQestions/>
         </div>
     );

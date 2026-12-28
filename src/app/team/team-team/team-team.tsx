@@ -3,6 +3,9 @@ import React, {useState} from 'react';
 import {CustomSelect, SelectOption} from "@/src/app/viwes/shared/CustomSelect";
 import {usePathname, useRouter, useSearchParams} from "next/navigation";
 import {TeamSkeleton} from "@/src/app/team/team-team/TeamSkeleton";
+import type {Filters} from "@/src/app/team/team-team/getTeams";
+import {useLoadMore} from "@/src/app/team/team-team/useLoadMore";
+import {ActiveFilters} from "@/src/app/team/team-team/ActiveFilters";
 
 type Option = {
     id: number;
@@ -102,31 +105,17 @@ export interface FilterItem {
 }
 
 interface TeamTeamProps {
-    data: any[];
-    filtersData: any;
-    initialFilters?: {
-        name: string;
-        category: string;
-        branch: string;
-        field: string;
-        level: string;
-    };
-    onFilterChange?: (filters: {
-        name: string;
-        category: string;
-        branch: string;
-        field: string;
-        level: string;
-    }) => void;
+    data: Team[];
+    loading?: boolean;
+    filtersData: TeamFilters | null;
+    initialFilters: Filters;
+    hasMore: boolean;
+    total: number | null;
 }
 
-function TeamTeam({
-                      data,
-                      filtersData,
-                  }: TeamTeamProps) {
+function TeamTeam({data, filtersData, initialFilters, hasMore: initialHasMore, total, loading}: TeamTeamProps) {
 
 
-    console.log(data)
 
     const router = useRouter();
     const pathname = usePathname();
@@ -134,7 +123,7 @@ function TeamTeam({
 
     //
     const [isPending, startTransition] = React.useTransition();
-    const [skeletonCount, setSkeletonCount] = React.useState(3);
+    const [skeletonCount, setSkeletonCount] = React.useState(12);
     const counts = React.useRef(new Map<string, number>());
 
     React.useEffect(() => {
@@ -210,7 +199,20 @@ function TeamTeam({
     const circumference = 2 * Math.PI * RADIUS;
 
 // مقدار بین 0 تا 5 محدود میشه
+    const {items, hasMore, isLoading, error, loadMore} =
+        useLoadMore(data, initialHasMore, initialFilters);
+    //  پاک کردن فیلتر
+    const removeFilter = (key: keyof Filters) => {
+        const next = {...initialFilters, [key]: ""};
+        setFilters(next);
+        applyFilters(next);
+    };
 
+    const clearFilters = () => {
+        const next = {name: "", category: "", branch: "", field: "", level: ""};
+        setFilters(next);
+        applyFilters(next);
+    };
     return (
         <>
             <section className="mt-12">
@@ -229,10 +231,11 @@ function TeamTeam({
                                     type="button"
                                     className="flex gap-1  w-fit items-center justify-center rounded-xl bg-[#F0F0F7] p-[3px_18px] text-lg text-[#707070]"
                                 >
-                                    <span>{data?.length ?? 0}</span>
+                                    <span>{total ?? items.length}</span>
                                     <span>تیم</span>
                                 </button>
                             </div>
+
 
                             <p className="mt-6 text-justify text-base leading-[30px] text-[#373F47]">
                                 می‌توانید همه تیم‌ها را مشاهده کنید یا براساس پارامترهای مشخص شده آن‌ها را فیلتر
@@ -386,17 +389,18 @@ function TeamTeam({
             </section>
             <div>
 
+
                 <div className=" mt-15">
-                    {isPending ? (
+                    {isPending || loading ? (
                         <TeamSkeleton count={skeletonCount}/>
                     ) : (
                     <div className="grid grid-cols-12 gap-5 ">
-                        {data?.map((item, index) => {
+                        {items?.map((item) => {
                             const theme = getIdeaColor(item.top_idea?.idea_type_id);
                             const value = Math.min(Math.max((item.top_idea?.idea_type_id ?? 1) - 1, 0), TOTAL);
                             const offset = circumference * (1 - value / TOTAL);
                             return (
-                                <div key={index} className="!h-auto col-span-12  md:col-span-6 lg:col-span-4">
+                                <div key={item.id} className="!h-auto col-span-12  md:col-span-6 lg:col-span-4">
                                     <div
                                         className="flex border-[#D3D3D3] border-1 shadow-[2px_2px_4px_rgba(193,193,193,0.3)]  min-h-full min-w-full   gap-[14px]  rounded-[20px] bg-white p-3">
 
@@ -556,14 +560,29 @@ function TeamTeam({
 
 
                 )}
-                    <div className="flex justify-center mt-5">
-                        <button
-                            className={' bg-[#FFFFFF] border-[1px]  border-[#3C42A0] px-3 py-2  rounded-[15px] drop-shadow(2px_2px_10px_rgba(60,66,160,0.15))'}>
-                            نمایش بیشتر
-                        </button>
-                    </div>
+                    {!isPending && hasMore && (
+                        <div className="flex flex-col items-center gap-2 mt-5">
+                            <button
+                                type="button"
+                                onClick={loadMore}
+                                disabled={isLoading}
+                                className="relative isolate h-10 w-fit shrink-0 overflow-hidden rounded-xl border-1 border-[linear-gradient(85.33deg,#5F64B1_0%,#3C42A0_100%)] px-6 text-sm font-bold text-black transition-all duration-300 hover:shadow-[0_10px_20px_-8px_rgba(60,66,160,0.7)] motion-safe:hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#01AFBA] focus-visible:ring-offset-2 active:translate-y-0 active:scale-95 before:absolute before:inset-y-0 before:-left-1/2 before:-z-10 before:w-1/3 before:-skew-x-12 before:bg-white/25 before:transition-[left] before:duration-700 hover:before:left-[120%]"
+                            >
+                                {isLoading ? ("در حال بارگذاری...") : "نمایش بیشتر"}
+                            </button>
+                            {error && <p className="text-sm text-red-600">دریافت اطلاعات ناموفق بود. دوباره تلاش کنید.</p>}
+                        </div>
+                    )}
                 </div>
+                <div className=" mt-5">
 
+                    <ActiveFilters
+                        filters={initialFilters}
+                        options={filtersData}
+                        onRemove={removeFilter}
+                        onClear={clearFilters}
+                    />
+                </div>
 
             </div>
         </>

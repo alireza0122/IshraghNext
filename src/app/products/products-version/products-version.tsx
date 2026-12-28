@@ -1,11 +1,11 @@
 "use client";
 
-import { useRef } from "react";
+import {useRef} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import {ScrollTrigger} from "gsap/ScrollTrigger";
+import {useGSAP} from "@gsap/react";
 import "./products-version.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -40,7 +40,7 @@ const featureTitles = [
 
 // هر نسخه، n ویژگی اول فهرست را دارد
 const features = (n: number) =>
-    featureTitles.map((title, i) => ({ title, available: i < n }));
+    featureTitles.map((title, i) => ({title, available: i < n}));
 
 const plan = (
     id: string,
@@ -56,10 +56,10 @@ const plan = (
     price,
     color,
     currency: "تومان",
-    support: { duration: months, unit: "ماه", label: "پشتیبانی رایگان" },
-    storage: { amount: gigabytes, unit: "گیگابایت", label: "فضای بارگذاری" },
+    support: {duration: months, unit: "ماه", label: "پشتیبانی رایگان"},
+    storage: {amount: gigabytes, unit: "گیگابایت", label: "فضای بارگذاری"},
     features: features(featureCount),
-    button: { text: "خرید" },
+    button: {text: "خرید"},
 });
 
 const versions: Version[] = [
@@ -74,17 +74,25 @@ const notes = [
     "امکان افزایش زمان پشتیبانی و افزایش فضای بارگذاری طبق قراردادی جداگانه وجود دارد.",
 ];
 
-export default function ProductsVersions() {
+interface DataplansType {
+    dataplansPus?: {
+        id: number;
+        title: string;
+        price: number;
+    }[];
+}
+
+export default function ProductsVersions({  dataplansPus = []}: DataplansType) {
     const root = useRef<HTMLDivElement>(null);
     const line = useRef<HTMLDivElement>(null);
 
-    const { contextSafe } = useGSAP(
+    const {contextSafe} = useGSAP(
         () => {
             // انیمیشن ورود فقط وقتی کاربر «کاهش حرکت» را فعال نکرده باشد
             gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-                gsap.from(".js-heading", { y: 24, autoAlpha: 0, duration: 0.6 });
+                gsap.from(".js-heading", {y: 24, autoAlpha: 0, duration: 0.6});
 
-                // هر کارت با رسیدن خودش به صفحه ظاهر می‌شود
+
                 gsap.utils.toArray<HTMLElement>(".js-card").forEach((card, i) => {
                     gsap.from(card, {
                         y: 60,
@@ -92,7 +100,7 @@ export default function ProductsVersions() {
                         duration: 0.7,
                         delay: (i % 4) * 0.1,
                         ease: "power3.out",
-                        scrollTrigger: { trigger: card, start: "top 95%", once: true },
+                        scrollTrigger: {trigger: card, start: "top 95%", once: true},
                     });
                 });
 
@@ -100,15 +108,15 @@ export default function ProductsVersions() {
                     x: 30,
                     autoAlpha: 0,
                     stagger: 0.15,
-                    scrollTrigger: { trigger: ".js-notes", start: "top bottom", once: true },
+                    scrollTrigger: {trigger: ".js-notes", start: "top bottom", once: true},
                 });
             });
         },
-        { scope: root }
+        {scope: root}
     );
 
     const hoverCard = contextSafe((el: HTMLElement, active: boolean) => {
-        gsap.to(el, { scale: active ? 1.01 : 1, duration: 0.25, overwrite: "auto" });
+        gsap.to(el, {  duration: 0.25, overwrite: "auto"});
     });
 
     const hoverHeading = contextSafe((active: boolean) => {
@@ -133,7 +141,7 @@ export default function ProductsVersions() {
                     onMouseLeave={() => hoverHeading(false)}
                 >
                     <h3 className="m-0 p-0 text-[22px] font-bold lg:text-[32px]">معرفی نسخه ها</h3>
-                    <div ref={line} className="absolute right-0 h-1.5 w-[100px] bg-[#ebb26c]" />
+                    <div ref={line} className="absolute right-0 h-1.5 w-[100px] bg-[#ebb26c]"/>
                 </div>
             </div>
 
@@ -147,7 +155,7 @@ export default function ProductsVersions() {
                         >
                             <div
                                 className="absolute -top-0.5 left-1/2 w-max min-w-[50%] whitespace-nowrap px-3 -translate-x-1/2 -translate-y-1/2 rounded-[10px] bg-[#2155CD] py-[7px] text-center text-white"
-                                style={{ backgroundColor: item.color }}
+                                style={{backgroundColor: item.color}}
                             >
                                 <p className="m-0 text-lg">{item.title}</p>
                             </div>
@@ -168,8 +176,16 @@ export default function ProductsVersions() {
 
                                 <div className="mt-4 flex justify-between gap-4">
                                     {[
-                                        { value: item.support.duration, unit: item.support.unit, label: item.support.label },
-                                        { value: item.storage.amount, unit: item.storage.unit, label: item.storage.label },
+                                        {
+                                            value: item.support.duration,
+                                            unit: item.support.unit,
+                                            label: item.support.label
+                                        },
+                                        {
+                                            value: item.storage.amount,
+                                            unit: item.storage.unit,
+                                            label: item.storage.label
+                                        },
                                     ].map((box, i) => (
                                         <div key={i} className="w-full rounded-xl bg-[#F4F4F4] py-1 text-center">
                       <span className="block text-base">
@@ -181,8 +197,12 @@ export default function ProductsVersions() {
                                 </div>
 
                                 <div className="mt-6 flex items-center justify-center gap-4 text-[#2155CD]">
-                                    <p className="m-0 text-xl font-bold xl:text-[28px]">{item.price.toLocaleString("fa-IR")}</p>
-                                    <Image src="/img/toman.svg" alt={item.currency} width={24} height={24} />
+                                    {dataplansPus.map((plan) => (
+                                        <p key={plan.title}  className="m-0 text-xl font-bold xl:text-[28px]" >
+                                            {plan.price?.toLocaleString("fa-IR") ?? "قیمت نامشخص"}
+                                        </p>
+                                    ))}
+                                    <Image src="/img/toman.svg" alt={item.currency} width={24} height={24}/>
                                 </div>
 
                                 <div className="px-4 pb-4">

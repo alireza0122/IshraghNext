@@ -1,126 +1,75 @@
-
-import React, { Suspense } from "react";
+import React, {Suspense} from "react";
 import TeamTeam from "@/src/app/team/team-team/team-team";
-import {TeamSkeleton} from "@/src/app/team/team-team/TeamSkeleton";
+import {Filters, getTeams} from "@/src/app/team/team-team/getTeams";
+
+// این صفحه برای نمایش فرم به آدرس (searchParams) نیاز دارد؛ پس اجازه‌ی رندر مسدودکننده می‌دهیم
+export const instant = false;
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
-const API = "https://ishragh.ir/v1/teams";
 const FILTER_API = "https://ishragh.ir/v1/teams/filters";
 
-
-
-type Filters = {
-    name: string;
-    category: string;
-    branch: string;
-    field: string;
-    level: string;
-};
-
-async function fetchApi(url: string) {
-    const COMMON_HEADERS = {
-        Accept: "application/json",
-        "Accept-Language": "fa",
-    };
-
+async function getFilters() {
     try {
-        const res = await fetch(url, {
-            headers: COMMON_HEADERS,
-            cache: "no-store",
+        const res = await fetch(FILTER_API, {
+            headers: {Accept: "application/json", "Accept-Language": "fa"},
+            // گزینه‌های فیلتر کم تغییر می‌کنند؛ کش می‌شوند تا فرم سریع نمایش داده شود
+            next: {revalidate: 3600},
         });
-
+        if (!res.ok) return null;
         const json = await res.json();
-
-        if (!res.ok) {
-            console.error("API ERROR:", json);
-            return null;
-        }
-
-        return json;
+        return json?.data ?? json;
     } catch (error) {
         console.error("Failed to fetch:", error);
         return null;
     }
 }
 
-const API_PARAMS: Record<keyof Filters, string> = {
-    name: "title",
-    category: "idea_type_id",
-    branch: "central_id",
-    field: "activation_categories_id",
-    level: "activation_level_id",
-};
-
-function buildQuery(filters: Partial<Filters> = {}) {
-    const params = new URLSearchParams({
-        limit: "12",
-        page: "1",
-    });
-
-    Object.entries(API_PARAMS).forEach(([key, apiKey]) => {
-        const value = filters[key as keyof Filters];
-
-        if (value?.trim()) {
-            params.set(apiKey, value.trim());
-        }
-    });
-
-    return `?${params.toString()}`;
-}
-
-async function TeamTeamBox({
-                               searchParams,
-                           }: {
-    searchParams: Promise<SearchParams>;
-}) {
-    const query = await searchParams;
-
-    const initialFilters: Filters = {
-        name: typeof query.name === "string" ? query.name : "",
-        category: typeof query.category === "string" ? query.category : "",
-        branch: typeof query.branch === "string" ? query.branch : "",
-        field: typeof query.field === "string" ? query.field : "",
-        level: typeof query.level === "string" ? query.level : "",
-    };
-
-    const [teamResponse, filterResponse] = await Promise.all([
-        fetchApi(API + buildQuery(initialFilters)),
-        fetchApi(FILTER_API),
-    ]);
-
-    const data = Array.isArray(teamResponse?.data?.items)
-        ? teamResponse.data.items
-        : Array.isArray(teamResponse?.data)
-            ? teamResponse.data
-            : Array.isArray(teamResponse)
-                ? teamResponse
-                : [];
-
-    const filtersData = filterResponse?.data ?? filterResponse;
-
-
+async function TeamList({filters, filtersData}: { filters: Filters; filtersData: any }) {
+    const teams = await getTeams(filters, 1);
 
     return (
         <TeamTeam
-            data={data}
+            data={teams?.items ?? []}
+            total={teams?.total ?? null}
+            hasMore={teams?.hasMore ?? false}
             filtersData={filtersData}
-            initialFilters={initialFilters}
-
+            initialFilters={filters}
         />
     );
 }
 
-export default function Team({
-                                 searchParams,
-                             }: {
-    searchParams: Promise<SearchParams>;
-}) {
+export default async function Team({searchParams}: { searchParams: Promise<SearchParams> }) {
+    const [query, filtersData] = await Promise.all([searchParams, getFilters()]);
+    const read = (key: string) => {
+        const value = query[key];
+        return typeof value === "string" ? value : "";
+    };
+
+    const filters: Filters = {
+        name: read("name"),
+        category: read("category"),
+        branch: read("branch"),
+        field: read("field"),
+        level: read("level"),
+    };
+
     return (
         <div className="container mx-auto px-4 xl:px-30">
-
-            <Suspense fallback={<TeamSkeleton count={6}/>}>
-                <TeamTeamBox searchParams={searchParams}/>
+            {/* فرم فیلتر در حالت لودینگ هم می‌ماند؛ فقط کارت‌ها اسکلتون می‌شوند */}
+            <Suspense
+                fallback={
+                    <TeamTeam
+                        loading
+                        data={[]}
+                        total={null}
+                        hasMore={false}
+                        filtersData={filtersData}
+                        initialFilters={filters}
+                    />
+                }
+            >
+                <TeamList filters={filters} filtersData={filtersData}/>
             </Suspense>
         </div>
     );

@@ -79,8 +79,13 @@ function trackMouse(e: MouseEvent<HTMLDivElement>) {
     card.style.setProperty('--x', `${e.clientX - rect.left}px`);
     card.style.setProperty('--y', `${e.clientY - rect.top}px`);
 }
+interface DataFacilitiesType {
+    dataFacilitiesPus?: {
+        title: string;
+    }[];
+}
 
-export default function ProductsFacilities() {
+export default function ProductsFacilities({ dataFacilitiesPus = [] }: DataFacilitiesType) {
     return (
         <div className="mt-5">
             {/* Section Title */}
@@ -118,7 +123,7 @@ export default function ProductsFacilities() {
                                 </div>
 
                                 <h3 className="relative mt-5 text-[22px] font-bold text-[#2a2e6b] transition-colors duration-300 group-hover:text-[#b9772a]">
-                                    {item.title}
+                                    {item?.title}
                                 </h3>
 
                                 <div className="relative mx-auto mt-2 h-[3px] w-0 rounded-full bg-[#ebb26c] transition-all duration-500 group-hover:w-16" />

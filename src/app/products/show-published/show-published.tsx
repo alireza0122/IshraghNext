@@ -1,21 +1,26 @@
+import Link from "next/link";
 
 export default function ProductsPublished() {
     const images = [
         {
             src: "/img/Rectangle9162321312.png",
             alt: "نمونه اول",
+            href: "https://cafebazaar.ir/app/ir.isca.eshragh"
         },
         {
             src: "/img/Rectangle9163122.png",
             alt: "نمونه دوم",
+            href: "https://cafebazaar.ir/app/ir.goftyar.falsafi"
         },
         {
             src: "/img/Rectangle916412.png",
             alt: "نمونه سوم",
+            href: "https://cafebazaar.ir/app/ir.nimehdovom"
         },
         {
             src: "/img/Rectangle91651.png",
             alt: "نمونه چهارم",
+            href: "https://cafebazaar.ir/app/ir.isca.rozbarg"
         },
     ];
 
@@ -38,7 +43,8 @@ export default function ProductsPublished() {
                 <div className="mt-2 w-full">
                     <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
                         {images.map((image, index) => (
-                            <div
+                            <Link
+                                href={image.href}
                                 key={image.src}
                                 className="group relative cursor-pointer overflow-hidden rounded-2xl bg-gray-100 shadow-sm transition-all duration-500 ease-out hover:-translate-y-3 hover:shadow-[0_15px_35px_rgba(235,178,108,0.3)]"
                                 style={{ transitionDelay: `${index * 70}ms` }}
@@ -57,7 +63,7 @@ export default function ProductsPublished() {
 
                                 {/* Bottom Decoration */}
                                 <div className="absolute bottom-0 left-0 h-1 w-0 bg-[#ebb26c] transition-all duration-500 group-hover:w-full" />
-                            </div>
+                            </Link>
                         ))}
                     </div>
                 </div>
