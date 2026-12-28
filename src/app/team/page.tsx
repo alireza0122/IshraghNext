@@ -1,6 +1,7 @@
 
 import React, { Suspense } from "react";
 import TeamTeam from "@/src/app/team/team-team/team-team";
+import {TeamSkeleton} from "@/src/app/team/team-team/TeamSkeleton";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -116,9 +117,10 @@ export default function Team({
     searchParams: Promise<SearchParams>;
 }) {
     return (
-        <div className="container mx-auto px-30">
-            <Suspense fallback={<div>Loading team...</div>}>
-                <TeamTeamBox searchParams={searchParams} />
+        <div className="container mx-auto px-4 xl:px-30">
+
+            <Suspense fallback={<TeamSkeleton count={6}/>}>
+                <TeamTeamBox searchParams={searchParams}/>
             </Suspense>
         </div>
     );

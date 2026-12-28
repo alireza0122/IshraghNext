@@ -2,6 +2,7 @@
 import React, {useState} from 'react';
 import {CustomSelect, SelectOption} from "@/src/app/viwes/shared/CustomSelect";
 import {usePathname, useRouter, useSearchParams} from "next/navigation";
+import {TeamSkeleton} from "@/src/app/team/team-team/TeamSkeleton";
 
 type Option = {
     id: number;
@@ -124,9 +125,22 @@ function TeamTeam({
                       filtersData,
                   }: TeamTeamProps) {
 
+
+    console.log(data)
+
     const router = useRouter();
     const pathname = usePathname();
     const searchParams = useSearchParams();
+
+    //
+    const [isPending, startTransition] = React.useTransition();
+    const [skeletonCount, setSkeletonCount] = React.useState(3);
+    const counts = React.useRef(new Map<string, number>());
+
+    React.useEffect(() => {
+        counts.current.set(searchParams.toString(), data?.length ?? 0);
+    }, [searchParams, data]);
+    //
 
     const [filters, setFilters] = React.useState({
         name: searchParams.get("name") ?? "",
@@ -136,30 +150,46 @@ function TeamTeam({
         level: searchParams.get("level") ?? "",
     });
 
+    const applyFilters = (next: typeof filters) => {
+        const params = new URLSearchParams();
+        Object.entries(next).forEach(([key, value]) => {
+            if (value.trim()) params.set(key, value.trim());
+        });
+        const query = params.toString();
+
+        setSkeletonCount(Math.max(1, counts.current.get(query) ?? data?.length ?? 3));
+
+        startTransition(() => {
+            router.push(`${pathname}?${query}`, {scroll: false});
+        });
+    };
     const handleSelectChange = (
         key: "category" | "branch" | "field" | "level",
         value: string
     ) => {
-        setFilters(prev => ({
-            ...prev,
-            [key]: value
-        }));
+        const next = {...filters, [key]: value};
+        setFilters(next);
+        applyFilters(next);
     };
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-
-        const params = new URLSearchParams();
-        Object.entries(filters).forEach(([key, value]) => {
-            if (value.trim()) params.set(key, value.trim());
-        });
-
-        router.push(`${pathname}?${params.toString()}`, {scroll: false});
+        applyFilters(filters);
     };
 
+// همگام‌سازی با دکمه Back/Forward
+    React.useEffect(() => {
+        setFilters({
+            name: searchParams.get("name") ?? "",
+            category: searchParams.get("category") ?? "",
+            branch: searchParams.get("branch") ?? "",
+            field: searchParams.get("field") ?? "",
+            level: searchParams.get("level") ?? "",
+        });
+    }, [searchParams]);
     const titlecompani = (item: Team): string => {
         const ideaTypeId = item.top_idea?.idea_type_id;
-        if (!ideaTypeId || ideaTypeId < 2 || ideaTypeId > 5) {
+        if (!ideaTypeId || ideaTypeId < 2 || ideaTypeId > 6) {
             return "نام مشخص نشده است";
         }
 
@@ -175,13 +205,19 @@ function TeamTeam({
             label: i.title,
         }));
 
+    const TOTAL = 5;
+    const RADIUS = 15;
+    const circumference = 2 * Math.PI * RADIUS;
+
+// مقدار بین 0 تا 5 محدود میشه
+
     return (
         <>
             <section className="mt-12">
-                <div className="container mx-auto  ">
+                <div className="container mx-auto       ">
                     <div className="grid grid-cols-1 gap-6 lg:grid-cols-14">
                         {/* Right column: title + count + description */}
-                        <div className="lg:col-span-3">
+                        <div className="col-span-1 lg:col-span-3">
                             <div className="flex justify-between items-center">
                                 <div className="group relative  cursor-pointer text-[#3C42A0]">
                                     <h3 className="m-0 p-0 text-[24px] font-bold">تیم های مستقر</h3>
@@ -193,7 +229,7 @@ function TeamTeam({
                                     type="button"
                                     className="flex gap-1  w-fit items-center justify-center rounded-xl bg-[#F0F0F7] p-[3px_18px] text-lg text-[#707070]"
                                 >
-                                <span>{data?.length ?? 0}</span>
+                                    <span>{data?.length ?? 0}</span>
                                     <span>تیم</span>
                                 </button>
                             </div>
@@ -205,7 +241,7 @@ function TeamTeam({
                             </p>
                         </div>
 
-                        <div className="lg:col-span-11">
+                        <div className="col-span-1 lg:col-span-11">
                             <form onSubmit={handleSubmit}  // onSubmit={handleSubmit}
                                   className="rounded-2xl border border-[#D3D3D3] bg-white p-5 "
                             >
@@ -275,40 +311,44 @@ function TeamTeam({
                                     {/*<SelectFieldCategory id="category" label="دسته‌بندی" options={FiltersDatapus.idea_types}/>*/}
                                     {/*<SelectFieldBranch id="branch" label="شعبه" options={FiltersDatapus.centrals}/>*/}
                                     {/*<SelectFieldActivity id="field" label="حوزه فعالیت"options={FiltersDatapus.activation_categories}/>*/}
-                                    <div className="col-span-9">
-                                        <div className="flex    gap-4">
+                                    <div className=" md:col-span-9 col-span-12">
+                                        <div className="flex-col md:flex-row  md:flex    gap-4">
 
-                                            <div className="">
+                                            <div className="md:w-fit w-full">
                                                 <CustomSelect
                                                     id="category"
                                                     label="دسته‌بندی"
+                                                    value={filters.category}
                                                     options={toOptions(filtersData?.idea_types ?? [])}
                                                     onChange={(value) => handleSelectChange("category", value)}
                                                 />
                                             </div>
 
-                                            <div className="">
+                                            <div className="md:w-fit w-full">
                                                 <CustomSelect
                                                     id="branch"
                                                     label="شعبه"
+                                                    value={filters.branch}
                                                     options={toOptions(filtersData?.centrals ?? [])}
                                                     onChange={(value) => handleSelectChange("branch", value)}
                                                 />
                                             </div>
 
-                                            <div className=" ">
+                                            <div className=" md:w-fit w-full">
                                                 <CustomSelect
                                                     id="field"
                                                     label="حوزه فعالیت"
+                                                    value={filters.field}
                                                     options={toOptions(filtersData?.activation_categories ?? [])}
                                                     onChange={(value) => handleSelectChange("field", value)}
                                                 />
                                             </div>
 
-                                            <div className=" ">
+                                            <div className=" md:w-fit w-full">
                                                 <CustomSelect
                                                     id="level"
                                                     label="سطح فعالیت"
+                                                    value={filters.level}
                                                     options={toOptions(filtersData?.activation_levels ?? [])}
                                                     onChange={(value) => handleSelectChange("level", value)}
                                                 />
@@ -328,7 +368,7 @@ function TeamTeam({
                                     {/*        className={`${inputBase} w-full`}*/}
                                     {/*    />*/}
                                     {/*</div>*/}
-                                    <div className="col-span-3">
+                                    <div className="col-span-3 mt-2">
                                         <div className="flex justify-end">
                                             <button
                                                 type="submit"
@@ -347,13 +387,16 @@ function TeamTeam({
             <div>
 
                 <div className=" mt-15">
+                    {isPending ? (
+                        <TeamSkeleton count={skeletonCount}/>
+                    ) : (
                     <div className="grid grid-cols-12 gap-5 ">
                         {data?.map((item, index) => {
                             const theme = getIdeaColor(item.top_idea?.idea_type_id);
-                            const progress = (item.top_idea?.trl ?? 0) / 9;
-                            const offset = 2 * Math.PI * 15 * (1 - progress);
+                            const value = Math.min(Math.max((item.top_idea?.idea_type_id ?? 1) - 1, 0), TOTAL);
+                            const offset = circumference * (1 - value / TOTAL);
                             return (
-                                <div key={index} className="!h-auto col-span-4">
+                                <div key={index} className="!h-auto col-span-12  md:col-span-6 lg:col-span-4">
                                     <div
                                         className="flex border-[#D3D3D3] border-1 shadow-[2px_2px_4px_rgba(193,193,193,0.3)]  min-h-full min-w-full   gap-[14px]  rounded-[20px] bg-white p-3">
 
@@ -363,28 +406,27 @@ function TeamTeam({
                                                 className="relative  h-[40px] w-[40px] rounded-full p-[2px]"
                                                 style={{backgroundColor: theme.color}}
                                             >
-                                                <svg viewBox="0 0 36 36" className="  -rotate-90">
-                                                    <circle cx="18" cy="18" r="15" fill={theme.color}
+                                                <svg viewBox="0 0 36 36" className="-rotate-90">
+                                                    <circle cx="18" cy="18" r={RADIUS} fill={theme.color}
                                                             stroke="#890d17" strokeWidth="4"/>
-                                                    <circle
-                                                        cx="18"
-                                                        cy="18"
-                                                        r="15"
-                                                        fill="none"
-                                                        stroke={'white'}
-                                                        strokeWidth="4"
-                                                        strokeLinecap="round"
-                                                        strokeDasharray={2 * Math.PI * 15}
-                                                        strokeDashoffset={offset}
-                                                    />
+                                                    {value > 0 && (
+                                                        <circle
+                                                            cx="18"
+                                                            cy="18"
+                                                            r={RADIUS}
+                                                            fill="none"
+                                                            stroke="white"
+                                                            strokeWidth="4"
+                                                            strokeLinecap="round"
+                                                            strokeDasharray={circumference}
+                                                            strokeDashoffset={offset}
+                                                        />
+                                                    )}
                                                 </svg>
                                                 <span
-                                                    className="absolute inset-0 flex items-center justify-center text-[10px] font-[700]  text-white "
-                                                >
-                                                5{/*{item.team_cooperation.title}*/}
-                                                    /
-                                                    <span className="text-[13px]"> {item.top_idea.mrl}</span>
-                                                                </span>
+                                                    className="absolute inset-0 flex items-center justify-center text-[10px] font-[700] text-white">
+                                                            5/<span className="text-[13px]">{value}</span>
+                                                </span>
                                             </div>
 
                                             <div
@@ -511,6 +553,9 @@ function TeamTeam({
                             )
                         })}
                     </div>
+
+
+                )}
                     <div className="flex justify-center mt-5">
                         <button
                             className={' bg-[#FFFFFF] border-[1px]  border-[#3C42A0] px-3 py-2  rounded-[15px] drop-shadow(2px_2px_10px_rgba(60,66,160,0.15))'}>
