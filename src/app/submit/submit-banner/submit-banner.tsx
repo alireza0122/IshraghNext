@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type {ReactNode} from "react";
+import Link from "next/link";
 
 /* ---------- Icons (fill = currentColor so hover color works with Tailwind) ---------- */
 
@@ -77,8 +78,8 @@ const cards = [
 
 export default function SubmitIdeaSection() {
     return (
-        <section dir="rtl" className="mt-12 pt-12">
-            <div className="container mx-auto px-3">
+        <section dir="rtl" className="  pt-12">
+            <div className="container mx-auto px-3 lg:px-[56px]">
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                     {/* Title */}
                     <div className="col-span-full flex px-3">
@@ -92,7 +93,7 @@ export default function SubmitIdeaSection() {
                     </div>
 
                     {/* Text + cards */}
-                    <div className="order-2 col-span-full px-3 sm:order-1 sm:mt-4 lg:col-span-8">
+                    <div className="order-2 col-span-full px-3 lg:order-1 sm:mt-4 lg:col-span-8">
                         <p className="text-justify text-base leading-[30px] text-[#373F47]">
                             به جمع خانواده اشراق خوش آمدید.
                             <br/>
@@ -101,10 +102,10 @@ export default function SubmitIdeaSection() {
                             میزبانی و رشد تیم‌ایده های حوزه صنایع خلاق می‌باشد.
                         </p>
 
-                        <div className="mt-0 px-0 sm:px-12 md:mt-12 lg:w-11/12 lg:px-0 xl:w-10/12">
+                        <div className="mt-0 px-0 sm:px-12 md:mt-12 lg:w-11/12  lg:px-0 xl:w-10/12">
                             <div className="my-12 grid grid-cols-1 gap-4 sm:grid-cols-2 md:my-0 xl:w-5/6">
                                 {cards.map(({label, Icon}) => (
-                                    <div
+                                    <Link href={'/abouts'}
                                         key={label}
                                         className="group rounded-[15px] border border-dashed border-[#7d84be] bg-[#eff0f6]"
                                     >
@@ -115,15 +116,15 @@ export default function SubmitIdeaSection() {
                                                 {label}
                                             </p>
                                         </div>
-                                    </div>
+                                    </Link>
                                 ))}
                             </div>
                         </div>
                     </div>
 
                     <div className="order-3 col-span-full px-3 sm:mt-4">
-                        <div className="text-center lg:mb-3 lg:mt-4 lg:text-end">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="305" height="40" viewBox="0 0 305 40" fill="none">
+                        <div className="flex justify-center sm:justify-start lg:mb-3 lg:mt-4 lg:text-end ">
+                            <svg className={'w-[80%] md:w-fit '} xmlns="http://www.w3.org/2000/svg" width="305" height="40" viewBox="0 0 305 40" fill="none">
                                 <path d="M35.5594 30.2144C35.0535 30.2144 34.3308 30.2144 33.3912 30.2858C32.3793 30.2858 31.6566 30.2858 31.1507 30.2858C30.717 30.2858 29.922 30.2858 28.9102 30.3572C28.9102 31.1429 28.9102 31.7858 28.9102 32.2144C28.9102 32.6429 28.9102 33.2858 28.9102 34.1429C29.922 34.1429 30.6448 34.2144 31.1507 34.2144C31.6566 34.2144 32.3793 34.2144 33.3912 34.2144C34.3308 34.2144 35.0535 34.2144 35.5594 34.2144C36.0654 34.2144 36.7881 34.2144 37.8722 34.1429C37.8722 33.2858 37.8722 32.7144 37.8722 32.2858C37.8722 31.8572 37.8722 31.2144 37.8722 30.3572C36.8604 30.2858 36.1376 30.2144 35.5594 30.2144Z" fill="#3C42A0"></path>
                                 <path d="M50.9537 10.357C50.9537 9.42843 50.9537 8.71415 50.9537 8.21415C50.9537 7.71415 50.9537 6.99986 50.9537 6.07129C50.0141 6.07129 49.2914 6.07129 48.7854 6.07129C48.2795 6.07129 47.5568 6.07129 46.6172 6.07129C46.6172 6.99986 46.6172 7.71415 46.6172 8.21415C46.6172 8.71415 46.6172 9.42843 46.6172 10.357C47.629 10.357 48.3518 10.357 48.7854 10.357C49.2914 10.357 50.0141 10.357 50.9537 10.357Z" fill="#3C42A0"></path>
                                 <path d="M4.33649 23.5714C4.33649 22.6428 4.33649 21.9285 4.33649 21.4285C4.33649 20.9285 4.33649 20.2142 4.33649 19.2856C3.39692 19.2856 2.67417 19.2856 2.16825 19.2856C1.66232 19.2856 0.939573 19.2856 0 19.2856C0 20.2142 0 20.9285 0 21.4285C0 21.9285 0 22.6428 0 23.5714C1.01185 23.5714 1.7346 23.5714 2.16825 23.5714C2.67417 23.5714 3.39692 23.5714 4.33649 23.5714Z" fill="#3C42A0"></path>
@@ -142,28 +143,31 @@ export default function SubmitIdeaSection() {
                             </svg>
                         </div>
 
-                        <button
-                            type="button"
-                            className="group mx-auto my-3 flex h-12 w-[190px] cursor-pointer items-center justify-between rounded-[15px] bg-[linear-gradient(85.33deg,#5F64B1_0%,#3C42A0_100%)] px-2 py-2.5 text-white transition-all duration-500 hover:rounded-[18px_15px_15px_18px] hover:px-[5px] md:mx-0 lg:my-0 lg:mt-[15px]"
-                        >
-                            <span className="pe-2">فرم ثبت ایده</span>
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                className="size-10 max-w-full rounded-xl bg-white p-2"
-                                aria-hidden="true"
+
+                        <Link href={'https://eshraghcreativehouse.ir/home'}>
+                            <button
+                                type="button"
+                                className="group mx-auto my-3 flex h-12 w-[150px] lg:w-[190px] cursor-pointer items-center justify-between rounded-[15px] bg-[linear-gradient(85.33deg,#5F64B1_0%,#3C42A0_100%)] px-2 py-2.5 text-white transition-all duration-500 hover:rounded-[18px_15px_15px_18px] hover:px-[5px] md:mx-0 lg:my-0 lg:mt-[15px]"
                             >
-                                <path
-                                    d="M12.6092 13.2986C12.5163 13.3923 12.4057 13.4667 12.2838 13.5175C12.162 13.5682 12.0312 13.5944 11.8992 13.5944C11.7672 13.5944 11.6365 13.5682 11.5147 13.5175C11.3928 13.4667 11.2822 13.3923 11.1892 13.2986L6.60923 8.70859C6.51627 8.61486 6.40567 8.54047 6.28381 8.4897C6.16195 8.43893 6.03124 8.41279 5.89923 8.41279C5.76722 8.41279 5.63651 8.43893 5.51465 8.4897C5.39279 8.54047 5.28219 8.61486 5.18923 8.70859C5.00298 8.89595 4.89844 9.14941 4.89844 9.41359C4.89844 9.67778 5.00298 9.93123 5.18923 10.1186L9.77923 14.7086C10.3417 15.2704 11.1042 15.5859 11.8992 15.5859C12.6942 15.5859 13.4567 15.2704 14.0192 14.7086L18.6092 10.1186C18.794 9.93233 18.8981 9.68093 18.8992 9.41859C18.9 9.28698 18.8748 9.15652 18.825 9.03468C18.7752 8.91285 18.7019 8.80203 18.6092 8.70859C18.5163 8.61486 18.4057 8.54047 18.2838 8.4897C18.162 8.43893 18.0312 8.41279 17.8992 8.41279C17.7672 8.41279 17.6365 8.43893 17.5147 8.4897C17.3928 8.54047 17.2822 8.61486 17.1892 8.70859L12.6092 13.2986Z"
-                                    fill="#3C42A0"
-                                />
-                            </svg>
-                        </button>
+                                <span className="pe-2 lg:text-[20px] font-[600]">فرم ثبت ایده</span>
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    className="size-10 max-w-full rounded-xl bg-white p-2"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M12.6092 13.2986C12.5163 13.3923 12.4057 13.4667 12.2838 13.5175C12.162 13.5682 12.0312 13.5944 11.8992 13.5944C11.7672 13.5944 11.6365 13.5682 11.5147 13.5175C11.3928 13.4667 11.2822 13.3923 11.1892 13.2986L6.60923 8.70859C6.51627 8.61486 6.40567 8.54047 6.28381 8.4897C6.16195 8.43893 6.03124 8.41279 5.89923 8.41279C5.76722 8.41279 5.63651 8.43893 5.51465 8.4897C5.39279 8.54047 5.28219 8.61486 5.18923 8.70859C5.00298 8.89595 4.89844 9.14941 4.89844 9.41359C4.89844 9.67778 5.00298 9.93123 5.18923 10.1186L9.77923 14.7086C10.3417 15.2704 11.1042 15.5859 11.8992 15.5859C12.6942 15.5859 13.4567 15.2704 14.0192 14.7086L18.6092 10.1186C18.794 9.93233 18.8981 9.68093 18.8992 9.41859C18.9 9.28698 18.8748 9.15652 18.825 9.03468C18.7752 8.91285 18.7019 8.80203 18.6092 8.70859C18.5163 8.61486 18.4057 8.54047 18.2838 8.4897C18.162 8.43893 18.0312 8.41279 17.8992 8.41279C17.7672 8.41279 17.6365 8.43893 17.5147 8.4897C17.3928 8.54047 17.2822 8.61486 17.1892 8.70859L12.6092 13.2986Z"
+                                        fill="#3C42A0"
+                                    />
+                                </svg>
+                            </button>
+                        </Link>
                     </div>
 
 
-                    <div className="order-1 col-span-full sm:order-2 lg:col-span-4">
+                    <div className="order-1 col-span-full lg:order-2 lg:col-span-4">
                         <div className="relative isolate flex justify-center">
                             <Image
                                 src="/img/submit-idea-circle.svg"
@@ -171,7 +175,7 @@ export default function SubmitIdeaSection() {
                                 width={500}
                                 height={500}
                                 priority
-                                className="h-auto max-[425px]:my-[30px] max-[425px]:w-[65%] min-[1025px]:animate-floating"
+                                className="h-auto max-[425px]:my-[30px] max-[425px]:w-[330px] min-[1025px]:w-[350px]"
                             />
 
                             <div

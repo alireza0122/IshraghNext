@@ -28,6 +28,7 @@ async function products() {
     console.log(data)
     const dataFacilities =data.data.Facilities
     const dataplans =data.data.plans
+   const dataquizzes =data.data.quizzes
 
 
 
@@ -38,7 +39,7 @@ async function products() {
             <ProductsFacilities dataFacilitiesPus={dataFacilities} />
             <ProductsPublished/>
             <ProductsVersions dataplansPus={dataplans}/>
-            <ProductsQestions/>
+            <ProductsQestions dataquizzesPus={dataquizzes}/>
         </div>
     );
 }
