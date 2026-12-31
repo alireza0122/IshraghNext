@@ -1,56 +1,64 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import React, {useState} from "react";
+import SharedBox from "@/src/app/viwes/shared/SharedBox";
 
 export type ArenaItem = {
     id: string;
     title: string;
-    description: string;
+    body?: string;
 };
 
 type ArenaSectionProps = {
-    items: ArenaItem[];
-    /** مسیر تصویر سفید داخل پوشه public */
-    illustration?: string;
+    AboutsFieldsDataPus: {
+        title: string;
+        intro: string;
+        items: ArenaItem[];
+        image: { url: string };
+    };
 };
 
-export default function AboutsFields({
-                                         items,
-                                         illustration = "/img/arena-logo.svg",
-                                     }: ArenaSectionProps) {
-    // چند آیتم می‌توانند همزمان باز باشند
-    const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
+export default function AboutsFields({AboutsFieldsDataPus}: ArenaSectionProps) {
+    const {title, intro, items, image} = AboutsFieldsDataPus;
+    const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-    const toggle = (id: string) =>
-        setOpenId((current) => (current === id ? null : id));
+    const toggle = (index: number) => {
+        setOpenIndex((current) => (current === index ? null : index));
+    };
 
     return (
-        <section id="Arena" dir="rtl" className="scroll-mt-[100px]">
-            <p className="mb-7 text-base text-[#373F47]">
-                عرصه‌ها و زمینه‌های قابل پذیرش در خانه خلاق و نوآوری اشراق عبارتند از:
-            </p>
+        <section id="Arena" dir="rtl" className="scroll-mt-[130px]">
+            <SharedBox title={title}/>
 
-            {/* در حالت RTL ستون اول سمت راست قرار می‌گیرد */}
-            <div className="grid min-h-[422px] gap-6 rounded-3xl bg-[#F7F7F7] p-4 md:grid-cols-2 md:pt-7">
-                <div className="hidden items-center justify-center md:flex">
+            <p className="my-[27px] text-base leading-8 text-[#373F47]">{intro}</p>
+
+            <div className="grid gap-6 rounded-[32px] bg-gradient-to-bl from-[#E6F6F6] via-[#F5FAFA] to-[#FFF8DF] p-4 md:grid-cols-2 md:gap-8 md:p-7 ">
+                {/* تصویر روی یک قاب طاقی؛ در RTL سمت راست */}
+                <div className="relative hidden min-h-[380px] items-end justify-center overf0low-hidden rounded-t-[999px] rounded-b-3xl   md:flex">
+                    <span aria-hidden="true" className="absolute top-0 bottom-0  size-105 rounded-full bg-[#F9D33F]"/>
+                    <span aria-hidden="true" className="absolute -bottom-24 size-120 rounded-full border-[28px] border-white/15"/>
                     <Image
-                        src={'/img/logo-aboutss.svg'}
-                        alt=""
+                        src={image.url}
+                        alt={title}
                         width={285}
                         height={305}
-                        className="h-auto w-[285px] max-w-full"
+                        className="relative mb-6 h-auto w-[285px] max-w-[85%]   transition-transform duration-500 hover:-translate-y-2 motion-reduce:transition-none"
                     />
                 </div>
 
-                <ul className="flex flex-col gap-3">
-                    {items.map((item) => {
-                        const isOpen = openId === item.id;
+                <ul className="flex flex-col justify-center gap-3">
+                    {items.map((item, index) => {
+                        const isOpen = openIndex === index;
 
                         return (
                             <li
-                                key={item.id}
-                                className="overflow-hidden rounded-[10px] border border-[#D3D3D3] bg-white shadow-[2px_2px_4px_rgba(193,193,193,0.3)]"
+                                key={item?.id || index}
+                                className={`overflow-hidden rounded-2xl bg-white transition-shadow duration-300 ${
+                                    isOpen
+                                        ? "shadow-[0_14px_30px_-10px_rgba(15,124,124,0.4)]"
+                                        : "shadow-[0_2px_8px_rgba(15,124,124,0.08)] hover:shadow-[0_8px_20px_-8px_rgba(15,124,124,0.3)]"
+                                }`}
                             >
                                 <h3 className="m-0">
                                     <button
@@ -58,27 +66,33 @@ export default function AboutsFields({
                                         id={`arena-button-${item.id}`}
                                         aria-expanded={isOpen}
                                         aria-controls={`arena-panel-${item.id}`}
-                                        onClick={() => toggle(item.id)}
-                                        className="flex min-h-[50px] w-full items-center justify-between gap-3 px-4 text-start text-base font-medium text-[#18A1A1] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#18A1A1]"
+                                        onClick={() => toggle(index)}
+                                        className={`flex min-h-[58px] w-full items-center justify-between gap-3 px-5 py-2 text-start text-base font-bold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#F9D33F] ${
+                                            isOpen
+                                                ? "bg-[#0F7C7C] text-white"
+                                                : "text-[#0F7C7C] hover:bg-[#F0FAFA]"
+                                        }`}
                                     >
                                         {item.title}
 
-                                        <span className="flex size-[18px] shrink-0 items-center justify-center rounded-full bg-[#F9D33F]">
-                      <svg
-                          aria-hidden="true"
-                          viewBox="0 0 12 12"
-                          fill="none"
-                          stroke="#333"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className={`size-2.5 transition-transform duration-300 ${
-                              isOpen ? "rotate-180" : ""
-                          }`}
-                      >
-                        <path d="M2.5 4.5 6 8l3.5-3.5" />
-                      </svg>
-                    </span>
+                                        <span
+                                            className={`flex size-7 shrink-0 items-center justify-center rounded-full transition-all duration-300 motion-reduce:transition-none ${
+                                                isOpen ? "rotate-180 bg-[#F9D33F]" : "bg-[#FDF1BF]"
+                                            }`}
+                                        >
+                                            <svg
+                                                aria-hidden="true"
+                                                viewBox="0 0 12 12"
+                                                fill="none"
+                                                stroke="#333"
+                                                strokeWidth="2"
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                className="size-3"
+                                            >
+                                                <path d="M2.5 4.5 6 8l3.5-3.5"/>
+                                            </svg>
+                                        </span>
                                     </button>
                                 </h3>
 
@@ -93,8 +107,8 @@ export default function AboutsFields({
                                     }`}
                                 >
                                     <div className="overflow-hidden">
-                                        <p className="m-0 px-4 pb-7 pt-2 text-justify text-sm leading-[21px] text-[#373F47]">
-                                            {item.description}
+                                        <p className="m-0 px-5 pb-6 pt-4 text-justify text-sm leading-7 text-[#373F47]">
+                                            {item.body}
                                         </p>
                                     </div>
                                 </div>

@@ -2,26 +2,43 @@ import React from 'react';
 import SharedBox from "@/src/app/viwes/shared/SharedBox";
 import Image from "next/image";
 
-function AboutsIntro() {
+
+type AboutIntroDataType = {
+    AboutIntroDataPus: AboutIntroData;
+};
+
+type AboutIntroData = {
+    subtitle: string,
+    title: string,
+    body: string,
+    images: imgtype[],
+};
+type imgtype = {
+    path: string,
+    url: string,
+}
+
+
+function AboutsIntro({AboutIntroDataPus}: AboutIntroDataType) {
     return (
         <div>
-            <SharedBox title={'آشنایی با خانه خلاق'}/>
-            <h1 className={'text-[#333333] text-[18px] font-[700] '}>
-                مأموریت: طراحی، توسعه و کاربست فناوری‌های فرهنگی
+            <div className="mb-[20px]">
+                <SharedBox title={AboutIntroDataPus.title}/>
+            </div>
+            <h1 className={'text-[#333333] text-[18px] font-[700] my-[27px]'}>
+                {AboutIntroDataPus.subtitle}
             </h1>
-            <p>
-                در خانه خلاق و نوآوری اشراق، ایده‌های خلاق و نوآورانه که قابلیت ترویج ارزش‌های فرهنگی به صورت تاب‌آور را
-                داشته باشند پذیرش شده و از طریق حمایت‌های آموزشی، مشاوره‌ای، امکاناتی و مادی شرایطی فراهم می؜آید که
-                ایده‌ها به بلوغ رسیده و بتوانند در قامت یک خدمت یا محصول فرهنگی در گستره‌ی جامعه‌ی اسلامی زمینه‌ساز نشر
-                و توسعه ارزش‌های فرهنگی و دینی بشوند. این مرکز در زمینه‌ توسعه توانِ ایده؜پردازان و فناوران فرهنگی،
-                کوشش‌های متعددی خواهد داشت و با در اختیار گذاشتن برخی امکانات و مشاوره و آموزش و ایجاد ارتباط و تعاملات
-                اداری و حقوقی، رشد فناوران فرهنگی را فراهم خواهد آورد.
-            </p>
+            <p className={'text-[16px] text-[#373F47] text-justify'}>{AboutIntroDataPus.body}</p>
 
             <div className="flex gap-4 mt-4">
-                <Image src={'/img/abouttt1212.jpg'} alt={'scs'} width={500} height={500} />
-                <Image src={'/img/about134679852.jpg'} alt={'scs'} width={500} height={500} />
-                <Image src={'/img/test-about132456.jpg'} alt={'scs'} width={500} height={500} />
+                {
+                    AboutIntroDataPus.images.map((item, index)=>(
+                        <div key={index} className="overflow-hidden rounded-[20px] w-1/1">
+                            <img className={'hover:scale-[1.05] w-1/1 rounded-[20px]'} src={item.url} alt={'scs'} />
+                        </div>
+                    ))
+                }
+
             </div>
 
         </div>

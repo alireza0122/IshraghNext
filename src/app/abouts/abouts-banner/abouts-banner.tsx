@@ -1,7 +1,16 @@
 import React from 'react';
-import Image from "next/image";
 
-function AboutsBanner() {
+
+type AboutsBannerProps = {
+    AboutsbannerPus: AboutBannerType;
+};
+
+type AboutBannerType = {
+    path: string,
+    url: string
+};
+
+function AboutsBanner({AboutsbannerPus}: AboutsBannerProps) {
     return (
 
 
@@ -18,12 +27,9 @@ function AboutsBanner() {
                 </div>
             </div>
             <div className="flex justify-center">
-                <Image
-                    src="/img/about-all.png"
+                <img
+                    src={AboutsbannerPus.url}
                     alt="about-all"
-                    width={0}
-                    height={0}
-                    sizes="100vw"
                     className="h-auto w-full"
                 />
             </div>
