@@ -35,15 +35,15 @@ export default function AboutsFields({AboutsFieldsDataPus}: ArenaSectionProps) {
 
             <div className="grid gap-6 rounded-[32px] bg-gradient-to-bl from-[#E6F6F6] via-[#F5FAFA] to-[#FFF8DF] p-4 md:grid-cols-2 md:gap-8 md:p-7 ">
                 {/* تصویر روی یک قاب طاقی؛ در RTL سمت راست */}
-                <div className="relative hidden min-h-[380px] items-end justify-center overf0low-hidden rounded-t-[999px] rounded-b-3xl   md:flex">
-                    <span aria-hidden="true" className="absolute top-0 bottom-0  size-105 rounded-full bg-[#F9D33F]"/>
-                    <span aria-hidden="true" className="absolute -bottom-24 size-120 rounded-full border-[28px] border-white/15"/>
+                <div className="relative hidden   items-center justify-center overf0low-hidden rounded-t-[999px] rounded-b-3xl   md:flex">
+                    <span aria-hidden="true" className="absolute top-0 bottom-0 w-100 size-80 rounded-full bg-[#F9D33F]"/>
+                    <span aria-hidden="true" className="absolute -bottom-24 size-80 rounded-full border-[28px] border-white/15"/>
                     <Image
                         src={image.url}
                         alt={title}
                         width={285}
                         height={305}
-                        className="relative mb-6 h-auto w-[285px] max-w-[85%]   transition-transform duration-500 hover:-translate-y-2 motion-reduce:transition-none"
+                        className="relative mb-6 h-auto w-[250px] max-w-[85%]    transition-transform duration-500 hover:-translate-y-2 motion-reduce:transition-none"
                     />
                 </div>
 

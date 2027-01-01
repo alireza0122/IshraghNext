@@ -52,7 +52,7 @@ export default function ProductsPublished() {
                                 <img
                                     src={image.src}
                                     alt={image.alt}
-                                    className="  object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                                    className=" nslookup github.com object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                                 />
 
                                 {/* Overlay */}
